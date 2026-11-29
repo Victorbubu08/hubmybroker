@@ -25,8 +25,8 @@
 <style>
 /* Layout: palco preto, texto creme, pêssego só em títulos e ações; cards de foto que passam e abrem */
 :root{
-  --bg:#110c0a; --card:#1d1512; --card-2:#160f0d; --fg:#FFFFFF; --muted:rgba(255,228,218,.66); --line:rgba(224,150,130,.16);
-  --accent:#E06A4F; --accent-deep:#BC3F2A; --bar:#BC3F2A; --on-accent:#FFFFFF; --ok:#4ADE80;
+  --bg:#050816; --card:#0c1330; --card-2:#080e24; --fg:#FFFFFF; --muted:rgba(214,224,255,.66); --line:rgba(140,165,255,.16);
+  --accent:#3A6BFF; --accent-deep:#1F4FFF; --bar:#1F4FFF; --on-accent:#FFFFFF; --ok:#4ADE80;
   --tier-1:linear-gradient(160deg,#16306b 0%,#0b1838 55%,#060d22 100%);
   --tier-2:linear-gradient(160deg,#a3200f 0%,#5c0f08 55%,#2a0603 100%);
   --tier-3:linear-gradient(160deg,#e9e9e9 0%,#b9b9b9 45%,#7d7d7d 100%);
@@ -42,11 +42,11 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bar)}
 a{color:inherit}
 img{display:block;max-width:100%}
-.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1600px;margin:0 auto;padding-left:max(clamp(16px,3.5vw,56px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,3.5vw,56px),env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.005em;line-height:.95;margin:0;text-wrap:balance}
 .eyebrow{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--fg);margin:0}
 .title{font-size:clamp(40px,5.6vw,80px);color:var(--accent)}
-.sub{color:var(--fg);opacity:.8;font-size:18px;margin:0;max-width:60ch}
+.sub{color:var(--fg);opacity:.8;font-size:18px;margin:0;max-width:80ch}
 .center{text-align:center;justify-items:center}
 .head{display:grid;gap:18px}
 section{padding-block:clamp(72px,9vw,128px)}
@@ -62,7 +62,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 .btn-fill:hover{animation-duration:1s}
 .btn-line{background:transparent;color:var(--accent)}
 .btn-line:hover,.btn-line:focus-visible{background:var(--accent);color:var(--on-accent)}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,106,79,.7)}50%{box-shadow:0 0 0 18px rgba(224,106,79,0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(58,107,255,.7)}50%{box-shadow:0 0 0 18px rgba(58,107,255,0)}}
 
 /* barra do lote */
 .promo{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar);color:#fff}
@@ -114,7 +114,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 .actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .proof{display:flex;align-items:center;gap:14px;margin-top:32px}
 .faces{display:flex}
-.faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:78% 20%;border:2px solid #000;background:#241a16}
+.faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:78% 20%;border:2px solid #000;background:#111a3a}
 .faces img + img{margin-left:-12px}
 .proof p{margin:0;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-align:left;line-height:1.4}
 .proof strong{color:var(--accent);font-weight:600}
@@ -128,14 +128,14 @@ section{padding-block:clamp(72px,9vw,128px)}
 .mono3d{position:absolute;left:50%;top:38%;z-index:0;width:min(900px,120vw);aspect-ratio:2/1;transform:translate(-50%,-50%);perspective:1400px;pointer-events:none}
 .m3-tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,0deg));transition:transform 1s var(--ease)}
 .m3-inner{position:absolute;inset:0;transform-style:preserve-3d;animation:sway 14s ease-in-out infinite;will-change:transform}
-.m3-inner span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:min(560px,72vw);line-height:1;letter-spacing:-.02em;color:transparent;transform:translateZ(calc(var(--z) * 1px));-webkit-text-stroke:1px rgba(224,106,79,calc(.06 + var(--k) * .22))}
-.m3-inner span.face{color:rgba(8,8,8,.6);-webkit-text-stroke:2px rgba(224,106,79,.9)}
+.m3-inner span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:min(560px,72vw);line-height:1;letter-spacing:-.02em;color:transparent;transform:translateZ(calc(var(--z) * 1px));-webkit-text-stroke:1px rgba(58,107,255,calc(.06 + var(--k) * .22))}
+.m3-inner span.face{color:rgba(8,8,8,.6);-webkit-text-stroke:2px rgba(58,107,255,.9)}
 @keyframes sway{0%,100%{transform:rotateY(-24deg) translateY(0)}50%{transform:rotateY(4deg) translateY(-12px)}}
 @media (max-width:640px){.mono3d{top:30%;opacity:.7}}
 
 /* 3D: cards inclinam com o mouse */
 .tilt{transform-style:preserve-3d;will-change:transform;transition:transform .5s var(--ease)}
-.tilt .glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,228,218,.22),transparent 55%);opacity:0;transition:opacity .4s;z-index:3}
+.tilt .glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(214,224,255,.22),transparent 55%);opacity:0;transition:opacity .4s;z-index:3}
 .tilt:hover .glare{opacity:1}
 
 /* faixa de fotos passando */
@@ -147,7 +147,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 .venue-grid figure:hover img{transform:scale(1.04)}
 .venue-grid figcaption{position:absolute;z-index:1;left:16px;bottom:16px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:100px;background:rgba(0,0,0,.55);color:var(--fg);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .venue-grid .v-big{grid-row:span 2}
-.v-info{border-radius:22px;padding:26px 28px;background:radial-gradient(120% 140% at 100% 0%,rgba(224,106,79,.22),transparent 60%),var(--card);border:1px solid rgba(224,106,79,.25);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.v-info{border-radius:22px;padding:26px 28px;background:radial-gradient(120% 140% at 100% 0%,rgba(58,107,255,.22),transparent 60%),var(--card);border:1px solid rgba(58,107,255,.25);display:flex;flex-direction:column;justify-content:center;gap:8px}
 .v-info .v-k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .v-info h3{margin:0;font-family:var(--display,inherit);font-size:clamp(28px,3vw,40px);line-height:1;text-transform:uppercase}
 .v-info p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
@@ -196,17 +196,17 @@ section{padding-block:clamp(72px,9vw,128px)}
 .sp-top .title .muted{color:var(--fg)}
 .reveal-line{margin:14px 0 0;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--muted)}
 .reveal-line b{color:var(--accent);font-weight:600}
-.card.mystery .ini{-webkit-text-stroke:2px rgba(224,106,79,.9)}
-.card.mystery .soon{opacity:1;color:var(--accent);border-color:rgba(224,106,79,.5)}
+.card.mystery .ini{-webkit-text-stroke:2px rgba(58,107,255,.9)}
+.card.mystery .soon{opacity:1;color:var(--accent);border-color:rgba(58,107,255,.5)}
 .sp-nav{display:flex;gap:10px}
 .nav-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
 .nav-btn:hover{background:var(--accent);border-color:var(--accent);color:#000}
 .nav-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .carousel{margin-top:48px;overflow:hidden}
 .track{display:flex;gap:var(--g);height:var(--h);transform:translate3d(calc(var(--shift,0px) * -1),0,0);transition:transform .7s var(--slide);will-change:transform}
-.card{position:relative;flex:0 0 var(--n);height:100%;border-radius:18px;overflow:hidden;background:#1d1512;cursor:pointer;contain:layout paint;transition:flex-basis .7s var(--slide),opacity .5s var(--slide)}
-.card .ph{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 110%,rgba(224,106,79,.35),transparent 60%),linear-gradient(180deg,#241a16,#120c0a)}
-.card .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:clamp(90px,12vw,190px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(224,106,79,.55);transition:opacity .6s,transform .9s var(--ease)}
+.card{position:relative;flex:0 0 var(--n);height:100%;border-radius:18px;overflow:hidden;background:#0c1330;cursor:pointer;contain:layout paint;transition:flex-basis .7s var(--slide),opacity .5s var(--slide)}
+.card .ph{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 110%,rgba(58,107,255,.35),transparent 60%),linear-gradient(180deg,#111a3a,#070c1f)}
+.card .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:clamp(90px,12vw,190px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(58,107,255,.55);transition:opacity .6s,transform .9s var(--ease)}
 .card img{position:absolute;left:0;right:0;bottom:0;width:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .card img.corte{top:7%;height:93%;object-position:50% 0%}
 .card img.full{top:0;height:100%;object-position:50% 25%}
@@ -219,7 +219,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 .card .info h3{font-size:clamp(28px,2.4vw,36px)}
 .card .info p{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .card .soon{position:absolute;top:18px;left:18px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);background:rgba(0,0,0,.5);border-radius:999px;padding:5px 11px;color:var(--muted);opacity:0;transition:opacity .5s}
-.progress{height:2px;background:rgba(255,228,218,.12);border-radius:2px;overflow:hidden;margin-top:10px}
+.progress{height:2px;background:rgba(214,224,255,.12);border-radius:2px;overflow:hidden;margin-top:10px}
 .bar{height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
 .card.on{flex-basis:var(--a);cursor:default}
 .card.on .gray,.card.on .dim{opacity:0}
@@ -322,7 +322,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 .lots .cur{border-top-color:var(--accent)}
 .lots .cur span{color:var(--accent)}
 @media (max-width:520px){.lots{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.offer{display:inline-flex;align-items:center;gap:12px;margin-top:22px;background:rgba(188,63,42,.12);border:1px solid rgba(188,63,42,.5);color:var(--fg);border-radius:999px;padding:12px 22px;font-family:var(--mono);font-size:14px;font-weight:500}
+.offer{display:inline-flex;align-items:center;gap:12px;margin-top:22px;background:rgba(31,79,255,.12);border:1px solid rgba(31,79,255,.5);color:var(--fg);border-radius:999px;padding:12px 22px;font-family:var(--mono);font-size:14px;font-weight:500}
 .offer b{color:var(--accent);font-variant-numeric:tabular-nums}
 .offer .dot{width:9px;height:9px;border-radius:50%;background:var(--bar);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
@@ -349,7 +349,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 .cell{border-bottom:1px solid var(--line);display:grid;place-items:center;padding:18px 0;background:var(--card-2)}
 .cell svg{width:22px;height:22px}
 .yes-i{fill:var(--ok)}
-.no-i{fill:none;stroke:rgba(255,228,218,.25);stroke-width:2.4;stroke-linecap:round}
+.no-i{fill:none;stroke:rgba(214,224,255,.25);stroke-width:2.4;stroke-linecap:round}
 .pricing .spacer{border-bottom:0}
 .group{margin-top:48px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;align-items:stretch}
 .group > div{background:var(--card);border-radius:22px;padding:28px;display:grid;gap:10px;align-content:start;position:relative}
@@ -406,14 +406,14 @@ section{padding-block:clamp(72px,9vw,128px)}
 .palestras-cota b{font-size:17px}.palestras-cota span{color:var(--muted);font-size:14px;line-height:1.45}.palestras-cota small{font-family:var(--mono);font-size:12px;color:var(--accent)}
 .cota.esgotada{overflow:hidden}.cota.esgotada>*:not(.faixa-esg){opacity:.45}.cota.esgotada .btn{pointer-events:none}
 .cota.esgotada::before{content:"Esgotado";position:absolute;z-index:3;top:34px;right:-58px;width:240px;transform:rotate(35deg);text-align:center;background:#e5484d;color:#fff;font:800 14px var(--mono);letter-spacing:.24em;text-transform:uppercase;padding:9px 0;box-shadow:0 8px 24px rgba(0,0,0,.4)}.cota .q.restam{color:var(--accent);font-weight:700}
-.tema44{position:relative;overflow:hidden;padding:96px 0;background:radial-gradient(60% 80% at 75% 50%,rgba(188,63,42,.22),transparent 70%)}
+.tema44{position:relative;overflow:hidden;padding:96px 0;background:radial-gradient(60% 80% at 75% 50%,rgba(31,79,255,.22),transparent 70%)}
 .tema44 .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
 .t44{margin:10px 0 0;font-family:var(--display);text-transform:uppercase;font-style:italic;line-height:.86;font-size:clamp(64px,9vw,140px);letter-spacing:-.01em}
 .t44 span{display:block;color:#fff}.t44 b{display:block;color:var(--accent-deep);font-weight:400}
 .tema44 .sub{margin-top:22px;max-width:520px}
-.t44-img{width:100%;height:auto;filter:hue-rotate(165deg) saturate(1.2);-webkit-mask-image:radial-gradient(70% 70% at 55% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(70% 70% at 55% 50%,#000 55%,transparent 100%)}
+.t44-img{width:100%;height:auto;-webkit-mask-image:radial-gradient(70% 70% at 55% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(70% 70% at 55% 50%,#000 55%,transparent 100%)}
 @media (max-width:800px){.tema44 .wrap{grid-template-columns:1fr}.t44-img{order:-1;max-width:520px;margin:0 auto}}
-.combo-cupom{margin-top:22px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;border:2px dashed var(--accent);border-radius:26px;padding:28px 32px;background:linear-gradient(120deg,rgba(188,63,42,.22),rgba(188,63,42,.05));position:relative}
+.combo-cupom{margin-top:22px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;border:2px dashed var(--accent);border-radius:26px;padding:28px 32px;background:linear-gradient(120deg,rgba(31,79,255,.22),rgba(31,79,255,.05));position:relative}
 .combo-cupom::before,.combo-cupom::after{content:"";position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--bg)}
 .combo-cupom::before{left:-15px}.combo-cupom::after{right:-15px}
 .cc-tag{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:99px;padding:5px 12px}
@@ -423,7 +423,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 @media (max-width:700px){.combo-cupom{grid-template-columns:1fr;padding:24px}.cc-r{justify-items:start;text-align:left}}
 .cotas4{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;perspective:1400px;margin-top:10px}
 .cotas4 .cota{padding:16px 16px 14px;gap:7px;border-radius:18px;transform-style:preserve-3d;animation:flutua 7s ease-in-out infinite;animation-delay:calc(var(--i) * -.9s);transition:box-shadow .3s}
-.cotas4 .cota:hover{animation-play-state:paused;box-shadow:0 24px 60px rgba(188,63,42,.35)}
+.cotas4 .cota:hover{animation-play-state:paused;box-shadow:0 24px 60px rgba(31,79,255,.35)}
 @keyframes flutua{0%,100%{transform:rotateY(-7deg) rotateX(4deg) translateY(0)}50%{transform:rotateY(7deg) rotateX(-3deg) translateY(-8px)}}
 .cotas4 .cota h3{font-size:19px;line-height:1.05}
 .cotas4 .cota .val{font-size:clamp(26px,2.2vw,32px)}.cotas4 .cota .val small{display:none}
@@ -439,7 +439,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 .cotas4 summary::-webkit-details-marker{display:none}.cotas4 summary::after{content:" +"}.cotas4 details[open] summary::after{content:" −"}
 .cotas4 details ul{margin-top:10px;border:0;padding-top:0;gap:6px}.cotas4 details li{font-size:12.5px}
 .cotas4 .btn{align-self:stretch;justify-content:center;margin-top:auto;padding:11px 14px;min-height:0;font-size:12px}
-.mini-cupom{display:grid;gap:1px;border:1.5px dashed var(--accent);border-radius:12px;padding:6px 10px;background:rgba(224,106,79,.12);text-decoration:none;color:var(--fg)}
+.mini-cupom{display:grid;gap:1px;border:1.5px dashed var(--accent);border-radius:12px;padding:6px 10px;background:rgba(58,107,255,.12);text-decoration:none;color:var(--fg)}
 .mc-tag{font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .mini-cupom b{font-size:14px}.mc-p{font-size:13px;color:var(--muted)}.mc-p strong{color:var(--fg);font-size:16px}
 @media (max-width:1280px){.cotas4{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -496,7 +496,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .sidenav{position:fixed;right:18px;top:50%;transform:translateY(-50%) translateX(20px);z-index:40;display:flex;flex-direction:column;gap:4px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
 .sidenav.on{opacity:1;pointer-events:auto;transform:translateY(-50%)}
 .sidenav a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;color:var(--fg);padding:5px 0}
-.sidenav a span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;background:rgba(17,12,10,.85);padding:4px 9px;border-radius:6px;white-space:nowrap}
+.sidenav a span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;background:rgba(5,8,22,.85);padding:4px 9px;border-radius:6px;white-space:nowrap}
 .sidenav:hover a span,.sidenav a.ativo span{opacity:1;transform:none}
 .sidenav:hover a:not(.ativo) span{opacity:.75}
 .sidenav i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .25s,transform .25s;flex:none}
@@ -517,7 +517,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .parc .eyebrow{color:var(--accent);font-size:11px}
 .hoteis{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hoteis li{font-size:14.5px;padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}
-.cupom-h{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed var(--accent);border-radius:14px;padding:12px 16px;background:rgba(188,63,42,.12)}
+.cupom-h{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed var(--accent);border-radius:14px;padding:12px 16px;background:rgba(31,79,255,.12)}
 .cupom-h small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .cupom-h b{font-family:var(--mono);font-size:18px;letter-spacing:.08em;color:var(--accent)}
 @media (max-width:860px){.parceiros{grid-template-columns:1fr}.hoteis{grid-template-columns:1fr}}
@@ -558,7 +558,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <header class="nav">
       <div class="wrap">
         <a class="logo" href="#topo"><b>ACADEMIA DE VENDAS <span>27</span></b><small>by My Broker</small></a>
-        <ul><li><a href="#local">Data e local</a></li><li><a href="#edicoes">Edições</a></li><li><a href="#quem-criou">Quem criou</a></li><li><a href="#palestrantes">Palestrantes</a></li><li><a href="#programacao">Programação</a></li><li><a href="#ingressos">Ingressos</a></li><li><a href="#patrocinio">Patrocínio</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+        <ul><li><a href="#edicoes">Edições</a></li><li><a href="#quem-criou">Quem criou</a></li><li><a href="#palestrantes">Palestrantes</a></li><li><a href="#programacao">Programação</a></li><li><a href="#ingressos">Ingressos</a></li><li><a href="#local">Data e local</a></li><li><a href="#patrocinio">Patrocínio</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
         <a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a>
       </div>
     </header>
@@ -585,7 +585,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         </div>
         <p><strong>+19.500 profissionais</strong><br>já passaram pela Academia</p>
       </div>
-      <nav class="topicos" aria-label="Assuntos da página"><a href="#tema">Tema</a><a href="#local">Data e local</a><a href="#edicoes">Edições</a><a href="#quem-criou">Quem criou</a><a href="#palestrantes">Palestrantes</a><a href="#programacao">Programação</a><a href="#ingressos">Ingressos</a><a href="#patrocinio">Patrocínio</a><a href="#duvidas">Dúvidas</a></nav>
+      <nav class="topicos" aria-label="Assuntos da página"><a href="#tema">Tema</a><a href="#edicoes">Edições</a><a href="#quem-criou">Quem criou</a><a href="#palestrantes">Palestrantes</a><a href="#programacao">Programação</a><a href="#ingressos">Ingressos</a><a href="#local">Data e local</a><a href="#patrocinio">Patrocínio</a><a href="#duvidas">Dúvidas</a></nav>
     </div>
   </section>
 
@@ -633,40 +633,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <article class="tilt"><h3>Gestores comerciais</h3><p>Ferramentas para liderar times, bater metas e construir uma cultura comercial de alta performance.</p></article>
         <article class="tilt"><h3>Profissionais de vendas</h3><p>Estratégias atualizadas para vender mais e melhor, em qualquer cenário econômico.</p></article>
         <article class="tilt"><h3>Novos talentos</h3><p>Uma porta de entrada no mercado, com base sólida e conexão com quem já chegou lá.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="venue" id="local">
-    <div class="wrap head">
-      <p class="eyebrow">Data e local · 13 e 14 de janeiro de 2027</p>
-      <h2 class="title">Flamboyant Hall: um palco à altura do maior evento de vendas</h2>
-      <p class="sub">Os dois dias acontecem no Flamboyant Hall, dentro do Flamboyant Shopping, o maior shopping do Centro-Oeste e ponto turístico de Goiânia, no Jardim Goiás. Perto do aeroporto, com uma rede completa de restaurantes e cafés, o Comfort Suítes Flamboyant ao lado e o Parque Flamboyant em frente.</p>
-    </div>
-    <div class="wrap">
-      <div class="venue-grid">
-        <figure class="v-big"><img src="fotos/local/shopping-noite-v2.jpg" alt="Entrada do Flamboyant Shopping à noite, com palmeiras iluminadas" decoding="async"><figcaption>Flamboyant Shopping</figcaption></figure>
-        <figure><img src="fotos/local/parque-noite-v2.jpg" alt="Parque Flamboyant iluminado à noite" decoding="async"><figcaption>Parque Flamboyant, ao lado</figcaption></figure>
-        <div class="v-info">
-          <span class="v-k">Endereço</span>
-          <h3>Flamboyant Hall</h3>
-          <p>Flamboyant Shopping<br>Av. Dep. Jamel Cecílio, 3300<br>Jardim Goiás · Goiânia</p>
-          <a class="v-map" href="https://maps.google.com/?q=Flamboyant+Hall,+Flamboyant+Shopping,+Goi%C3%A2nia" target="_blank" rel="noopener">Como chegar →</a>
-        </div>
-      </div>
-      <ul class="venue-perks">
-        <li><b>Comfort Suítes Flamboyant</b><span>hotel ao lado do evento</span></li>
-        <li><b>Maior shopping do Centro-Oeste</b><span>restaurantes, cafés e lojas a passos do palco</span></li>
-        <li><b>Estacionamento</b><span>do próprio shopping</span></li>
-        <li><b>Perto do aeroporto</b><span>fácil para quem vem de fora</span></li>
-      </ul>
-      <div class="parceiros">
-        <article class="parc tilt"><p class="eyebrow">Rede hoteleira parceira</p><h3>Atlantica Hospitality International</h3><ul class="hoteis"><li>SJ Premium by Atlantica</li><li>Comfort Hotel Goiânia</li><li>Comfort Suítes Flamboyant</li><li>Quality Flamboyant Goiânia</li><li>Transamerica Collection Órion</li><li>WTC Stay &amp; Hotel by Atlantica</li></ul><div class="cupom-h"><small>Cupom de desconto</small><b>ACADEMIADEVENDAS</b></div></article>
-        <article class="parc tilt"><p class="eyebrow">Agência de viagens parceira</p><h3>TripGO Viagens</h3><p>Passagens, hospedagem, alimentação e passeios: a TripGO monta a sua ida para a Academia de Vendas.</p><div class="actions"><a class="btn btn-fill" href="https://wa.me/556292157531?text=Ol%C3%A1!%20Vou%20para%20a%20Academia%20de%20Vendas%2027%20e%20quero%20ajuda%20com%20a%20viagem." target="_blank" rel="noopener"><span>(62) 9215-7531</span></a><a class="btn btn-line" href="https://www.instagram.com/tripgoviagens/" target="_blank" rel="noopener"><span>@tripgoviagens</span></a></div></article>
-      </div>
-      <div class="actions venue-cta">
-        <a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a>
-        <a class="btn btn-line" href="https://wa.me/5562998810378?text=Ol%C3%A1%2C%20equipe%20do%20Ronaldo!%20Vou%20de%20fora%20para%20a%20Academia%20de%20Vendas%2027%20e%20quero%20dicas%20de%20hotel." target="_blank" rel="noopener"><span>Vem de fora? Fale com a equipe</span></a>
       </div>
     </div>
   </section>
@@ -905,6 +871,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     </div>
   </section>
 
+  <section class="venue" id="local">
+    <div class="wrap head">
+      <p class="eyebrow">Data e local · 13 e 14 de janeiro de 2027</p>
+      <h2 class="title">Flamboyant Hall: um palco à altura do maior evento de vendas</h2>
+      <p class="sub">Os dois dias acontecem no Flamboyant Hall, dentro do Flamboyant Shopping, o maior shopping do Centro-Oeste e ponto turístico de Goiânia, no Jardim Goiás. Perto do aeroporto, com uma rede completa de restaurantes e cafés, o Comfort Suítes Flamboyant ao lado e o Parque Flamboyant em frente.</p>
+    </div>
+    <div class="wrap">
+      <div class="venue-grid">
+        <figure class="v-big"><img src="fotos/local/shopping-noite-v2.jpg" alt="Entrada do Flamboyant Shopping à noite, com palmeiras iluminadas" decoding="async"><figcaption>Flamboyant Shopping</figcaption></figure>
+        <figure><img src="fotos/local/parque-noite-v2.jpg" alt="Parque Flamboyant iluminado à noite" decoding="async"><figcaption>Parque Flamboyant, ao lado</figcaption></figure>
+        <div class="v-info">
+          <span class="v-k">Endereço</span>
+          <h3>Flamboyant Hall</h3>
+          <p>Flamboyant Shopping<br>Av. Dep. Jamel Cecílio, 3300<br>Jardim Goiás · Goiânia</p>
+          <a class="v-map" href="https://maps.google.com/?q=Flamboyant+Hall,+Flamboyant+Shopping,+Goi%C3%A2nia" target="_blank" rel="noopener">Como chegar →</a>
+        </div>
+      </div>
+      <ul class="venue-perks">
+        <li><b>Comfort Suítes Flamboyant</b><span>hotel ao lado do evento</span></li>
+        <li><b>Maior shopping do Centro-Oeste</b><span>restaurantes, cafés e lojas a passos do palco</span></li>
+        <li><b>Estacionamento</b><span>do próprio shopping</span></li>
+        <li><b>Perto do aeroporto</b><span>fácil para quem vem de fora</span></li>
+      </ul>
+      <div class="parceiros">
+        <article class="parc tilt"><p class="eyebrow">Rede hoteleira parceira</p><h3>Atlantica Hospitality International</h3><ul class="hoteis"><li>SJ Premium by Atlantica</li><li>Comfort Hotel Goiânia</li><li>Comfort Suítes Flamboyant</li><li>Quality Flamboyant Goiânia</li><li>Transamerica Collection Órion</li><li>WTC Stay &amp; Hotel by Atlantica</li></ul><div class="cupom-h"><small>Cupom de desconto</small><b>ACADEMIADEVENDAS</b></div></article>
+        <article class="parc tilt"><p class="eyebrow">Agência de viagens parceira</p><h3>TripGO Viagens</h3><p>Passagens, hospedagem, alimentação e passeios: a TripGO monta a sua ida para a Academia de Vendas.</p><div class="actions"><a class="btn btn-fill" href="https://wa.me/556292157531?text=Ol%C3%A1!%20Vou%20para%20a%20Academia%20de%20Vendas%2027%20e%20quero%20ajuda%20com%20a%20viagem." target="_blank" rel="noopener"><span>(62) 9215-7531</span></a><a class="btn btn-line" href="https://www.instagram.com/tripgoviagens/" target="_blank" rel="noopener"><span>@tripgoviagens</span></a></div></article>
+      </div>
+      <div class="actions venue-cta">
+        <a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a>
+        <a class="btn btn-line" href="https://wa.me/5562998810378?text=Ol%C3%A1%2C%20equipe%20do%20Ronaldo!%20Vou%20de%20fora%20para%20a%20Academia%20de%20Vendas%2027%20e%20quero%20dicas%20de%20hotel." target="_blank" rel="noopener"><span>Vem de fora? Fale com a equipe</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="sponsor" id="patrocinio">
     <div class="wrap">
       <div class="box">
@@ -1082,7 +1082,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     </div>
   </section>
 </main>
-<nav class="sidenav" id="sidenav" aria-label="Ir para o assunto"><a href="#tema" data-s="tema"><i></i><span>Tema</span></a><a href="#local" data-s="local"><i></i><span>Data e local</span></a><a href="#edicoes" data-s="edicoes"><i></i><span>Edições</span></a><a href="#quem-criou" data-s="quem-criou"><i></i><span>Quem criou</span></a><a href="#palestrantes" data-s="palestrantes"><i></i><span>Palestrantes</span></a><a href="#programacao" data-s="programacao"><i></i><span>Programação</span></a><a href="#ingressos" data-s="ingressos"><i></i><span>Ingressos</span></a><a href="#patrocinio" data-s="patrocinio"><i></i><span>Patrocínio</span></a><a href="#duvidas" data-s="duvidas"><i></i><span>Dúvidas</span></a><a class="sn-cta" href="#ingressos"><span>Garantir o meu ingresso</span></a></nav>
+<nav class="sidenav" id="sidenav" aria-label="Ir para o assunto"><a href="#tema" data-s="tema"><i></i><span>Tema</span></a><a href="#edicoes" data-s="edicoes"><i></i><span>Edições</span></a><a href="#quem-criou" data-s="quem-criou"><i></i><span>Quem criou</span></a><a href="#palestrantes" data-s="palestrantes"><i></i><span>Palestrantes</span></a><a href="#programacao" data-s="programacao"><i></i><span>Programação</span></a><a href="#ingressos" data-s="ingressos"><i></i><span>Ingressos</span></a><a href="#local" data-s="local"><i></i><span>Data e local</span></a><a href="#patrocinio" data-s="patrocinio"><i></i><span>Patrocínio</span></a><a href="#duvidas" data-s="duvidas"><i></i><span>Dúvidas</span></a><a class="sn-cta" href="#ingressos"><span>Garantir o meu ingresso</span></a></nav>
 
 <footer>
   <div class="wrap">

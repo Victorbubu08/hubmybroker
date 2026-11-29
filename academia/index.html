@@ -546,10 +546,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 /* identidade do mídia kit: fundo azul-noite, fumaça azul, brilho elétrico e rótulos azul-claro */
 body{background:radial-gradient(55% 38% at 15% 8%,rgba(30,63,255,.20),transparent 62%),radial-gradient(45% 32% at 88% 48%,rgba(30,63,255,.16),transparent 62%),radial-gradient(70% 40% at 50% 102%,rgba(30,63,255,.24),transparent 70%),#030716;background-attachment:fixed}
-body::before{content:"";position:fixed;inset:-8%;z-index:-1;pointer-events:none;background:url(fotos/kit-capa.jpg) center 30%/cover no-repeat;filter:blur(46px) saturate(1.3);opacity:.22}
+/* fumaça azul feita em CSS, como na capa do mídia kit */
+body::before,body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(60px)}
+body::before{background:radial-gradient(28% 18% at 22% 30%,rgba(60,110,255,.30),transparent 70%),radial-gradient(34% 16% at 70% 62%,rgba(40,90,255,.26),transparent 70%),radial-gradient(22% 14% at 45% 80%,rgba(120,160,255,.18),transparent 70%);animation:fumaca 26s ease-in-out infinite alternate}
+body::after{background:radial-gradient(30% 14% at 80% 20%,rgba(30,63,255,.22),transparent 70%),radial-gradient(26% 18% at 12% 75%,rgba(90,130,255,.18),transparent 70%);animation:fumaca 34s ease-in-out infinite alternate-reverse}
+@keyframes fumaca{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(4%,3%,0) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+/* chão refletido: brilho azul na base das seções escuras e reflexo nos títulos grandes */
+.tema44::after,.closing::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(30,63,255,.16) 55%,rgba(30,63,255,.05)),repeating-linear-gradient(90deg,transparent 0 120px,rgba(143,168,255,.05) 120px 122px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
+.t44{-webkit-box-reflect:below -14px linear-gradient(transparent 55%,rgba(255,255,255,.22))}
+.t44 b{color:var(--accent-deep);text-shadow:0 0 40px rgba(30,63,255,.55)}
 main > section{position:relative}
 main > section + section::before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(47,93,255,.55),transparent);box-shadow:0 0 24px rgba(47,93,255,.6)}
-.tema44 .t44-img{-webkit-mask-image:radial-gradient(80% 80% at 55% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(80% 80% at 55% 50%,#000 60%,transparent 100%);border-radius:18px}
+.tema44 .t44-img{-webkit-mask-image:radial-gradient(60% 62% at 55% 50%,#000 35%,transparent 100%);mask-image:radial-gradient(60% 62% at 55% 50%,#000 35%,transparent 100%)}
+@media (max-width:1799px){.sidenav .sn-cta{display:none}}
 .title{text-shadow:0 0 38px rgba(47,93,255,.35)}
 .btn-fill{box-shadow:0 0 0 1px rgba(143,168,255,.35),0 10px 40px rgba(30,63,255,.55)}
 .pilar,.parc,.mbx-txt,.mbx-n div,.cota,.dor,.talk,.venue-perks li{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(143,168,255,.16)}
@@ -615,7 +625,7 @@ main > section + section::before{content:"";position:absolute;left:8%;right:8%;t
         <h2 class="t44"><span>Evolua ou</span><b>morra</b></h2>
         <p class="sub"><strong>O mercado imobiliário mudou.</strong> Quem não se adapta fica pelo caminho. Na 44ª edição, a Academia de Vendas reúne grandes nomes do mercado para mostrar como evoluir em vendas, negócios e posicionamento.</p>
       </div>
-      <img class="t44-img" src="fotos/kit-capa.jpg" alt="" aria-hidden="true">
+      <img class="t44-img" src="fotos/evolua-dino.jpg" alt="" aria-hidden="true">
     </div>
     <div class="wrap pil-w"><p class="eyebrow pil-k">Os 5 pilares de educação do evento</p><div class="pilares"><div class="pilar tilt"><span>01</span><b>Técnicas avançadas de vendas</b></div><div class="pilar tilt"><span>02</span><b>Tecnologia e IA aplicada</b></div><div class="pilar tilt"><span>03</span><b>Negociação</b></div><div class="pilar tilt"><span>04</span><b>Mercado e marketing</b></div><div class="pilar tilt"><span>05</span><b>Desenvolvimento pessoal</b></div></div>
       <div class="actions center-a"><a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a></div>
@@ -904,7 +914,7 @@ main > section + section::before{content:"";position:absolute;left:8%;right:8%;t
     </div>
     <div class="wrap">
       <div class="venue-grid">
-        <figure class="v-big"><img src="fotos/kit-flamboyant.jpg" alt="Fachada do Flamboyant Hall" decoding="async"><figcaption>Flamboyant Hall</figcaption></figure>
+        <figure class="v-big"><img src="fotos/local/shopping-noite-v2.jpg" alt="Entrada do Flamboyant Shopping à noite, com palmeiras iluminadas" decoding="async"><figcaption>Flamboyant Shopping</figcaption></figure>
         <figure><img src="fotos/local/parque-noite-v2.jpg" alt="Parque Flamboyant iluminado à noite" decoding="async"><figcaption>Parque Flamboyant, ao lado</figcaption></figure>
         <div class="v-info">
           <span class="v-k">Endereço</span>

@@ -25,8 +25,8 @@
 <style>
 /* Layout: palco preto, texto creme, pêssego só em títulos e ações; cards de foto que passam e abrem */
 :root{
-  --bg:#050816; --card:#0c1330; --card-2:#080e24; --fg:#FFFFFF; --muted:rgba(214,224,255,.66); --line:rgba(140,165,255,.16);
-  --accent:#3A6BFF; --accent-deep:#1F4FFF; --bar:#1F4FFF; --on-accent:#FFFFFF; --ok:#4ADE80;
+  --bg:#030716; --card:rgba(12,22,58,.72); --card-2:rgba(8,14,38,.8); --fg:#FFFFFF; --muted:rgba(214,224,255,.66); --line:rgba(140,165,255,.16);
+  --accent:#2F5DFF; --accent-deep:#1E3FFF; --bar:#1E3FFF; --label:#8FA8FF; --on-accent:#FFFFFF; --ok:#4ADE80;
   --tier-1:linear-gradient(160deg,#16306b 0%,#0b1838 55%,#060d22 100%);
   --tier-2:linear-gradient(160deg,#a3200f 0%,#5c0f08 55%,#2a0603 100%);
   --tier-3:linear-gradient(160deg,#e9e9e9 0%,#b9b9b9 45%,#7d7d7d 100%);
@@ -44,7 +44,7 @@ a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{max-width:1600px;margin:0 auto;padding-left:max(clamp(16px,3.5vw,56px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,3.5vw,56px),env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.005em;line-height:.95;margin:0;text-wrap:balance}
-.eyebrow{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--fg);margin:0}
+.eyebrow{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--label);margin:0}
 .title{font-size:clamp(40px,5.6vw,80px);color:var(--accent)}
 .sub{color:var(--fg);opacity:.8;font-size:18px;margin:0;max-width:80ch}
 .center{text-align:center;justify-items:center}
@@ -543,6 +543,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .card .shade{background:linear-gradient(180deg,transparent 40%,rgba(5,8,22,.55) 62%,rgba(5,8,22,.96))}
 .card.on{box-shadow:inset 0 0 0 1px rgba(58,107,255,.55),0 30px 70px rgba(31,79,255,.28)}
 .card.on::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);z-index:4}
+
+/* identidade do mídia kit: fundo azul-noite, fumaça azul, brilho elétrico e rótulos azul-claro */
+body{background:radial-gradient(55% 38% at 15% 8%,rgba(30,63,255,.20),transparent 62%),radial-gradient(45% 32% at 88% 48%,rgba(30,63,255,.16),transparent 62%),radial-gradient(70% 40% at 50% 102%,rgba(30,63,255,.24),transparent 70%),#030716;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:-8%;z-index:-1;pointer-events:none;background:url(fotos/kit-capa.jpg) center 30%/cover no-repeat;filter:blur(46px) saturate(1.3);opacity:.22}
+main > section{position:relative}
+main > section + section::before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(47,93,255,.55),transparent);box-shadow:0 0 24px rgba(47,93,255,.6)}
+.tema44 .t44-img{-webkit-mask-image:radial-gradient(80% 80% at 55% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(80% 80% at 55% 50%,#000 60%,transparent 100%);border-radius:18px}
+.title{text-shadow:0 0 38px rgba(47,93,255,.35)}
+.btn-fill{box-shadow:0 0 0 1px rgba(143,168,255,.35),0 10px 40px rgba(30,63,255,.55)}
+.pilar,.parc,.mbx-txt,.mbx-n div,.cota,.dor,.talk,.venue-perks li{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(143,168,255,.16)}
+.pilar:hover,.talk:hover,.dor:hover{box-shadow:0 0 0 1px rgba(47,93,255,.5),0 20px 50px rgba(30,63,255,.25)}
 </style>
 </head>
 <body>
@@ -604,7 +615,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <h2 class="t44"><span>Evolua ou</span><b>morra</b></h2>
         <p class="sub"><strong>O mercado imobiliário mudou.</strong> Quem não se adapta fica pelo caminho. Na 44ª edição, a Academia de Vendas reúne grandes nomes do mercado para mostrar como evoluir em vendas, negócios e posicionamento.</p>
       </div>
-      <img class="t44-img" src="fotos/evolua-dino.jpg" alt="" aria-hidden="true">
+      <img class="t44-img" src="fotos/kit-capa.jpg" alt="" aria-hidden="true">
     </div>
     <div class="wrap pil-w"><p class="eyebrow pil-k">Os 5 pilares de educação do evento</p><div class="pilares"><div class="pilar tilt"><span>01</span><b>Técnicas avançadas de vendas</b></div><div class="pilar tilt"><span>02</span><b>Tecnologia e IA aplicada</b></div><div class="pilar tilt"><span>03</span><b>Negociação</b></div><div class="pilar tilt"><span>04</span><b>Mercado e marketing</b></div><div class="pilar tilt"><span>05</span><b>Desenvolvimento pessoal</b></div></div>
       <div class="actions center-a"><a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a></div>
@@ -893,7 +904,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     </div>
     <div class="wrap">
       <div class="venue-grid">
-        <figure class="v-big"><img src="fotos/local/shopping-noite-v2.jpg" alt="Entrada do Flamboyant Shopping à noite, com palmeiras iluminadas" decoding="async"><figcaption>Flamboyant Shopping</figcaption></figure>
+        <figure class="v-big"><img src="fotos/kit-flamboyant.jpg" alt="Fachada do Flamboyant Hall" decoding="async"><figcaption>Flamboyant Hall</figcaption></figure>
         <figure><img src="fotos/local/parque-noite-v2.jpg" alt="Parque Flamboyant iluminado à noite" decoding="async"><figcaption>Parque Flamboyant, ao lado</figcaption></figure>
         <div class="v-info">
           <span class="v-k">Endereço</span>

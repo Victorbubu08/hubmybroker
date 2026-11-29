@@ -19,7 +19,7 @@
    "id": "conexao",
    "nome": "Cota Conexão",
    "total": 4,
-   "vendidas": 2,
+   "vendidas": 1,
    "valor": 25000
   },
   {
@@ -33,7 +33,7 @@
    "id": "protagonista",
    "nome": "Cota Protagonista",
    "total": 7,
-   "vendidas": 3,
+   "vendidas": 2,
    "valor": 25000
   },
   {
@@ -60,8 +60,8 @@
   {
    "id": "master",
    "nome": "Cota Master",
-   "total": 1,
-   "vendidas": 0,
+   "total": 2,
+   "vendidas": 1,
    "valor": 60000
   },
   {

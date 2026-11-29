@@ -535,6 +535,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .tier .hl{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:5px;text-align:left}
 .tier .hl li{font-size:13px;padding-left:18px;position:relative;opacity:.9}
 .tier .hl li:before{content:"";position:absolute;left:0;top:.45em;width:9px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+
+/* fotos dos palestrantes no mesmo tratamento: fundo azul da identidade, cor e contraste iguais, sombra azul embaixo */
+.card{background:radial-gradient(90% 70% at 50% 100%,rgba(58,107,255,.45),transparent 70%),linear-gradient(180deg,#0b1838,#050816)}
+.card img{filter:contrast(1.06) saturate(.9) brightness(.98)}
+.card img.full{object-position:50% 18%}
+.card .shade{background:linear-gradient(180deg,transparent 40%,rgba(5,8,22,.55) 62%,rgba(5,8,22,.96))}
+.card.on{box-shadow:inset 0 0 0 1px rgba(58,107,255,.55),0 30px 70px rgba(31,79,255,.28)}
+.card.on::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);z-index:4}
 </style>
 </head>
 <body>
@@ -757,39 +765,45 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         </article>
         <article class="talk tilt">
           <div class="talk-top"><span class="n">02</span><span class="tema">Falta de cliente qualificado</span></div>
-          <h3>Onde está o cliente de 2027</h3>
+          <h3>O futuro imediato do mercado imobiliário e suas oportunidades</h3>
           <ul><li>O que os dados mostram sobre a demanda do próximo ano</li><li>Onde prospectar antes do concorrente</li><li>Tendências que mudam a forma de vender imóvel</li></ul>
           <div class="talk-who"><img src="fotos/2027/marcus.webp" alt="" decoding="async" width="48" height="48"><div><b>Marcus Araújo</b><small>Dados e tendências do mercado imobiliário</small></div></div>
         </article>
         <article class="talk tilt">
           <div class="talk-top"><span class="n">03</span><span class="tema">Cliente que não fecha</span></div>
-          <h3>Leia o cliente, conduza o fechamento</h3>
+          <h3>Decifrando o cliente: da leitura comportamental à decisão de compra</h3>
           <ul><li>Como identificar o perfil de quem está na sua frente</li><li>Adaptar a conversa a cada perfil</li><li>Conduzir da visita até a assinatura</li></ul>
           <div class="talk-who"><img src="fotos/2027/jorge.webp" alt="" decoding="async" width="48" height="48"><div><b>Dr. Jorge Rodrigues</b><small>Perfil comportamental</small></div></div>
         </article>
         <article class="talk tilt">
           <div class="talk-top"><span class="n">04</span><span class="tema">Venda que trava no crédito</span></div>
-          <h3>Crédito que fecha venda</h3>
+          <h3>Crédito que vende: estratégias de financiamento para fechar mais negócios</h3>
           <ul><li>Antecipar o financiamento no início do atendimento</li><li>Os pontos que mais travam uma aprovação</li><li>Conduzir o cliente pelo crédito sem perder a venda</li></ul>
           <div class="talk-who"><img src="fotos/2027/murilo.webp" alt="" decoding="async" width="48" height="48"><div><b>Murilo Arjona</b><small>Financiamento imobiliário</small></div></div>
         </article>
         <article class="talk tilt">
           <div class="talk-top"><span class="n">05</span><span class="tema">Mês sem previsibilidade</span></div>
-          <h3>Do mês bom ao ano previsível</h3>
+          <h3>Finanças do corretor: como transformar a comissão em patrimônio e estabilidade financeira</h3>
           <ul><li>Organizar uma renda que vem em comissão</li><li>Reserva e planejamento para os meses fracos</li><li>Fazer o dinheiro do ano trabalhar a seu favor</li></ul>
           <div class="talk-who"><img src="fotos/2027/raul.webp" alt="" decoding="async" width="48" height="48"><div><b>Raul Sena</b><small>Finança pessoal do corretor</small></div></div>
         </article>
         <article class="talk tilt">
           <div class="talk-top"><span class="n">06</span><span class="tema">Ser só mais um corretor</span></div>
-          <h3>Reforma tributária para quem vende imóvel</h3>
+          <h3>Reforma tributária para quem vende imóveis</h3>
           <ul><li>O que muda na compra e venda de imóveis</li><li>Como explicar a reforma para o seu cliente</li><li>Usar o tema para virar o consultor que o cliente procura</li></ul>
           <div class="talk-who"><img src="fotos/2027/pedro.webp" alt="" decoding="async" width="48" height="48"><div><b>Pedro Fonseca</b><small>Reforma tributária</small></div></div>
         </article>
         <article class="talk tilt">
           <div class="talk-top"><span class="n">07</span><span class="tema">Atender quem está começando</span></div>
-          <h3>O cliente do primeiro imóvel</h3>
-          <ul><li>Quem é o comprador do primeiro imóvel hoje</li><li>O que ele precisa entender antes de comprar</li><li>Como guiar essa primeira compra até as chaves</li></ul>
-          <div class="talk-who"><img src="fotos/2027/coletes.webp" alt="" decoding="async" width="48" height="48"><div><b>Colete Consultoria</b><small>O primeiro imóvel</small></div></div>
+          <h3>Minha Casa, Minha Vida: da oportunidade ao fechamento</h3>
+          <ul><li>Quem é o comprador do primeiro imóvel hoje</li><li>As regras do programa que destravam a compra</li><li>Como conduzir essa venda até as chaves</li></ul>
+          <div class="talk-who"><img src="fotos/2027/coletes.webp" alt="" decoding="async" width="48" height="48"><div><b>Colete Consultoria</b><small>Minha Casa, Minha Vida</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">08</span><span class="tema">Vender sozinho</span></div>
+          <h3>Além das vendas: o poder das parcerias para o corretor</h3>
+          <ul><li>Parcerias que trazem cliente sem anúncio</li><li>Como dividir negócio e multiplicar resultado</li><li>Construir uma rede que vende por você</li></ul>
+          <div class="talk-who"><div><b>Guilherme Nogueira</b><small>Parcerias para o corretor</small></div></div>
         </article>
         <article class="talk talk-more tilt">
           <div class="talk-top"><span class="n">+</span><span class="tema">Também no palco</span></div>
@@ -1147,7 +1161,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   }
   function tick(){
     renderLot();
-    var target=(lot()===3&&Date.now()<TURN)?TURN:EVENT;
+    var target=EVENT; /* sem data de virada: conta até o evento */
     var t=Math.max(0,Math.floor((target-Date.now())/1000));
     var d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60;
     document.getElementById("cd-d").textContent=p(d);
@@ -1201,7 +1215,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     {name:"Dr. Jorge Rodrigues",ig:"drjorge.rodrigues",role:"Perfil Comportamental",img:"fotos/2027/jorge.webp",full:true},
     {name:"Marcus Araújo",ig:"marcusarauj0",role:"Dados e tendências do mercado imobiliário",img:"fotos/2027/marcus.webp",full:true},
     {name:"Raul Sena",ig:"oraulsena",role:"Finança pessoal do corretor",img:"fotos/2027/raul.webp",full:true},
-    {name:"Colete Consultoria",ig:"coleteconsultoria",role:"O primeiro imóvel",img:"fotos/2027/coletes.webp",full:true},
+    {name:"Colete Consultoria",ig:"coleteconsultoria",role:"Minha Casa, Minha Vida",img:"fotos/2027/coletes.webp",full:true},
+    {name:"Guilherme Nogueira",ig:"guilhermenogueirabh",role:"Parcerias para o corretor"},
     {name:"Camila Alcântara",role:"FGR"},
     {name:"Raphael Rios",role:"Confirmado 2027",img:"fotos/2027/raphael.webp"},
     {name:"Leandro Batista",role:"Confirmado 2027",img:"fotos/2027/leandro.webp"},

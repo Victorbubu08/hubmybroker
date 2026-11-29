@@ -564,6 +564,37 @@ main > section + section::before{content:"";position:absolute;left:8%;right:8%;t
 .btn-fill{box-shadow:0 0 0 1px rgba(143,168,255,.35),0 10px 40px rgba(30,63,255,.55)}
 .pilar,.parc,.mbx-txt,.mbx-n div,.cota,.dor,.talk,.venue-perks li{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(143,168,255,.16)}
 .pilar:hover,.talk:hover,.dor:hover{box-shadow:0 0 0 1px rgba(47,93,255,.5),0 20px 50px rgba(30,63,255,.25)}
+
+/* palestrantes: cards oficiais e cards no mesmo estilo */
+.sp-grupo{margin:36px 0 14px}
+.sp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sp-card{position:relative;display:block;aspect-ratio:3/4;border-radius:22px;overflow:hidden;text-decoration:none;color:var(--fg);background:linear-gradient(180deg,#0b1a52,#04081c);box-shadow:0 0 0 1px rgba(143,168,255,.22),0 24px 60px rgba(4,10,40,.6);transition:transform .4s,box-shadow .4s}
+.sp-card:hover{box-shadow:0 0 0 1px rgba(47,93,255,.7),0 30px 70px rgba(30,63,255,.35)}
+.sp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-glass{background:radial-gradient(90% 60% at 50% 30%,rgba(47,93,255,.55),transparent 70%),linear-gradient(180deg,#0d2a9c,#061036 70%)}
+.sp-ph{position:absolute;inset:0 0 34% 0;overflow:hidden;background:linear-gradient(180deg,#2F5DFF,#0d2a9c)}
+.sp-glass .sp-ph img{mix-blend-mode:luminosity;filter:contrast(1.1) brightness(1.05)}
+.sp-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.sp-box{position:absolute;left:12px;right:12px;bottom:12px;display:grid;gap:4px;padding:16px;border-radius:16px;background:rgba(30,63,255,.32);border:1px solid rgba(143,168,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sp-ok{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.sp-box b{font-family:var(--display);font-weight:400;font-size:clamp(22px,1.9vw,28px);line-height:1;text-transform:uppercase}
+.sp-box small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-top:6px}
+.sp-tema{font-size:14px;line-height:1.3;font-weight:600}
+.sp-ig{font-family:var(--mono);font-size:11px;color:var(--label);margin-top:4px}
+.sp-more{text-align:center;margin:22px 0 0;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--label)}
+@media (max-width:1000px){.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.sp-grid{gap:10px}.sp-box{left:8px;right:8px;bottom:8px;padding:10px}.sp-tema{font-size:12px}}
+.talk-ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;font-family:var(--display);font-size:18px;background:linear-gradient(135deg,var(--accent-deep),#0b1838);color:#fff}
+.talk-who img{border-radius:50%;object-fit:cover;object-position:50% 15%}
+/* local: vídeo do Ronaldo */
+.v-vid-row{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:16px}
+.v-vid{border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(143,168,255,.3),0 24px 60px rgba(30,63,255,.3);background:#000}
+.v-vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.v-vid-txt{display:grid;gap:12px}.v-vid-txt h3{margin:0;font-size:clamp(30px,3vw,46px);line-height:1}.v-vid-txt p{margin:0;color:var(--muted);max-width:56ch}
+@media (max-width:760px){.v-vid-row{grid-template-columns:1fr}.v-vid{max-width:360px;margin:0 auto}}
+/* laranja como cor secundária, como nas chamadas da campanha */
+:root{--accent-2:#FF5A1F}
+.pilar span,.talk .n,.dor .n{color:var(--accent-2)}
 </style>
 </head>
 <body>
@@ -756,6 +787,19 @@ main > section + section::before{content:"";position:absolute;left:8%;right:8%;t
 
   <section class="speakers" id="palestrantes">
     <div class="wrap">
+      <div class="head">
+          <p class="eyebrow">Palestrantes e temas</p>
+          <h2 class="title">Quem sobe ao <span class="muted">palco em 2027</span></h2>
+          <p class="sub">Grandes nomes do mercado, cada um com um tema que resolve uma dor de quem vende imóvel.</p>
+      </div>
+      <p class="eyebrow sp-grupo">Palestrantes convidados</p>
+      <div class="sp-grid"><a class="sp-card sp-img tilt" href="https://www.instagram.com/oraulsena/" target="_blank" rel="noopener"><img src="fotos/2027/card-raul.jpg" alt="Raul Sena, palestrante confirmado. Tema: Finanças do corretor: como transformar a comissão em patrimônio e estabilidade financeira" loading="lazy" decoding="async"></a><a class="sp-card sp-img tilt" href="https://www.instagram.com/coleteconsultoria/" target="_blank" rel="noopener"><img src="fotos/2027/card-colete.jpg" alt="Colete Consultoria, palestrante confirmado. Tema: Minha Casa, Minha Vida: da oportunidade ao fechamento" loading="lazy" decoding="async"></a><a class="sp-card sp-img tilt" href="https://www.instagram.com/guilhermenogueirabh/" target="_blank" rel="noopener"><img src="fotos/2027/card-guilherme.jpg" alt="Guilherme Nogueira, palestrante confirmado. Tema: Além das vendas: o poder das parcerias para o corretor" loading="lazy" decoding="async"></a><a class="sp-card sp-img tilt" href="https://www.instagram.com/phftax/" target="_blank" rel="noopener"><img src="fotos/2027/card-pedro.jpg" alt="Pedro Fonseca, palestrante confirmado. Tema: Reforma tributária para quem vende imóveis" loading="lazy" decoding="async"></a><a class="sp-card sp-img tilt" href="https://www.instagram.com/muriloarjona/" target="_blank" rel="noopener"><img src="fotos/2027/card-murilo.jpg" alt="Murilo Arjona, palestrante confirmado. Tema: Crédito que vende: estratégias de financiamento para fechar mais negócios" loading="lazy" decoding="async"></a><a class="sp-card sp-img tilt" href="https://www.instagram.com/drjorge.rodrigues/" target="_blank" rel="noopener"><img src="fotos/2027/card-jorge.jpg" alt="Dr. Jorge Rodrigues, palestrante confirmado. Tema: Decifrando o cliente: da leitura comportamental à decisão de compra" loading="lazy" decoding="async"></a><a class="sp-card sp-glass tilt" href="https://www.instagram.com/geilson.motiva/" target="_blank" rel="noopener" aria-label="Geilson Motiva: Mentalidade blindada: disciplina, resiliência e propósito"><span class="sp-ph"><img src="fotos/2027/geilson.jpg" alt="" loading="lazy" decoding="async"></span><span class="sp-box"><span class="sp-ok">Palestrante confirmado</span><b>Geilson Motiva</b><small>Tema da palestra</small><span class="sp-tema">Mentalidade blindada: disciplina, resiliência e propósito</span><span class="sp-ig">@geilson.motiva</span></span></a><a class="sp-card sp-glass tilt" href="https://www.instagram.com/camila.alcantarafgr/" target="_blank" rel="noopener" aria-label="Camila Alcantara: Ambição sem limites: até onde você quer chegar?"><span class="sp-ph"><img src="fotos/2027/camila.jpg" alt="" loading="lazy" decoding="async"></span><span class="sp-box"><span class="sp-ok">Palestrante confirmado</span><b>Camila Alcantara</b><small>Tema da palestra</small><span class="sp-tema">Ambição sem limites: até onde você quer chegar?</span><span class="sp-ig">@camila.alcantarafgr</span></span></a></div>
+      <p class="sp-more">Ainda tem muito conteúdo por vir. Aguarde as próximas confirmações!</p>
+      <p class="eyebrow sp-grupo">Palestrantes internos e painéis com especialistas</p>
+      <div class="sp-grid"><a class="sp-card sp-glass tilt" href="https://www.instagram.com/ronaldodantasjr/" target="_blank" rel="noopener" aria-label="Ronaldo Dantas: Evolua ou Morra: o futuro sob a perspectiva de 5 indicadores"><span class="sp-ph"><img src="fotos/2027/ronaldo.webp" alt="" loading="lazy" decoding="async"></span><span class="sp-box"><span class="sp-ok">Palestrante interno</span><b>Ronaldo Dantas</b><small>Tema da palestra</small><span class="sp-tema">Evolua ou Morra: o futuro sob a perspectiva de 5 indicadores</span><span class="sp-ig">@ronaldodantasjr</span></span></a><a class="sp-card sp-glass tilt" href="https://www.instagram.com/oleandro.batista/" target="_blank" rel="noopener" aria-label="Leandro Batista: Negociação: construa valor antes de ouvir o pedido de desconto"><span class="sp-ph"><img src="fotos/2027/leandro.webp" alt="" loading="lazy" decoding="async"></span><span class="sp-box"><span class="sp-ok">Palestrante interno</span><b>Leandro Batista</b><small>Tema da palestra</small><span class="sp-tema">Negociação: construa valor antes de ouvir o pedido de desconto</span><span class="sp-ig">@oleandro.batista</span></span></a><a class="sp-card sp-glass tilt" href="https://www.instagram.com/victor_mbi/" target="_blank" rel="noopener" aria-label="Victor Albuquerque: O novo luxo é viver bem: a revolução wellness no mercado imobiliário"><span class="sp-ph"><img src="fotos/2027/victor.webp" alt="" loading="lazy" decoding="async"></span><span class="sp-box"><span class="sp-ok">Palestrante interno</span><b>Victor Albuquerque</b><small>Tema da palestra</small><span class="sp-tema">O novo luxo é viver bem: a revolução wellness no mercado imobiliário</span><span class="sp-ig">@victor_mbi</span></span></a><a class="sp-card sp-glass tilt" href="https://www.instagram.com/raphasrios/" target="_blank" rel="noopener" aria-label="Raphael Rios: Alta performance não é acaso: a disciplina por trás dos grandes resultados"><span class="sp-ph"><img src="fotos/2027/raphael.webp" alt="" loading="lazy" decoding="async"></span><span class="sp-box"><span class="sp-ok">Palestrante interno</span><b>Raphael Rios</b><small>Tema da palestra</small><span class="sp-tema">Alta performance não é acaso: a disciplina por trás dos grandes resultados</span><span class="sp-ig">@raphasrios</span></span></a></div>
+      <p class="sp-more">Ainda tem muito conteúdo por vir. Aguarde as próximas confirmações!</p>
+      <div class="actions center-a"><a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a></div>
+      <div hidden>
       <div class="sp-top">
         <div class="head">
           <p class="eyebrow">Palestrantes e temas</p>
@@ -770,6 +814,7 @@ main > section + section::before{content:"";position:absolute;left:8%;right:8%;t
       <div class="carousel" id="carousel" aria-roledescription="carrossel">
         <div class="track" id="track"></div>
       </div>
+      </div>
     </div>
     <div class="wrap head center" style="margin-top:72px">
       <p class="eyebrow">Os temas da Academia de Vendas 27</p>
@@ -779,60 +824,127 @@ main > section + section::before{content:"";position:absolute;left:8%;right:8%;t
     <div class="wrap">
       <div class="talks">
         <article class="talk tilt">
-          <div class="talk-top"><span class="n">01</span><span class="tema">Vender mais, com método</span></div>
-          <h3>Uma venda a cada 49 minutos: o método da My Broker</h3>
-          <ul><li>A rotina comercial que faz o time vender todo dia</li><li>Como transformar contato em visita e visita em proposta</li><li>Os números que ele acompanha toda semana</li></ul>
-          <div class="talk-who"><img src="fotos/2027/ronaldo.webp" alt="" decoding="async" width="48" height="48"><div><b>Ronaldo Dantas</b><small>CEO · My Broker</small></div></div>
+          <div class="talk-top"><span class="n">01</span><span class="tema">Palestrante interno</span></div>
+          <h3>Evolua ou Morra: o futuro sob a perspectiva de 5 indicadores</h3>
+          <ul><li>Retrospectiva de 2026</li><li>Riscos de 2027: juros, reforma e estoque</li><li>O avanço da IA</li><li>Onde está o crescimento no Brasil: a valorização do metro quadrado</li><li>Investimento estrangeiro</li></ul>
+          <div class="talk-who"><img src="fotos/2027/ronaldo.webp" alt="" decoding="async" loading="lazy" width="48" height="48"><div><b>Ronaldo Dantas</b><small>Palestrante interno</small></div></div>
         </article>
         <article class="talk tilt">
-          <div class="talk-top"><span class="n">02</span><span class="tema">Falta de cliente qualificado</span></div>
-          <h3>O futuro imediato do mercado imobiliário e suas oportunidades</h3>
-          <ul><li>O que os dados mostram sobre a demanda do próximo ano</li><li>Onde prospectar antes do concorrente</li><li>Tendências que mudam a forma de vender imóvel</li></ul>
-          <div class="talk-who"><img src="fotos/2027/marcus.webp" alt="" decoding="async" width="48" height="48"><div><b>Marcus Araújo</b><small>Dados e tendências do mercado imobiliário</small></div></div>
+          <div class="talk-top"><span class="n">02</span><span class="tema">Painel e palestra</span></div>
+          <h3>Os que choram e os que vendem lenços: entre o cenário econômico e a oportunidade</h3>
+          <ul><li>Quem está preparado para continuar vendendo?</li><li>Cenário futuro</li><li>Como se preparar</li><li>Respostas para objeções</li></ul>
+          <div class="talk-who"><span class="talk-ico">AV</span><div><b>Painel com especialistas</b><small>Nome revelado em breve</small></div></div>
         </article>
         <article class="talk tilt">
-          <div class="talk-top"><span class="n">03</span><span class="tema">Cliente que não fecha</span></div>
-          <h3>Decifrando o cliente: da leitura comportamental à decisão de compra</h3>
-          <ul><li>Como identificar o perfil de quem está na sua frente</li><li>Adaptar a conversa a cada perfil</li><li>Conduzir da visita até a assinatura</li></ul>
-          <div class="talk-who"><img src="fotos/2027/jorge.webp" alt="" decoding="async" width="48" height="48"><div><b>Dr. Jorge Rodrigues</b><small>Perfil comportamental</small></div></div>
+          <div class="talk-top"><span class="n">03</span><span class="tema">Painel e palestra</span></div>
+          <h3>Distrato zero: como antecipar riscos e proteger suas vendas</h3>
+          <ul><li>Por que os distratos estão subindo</li><li>Qualificar a renda antes da proposta</li><li>Acompanhamento até a chave</li><li>Transmitir clareza do processo ao cliente</li></ul>
+          <div class="talk-who"><span class="talk-ico">AV</span><div><b>Palestrante interno</b><small>Nome revelado em breve</small></div></div>
         </article>
         <article class="talk tilt">
-          <div class="talk-top"><span class="n">04</span><span class="tema">Venda que trava no crédito</span></div>
-          <h3>Crédito que vende: estratégias de financiamento para fechar mais negócios</h3>
-          <ul><li>Antecipar o financiamento no início do atendimento</li><li>Os pontos que mais travam uma aprovação</li><li>Conduzir o cliente pelo crédito sem perder a venda</li></ul>
-          <div class="talk-who"><img src="fotos/2027/murilo.webp" alt="" decoding="async" width="48" height="48"><div><b>Murilo Arjona</b><small>Financiamento imobiliário</small></div></div>
+          <div class="talk-top"><span class="n">04</span><span class="tema">Painel e palestra</span></div>
+          <h3>Grandes negócios não têm CEP: a força dos lançamentos regionais</h3>
+          <ul><li>Leitura do crescimento urbano e dos novos vetores de valorização</li><li>Enxergar potencial na própria região</li><li>Domínio de produto</li><li>Estratégia comercial na prática</li></ul>
+          <div class="talk-who"><span class="talk-ico">AV</span><div><b>Palestrante convidado</b><small>Nome revelado em breve</small></div></div>
         </article>
         <article class="talk tilt">
-          <div class="talk-top"><span class="n">05</span><span class="tema">Mês sem previsibilidade</span></div>
-          <h3>Finanças do corretor: como transformar a comissão em patrimônio e estabilidade financeira</h3>
-          <ul><li>Organizar uma renda que vem em comissão</li><li>Reserva e planejamento para os meses fracos</li><li>Fazer o dinheiro do ano trabalhar a seu favor</li></ul>
-          <div class="talk-who"><img src="fotos/2027/raul.webp" alt="" decoding="async" width="48" height="48"><div><b>Raul Sena</b><small>Finança pessoal do corretor</small></div></div>
+          <div class="talk-top"><span class="n">05</span><span class="tema">Painel e palestra</span></div>
+          <h3>Prospecção é escolha: quem cria oportunidades não depende da sorte</h3>
+          <ul><li>Canais de prospecção</li><li>Rotina de prospecção</li><li>Roteiros de primeira abordagem</li><li>Números que geram resultado</li></ul>
+          <div class="talk-who"><span class="talk-ico">AV</span><div><b>Painel com especialistas</b><small>Nome revelado em breve</small></div></div>
         </article>
         <article class="talk tilt">
-          <div class="talk-top"><span class="n">06</span><span class="tema">Ser só mais um corretor</span></div>
-          <h3>Reforma tributária para quem vende imóveis</h3>
-          <ul><li>O que muda na compra e venda de imóveis</li><li>Como explicar a reforma para o seu cliente</li><li>Usar o tema para virar o consultor que o cliente procura</li></ul>
-          <div class="talk-who"><img src="fotos/2027/pedro.webp" alt="" decoding="async" width="48" height="48"><div><b>Pedro Fonseca</b><small>Reforma tributária</small></div></div>
+          <div class="talk-top"><span class="n">06</span><span class="tema">Painel e palestra</span></div>
+          <h3>Enquanto você vende, a IA trabalha: produtividade na sua rotina</h3>
+          <ul><li>O que e como delegar à IA</li><li>Latitude na prática: organização no CRM e automações</li><li>Tempo de resposta e comandos prontos</li><li>O que o cliente pergunta nas buscas</li></ul>
+          <div class="talk-who"><span class="talk-ico">AV</span><div><b>Painel com especialistas</b><small>Nome revelado em breve</small></div></div>
         </article>
         <article class="talk tilt">
-          <div class="talk-top"><span class="n">07</span><span class="tema">Atender quem está começando</span></div>
-          <h3>Minha Casa, Minha Vida: da oportunidade ao fechamento</h3>
-          <ul><li>Quem é o comprador do primeiro imóvel hoje</li><li>As regras do programa que destravam a compra</li><li>Como conduzir essa venda até as chaves</li></ul>
-          <div class="talk-who"><img src="fotos/2027/coletes.webp" alt="" decoding="async" width="48" height="48"><div><b>Colete Consultoria</b><small>Minha Casa, Minha Vida</small></div></div>
+          <div class="talk-top"><span class="n">07</span><span class="tema">Painel e palestra</span></div>
+          <h3>Do post à visita: conteúdo que gera atendimento</h3>
+          <ul><li>Formatos que geram conversa e que a IA não consegue transmitir</li><li>O que o cliente quer ver e saber</li><li>Rotina mínima de conteúdo</li><li>Do direct para o WhatsApp</li></ul>
+          <div class="talk-who"><span class="talk-ico">AV</span><div><b>Palestrante convidada</b><small>Nome revelado em breve</small></div></div>
         </article>
         <article class="talk tilt">
-          <div class="talk-top"><span class="n">08</span><span class="tema">Vender sozinho</span></div>
+          <div class="talk-top"><span class="n">08</span><span class="tema">Palestrante interno</span></div>
+          <h3>Negociação: construa valor antes de ouvir o pedido de desconto</h3>
+          <ul><li>Técnicas para iniciar uma negociação</li><li>Perguntas de diagnóstico</li><li>Ancorar valor antes do preço</li><li>Concessões planejadas</li><li>Fechar sem destruir a comissão</li></ul>
+          <div class="talk-who"><img src="fotos/2027/leandro.webp" alt="" decoding="async" loading="lazy" width="48" height="48"><div><b>Leandro Batista</b><small>Palestrante interno</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">09</span><span class="tema">Painel e palestra</span></div>
+          <h3>Corretor global: venda sem fronteiras</h3>
+          <ul><li>Por que o brasileiro busca dolarizar e diversificar o patrimônio no exterior</li><li>Por que estrangeiros investem no imobiliário brasileiro</li><li>Perfil, comportamento e prospecção</li><li>Ferramentas, canais e processos</li></ul>
+          <div class="talk-who"><span class="talk-ico">AV</span><div><b>Painel com especialistas</b><small>Nome revelado em breve</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">10</span><span class="tema">Painel e palestra</span></div>
+          <h3>O litoral é o destino. O imóvel é o negócio</h3>
+          <ul><li>O mercado das experiências</li><li>Para quem é esse tipo de produto</li><li>Como funciona a rentabilidade de temporada</li><li>Leitura da cidade e das movimentações</li></ul>
+          <div class="talk-who"><span class="talk-ico">AV</span><div><b>Palestrante convidado</b><small>Nome revelado em breve</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">11</span><span class="tema">Palestrante interno</span></div>
+          <h3>O novo luxo é viver bem: a revolução wellness no mercado imobiliário</h3>
+          <ul><li>O crescimento da busca por saúde, bem-estar e qualidade de vida</li><li>O que caracteriza um empreendimento wellness</li><li>Cases de empreendimentos que já incorporam o conceito</li><li>Vender valor e experiência, não só metragem</li></ul>
+          <div class="talk-who"><img src="fotos/2027/victor.webp" alt="" decoding="async" loading="lazy" width="48" height="48"><div><b>Victor Albuquerque</b><small>Palestrante interno</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">12</span><span class="tema">Palestrante convidado</span></div>
           <h3>Além das vendas: o poder das parcerias para o corretor</h3>
-          <ul><li>Parcerias que trazem cliente sem anúncio</li><li>Como dividir negócio e multiplicar resultado</li><li>Construir uma rede que vende por você</li></ul>
-          <div class="talk-who"><div><b>Guilherme Nogueira</b><small>Parcerias para o corretor</small></div></div>
+          <ul><li>Diversificar a renda além da venda e da locação</li><li>Oportunidades com construtoras, incorporadoras e outros profissionais</li><li>Transformar clientes em rede de conexões comerciais</li><li>Modelos de parceria e remuneração por indicação</li></ul>
+          <div class="talk-who"><span class="talk-ico">AV</span><div><b>Guilherme Nogueira</b><small>Palestrante convidado</small></div></div>
         </article>
-        <article class="talk talk-more tilt">
-          <div class="talk-top"><span class="n">+</span><span class="tema">Também no palco</span></div>
-          <h3>IA aplicada à rotina do corretor e mais nomes confirmados</h3>
-          <p>Camila Alcântara (FGR), Raphael Rios, Leandro Batista e Victor Albuquerque. Os temas destas palestras serão anunciados em breve, e toda quarta-feira revelamos um novo palestrante.</p>
-          <a class="btn btn-fill" href="#ingressos"><span>Garantir meu lugar</span></a>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">13</span><span class="tema">Palestrante convidado</span></div>
+          <h3>Minha Casa, Minha Vida: da oportunidade ao fechamento</h3>
+          <ul><li>Como vender para o segmento que movimenta o mercado</li></ul>
+          <div class="talk-who"><img src="fotos/2027/coletes.webp" alt="" decoding="async" loading="lazy" width="48" height="48"><div><b>Colete Consultoria</b><small>Palestrante convidado</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">14</span><span class="tema">Palestrante convidado</span></div>
+          <h3>Finanças do corretor: como transformar a comissão em patrimônio e estabilidade financeira</h3>
+          
+          <div class="talk-who"><img src="fotos/2027/raul.webp" alt="" decoding="async" loading="lazy" width="48" height="48"><div><b>Raul Sena</b><small>Palestrante convidado</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">15</span><span class="tema">Palestrante convidado</span></div>
+          <h3>Reforma tributária para quem vende imóveis</h3>
+          
+          <div class="talk-who"><img src="fotos/2027/pedro.webp" alt="" decoding="async" loading="lazy" width="48" height="48"><div><b>Pedro Fonseca</b><small>Palestrante convidado</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">16</span><span class="tema">Palestrante convidado</span></div>
+          <h3>Crédito que vende: estratégias de financiamento para fechar mais negócios</h3>
+          
+          <div class="talk-who"><img src="fotos/2027/murilo.webp" alt="" decoding="async" loading="lazy" width="48" height="48"><div><b>Murilo Arjona</b><small>Palestrante convidado</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">17</span><span class="tema">Palestrante convidado</span></div>
+          <h3>Decifrando o cliente: da leitura comportamental à decisão de compra</h3>
+          
+          <div class="talk-who"><img src="fotos/2027/jorge.webp" alt="" decoding="async" loading="lazy" width="48" height="48"><div><b>Dr. Jorge Rodrigues</b><small>Palestrante convidado</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">18</span><span class="tema">Palestrante convidado</span></div>
+          <h3>Mentalidade blindada: disciplina, resiliência e propósito</h3>
+          
+          <div class="talk-who"><img src="fotos/2027/geilson.jpg" alt="" decoding="async" loading="lazy" width="48" height="48"><div><b>Geilson Motiva</b><small>Palestrante convidado</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">19</span><span class="tema">Palestrante convidada</span></div>
+          <h3>Ambição sem limites: até onde você quer chegar?</h3>
+          
+          <div class="talk-who"><img src="fotos/2027/camila.jpg" alt="" decoding="async" loading="lazy" width="48" height="48"><div><b>Camila Alcantara</b><small>Palestrante convidada</small></div></div>
+        </article>
+        <article class="talk tilt">
+          <div class="talk-top"><span class="n">20</span><span class="tema">Palestrante interno</span></div>
+          <h3>Alta performance não é acaso: a disciplina por trás dos grandes resultados</h3>
+          
+          <div class="talk-who"><img src="fotos/2027/raphael.webp" alt="" decoding="async" loading="lazy" width="48" height="48"><div><b>Raphael Rios</b><small>Palestrante interno</small></div></div>
         </article>
       </div>
+      <p class="sp-more">Ainda tem muito conteúdo por vir. Aguarde as próximas confirmações!</p>
     </div>
     <div class="wrap head center" style="margin-top:72px">
       <p class="eyebrow">As dores de quem vende imóvel, hoje e em 2027</p>
@@ -841,13 +953,13 @@ main > section + section::before{content:"";position:absolute;left:8%;right:8%;t
     </div>
     <div class="wrap">
       <div class="dores">
-        <article class="dor tilt"><span class="n">01</span><h3>Falta de cliente qualificado</h3><p>Onde está a demanda de 2027 e como chegar nela antes do concorrente.</p><div class="quem">Marcus Araújo<small>Dados e tendências do mercado imobiliário</small></div></article>
-        <article class="dor tilt"><span class="n">02</span><h3>Cliente que não fecha</h3><p>Ler o perfil de quem está na sua frente e conduzir a conversa até a assinatura.</p><div class="quem">Dr. Jorge Rodrigues<small>Perfil comportamental</small></div></article>
-        <article class="dor tilt"><span class="n">03</span><h3>Venda que trava no crédito</h3><p>Destravar o financiamento que segura o fechamento, sem susto para você nem para o cliente.</p><div class="quem">Murilo Arjona<small>Financiamento imobiliário</small></div></article>
-        <article class="dor tilt"><span class="n">04</span><h3>Mês sem previsibilidade</h3><p>Organizar o dinheiro para parar de viver de comissão em comissão.</p><div class="quem">Raul Sena<small>Finança pessoal do corretor</small></div></article>
-        <article class="dor tilt"><span class="n">05</span><h3>Ser só mais um corretor</h3><p>Virar a autoridade que o cliente consulta, começando pelo que a reforma tributária muda na compra de imóvel.</p><div class="quem">Pedro Fonseca<small>Reforma tributária</small></div></article>
-        <article class="dor tilt"><span class="n">06</span><h3>Vender mais, com método</h3><p>O método de quem vende um imóvel a cada 49 minutos, mostrado no palco, passo a passo.</p><div class="quem">Ronaldo Dantas<small>CEO · My Broker</small></div></article>
-        <article class="dor tilt"><span class="n">07</span><h3>Baixa produtividade</h3><p>IA aplicada à rotina: prospectar, responder e acompanhar cliente sem perder o dia no celular.</p><div class="quem">IA aplicada<small>Tema da edição 2027</small></div></article>
+        <article class="dor tilt"><span class="n">01</span><h3>Falta de cliente qualificado</h3><p>Onde está a demanda de 2027 e como chegar nela antes do concorrente.</p><div class="quem">Painel com especialistas<small>Prospecção é escolha</small></div></article>
+        <article class="dor tilt"><span class="n">02</span><h3>Cliente que não fecha</h3><p>Ler o perfil de quem está na sua frente e conduzir a conversa até a assinatura.</p><div class="quem">Dr. Jorge Rodrigues<small>Decifrando o cliente</small></div></article>
+        <article class="dor tilt"><span class="n">03</span><h3>Venda que trava no crédito</h3><p>Destravar o financiamento que segura o fechamento, sem susto para você nem para o cliente.</p><div class="quem">Murilo Arjona<small>Crédito que vende</small></div></article>
+        <article class="dor tilt"><span class="n">04</span><h3>Mês sem previsibilidade</h3><p>Organizar o dinheiro para parar de viver de comissão em comissão.</p><div class="quem">Raul Sena<small>Finanças do corretor</small></div></article>
+        <article class="dor tilt"><span class="n">05</span><h3>Ser só mais um corretor</h3><p>Virar a autoridade que o cliente consulta, começando pelo que a reforma tributária muda na compra de imóvel.</p><div class="quem">Pedro Fonseca<small>Reforma tributária para quem vende imóveis</small></div></article>
+        <article class="dor tilt"><span class="n">06</span><h3>Vender mais, com método</h3><p>Os 5 indicadores que mostram para onde o mercado vai em 2027: juros, reforma, estoque, IA e investimento estrangeiro.</p><div class="quem">Ronaldo Dantas<small>Evolua ou Morra</small></div></article>
+        <article class="dor tilt"><span class="n">07</span><h3>Baixa produtividade</h3><p>IA aplicada à rotina: prospectar, responder e acompanhar cliente sem perder o dia no celular.</p><div class="quem">Painel com especialistas<small>Enquanto você vende, a IA trabalha</small></div></article>
         <article class="dor cta tilt"><span class="n" style="color:rgba(0,0,0,.6)">13 e 14 jan</span><h3>Comece 2027 resolvendo tudo isso</h3><p>Pass, VIP ou Ultra, em até 12x no cartão.</p><a class="btn" href="#ingressos"><span>Ver ingressos</span></a></article>
       </div>
     </div>
@@ -913,9 +1025,13 @@ main > section + section::before{content:"";position:absolute;left:8%;right:8%;t
       <p class="sub">Os dois dias acontecem no Flamboyant Hall, dentro do Flamboyant Shopping, o maior shopping do Centro-Oeste e ponto turístico de Goiânia, no Jardim Goiás. Perto do aeroporto, com uma rede completa de restaurantes e cafés, o Comfort Suítes Flamboyant ao lado e o Parque Flamboyant em frente.</p>
     </div>
     <div class="wrap">
+      <div class="v-vid-row">
+        <div class="v-vid tilt"><video controls playsinline preload="none" poster="video/local-poster.jpg"><source src="video/local.mp4" type="video/mp4"></video></div>
+        <div class="v-vid-txt"><p class="eyebrow">Ronaldo Dantas apresenta o local</p><h3>Todo mundo merece o melhor lugar da casa</h3><p>Aperte o play e conheça o Flamboyant Hall pelos olhos de quem criou a Academia: o palco, a estrutura e toda a conveniência do maior shopping do Centro-Oeste.</p><div class="actions"><a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a></div></div>
+      </div>
       <div class="venue-grid">
-        <figure class="v-big"><img src="fotos/local/shopping-noite-v2.jpg" alt="Entrada do Flamboyant Shopping à noite, com palmeiras iluminadas" decoding="async"><figcaption>Flamboyant Shopping</figcaption></figure>
-        <figure><img src="fotos/local/parque-noite-v2.jpg" alt="Parque Flamboyant iluminado à noite" decoding="async"><figcaption>Parque Flamboyant, ao lado</figcaption></figure>
+        <figure class="v-big"><img src="fotos/local/hall-fachada.jpg" alt="Fachada do Flamboyant Hall" decoding="async"><figcaption>Flamboyant Hall</figcaption></figure>
+        <figure><img src="fotos/local/hall-aereo.jpg" alt="Vista aérea do Flamboyant Hall" decoding="async"><figcaption>Vista aérea</figcaption></figure>
         <div class="v-info">
           <span class="v-k">Endereço</span>
           <h3>Flamboyant Hall</h3>
@@ -1053,9 +1169,9 @@ main > section + section::before{content:"";position:absolute;left:8%;right:8%;t
           <h3>Cota Master</h3>
           <span class="val">R$ 60 mil</span>
           <div class="vagas"><div class="vg"><i data-p="0"></i></div><small><b class="vg-n">1</b> de 2 vagas preenchidas</small></div>
-          <p class="resumo">Protagonismo nos dois dias: palco, Talk Broker com o Ronaldo e vídeos.</p>
+          <p class="resumo">Protagonismo nos dois dias: Talk Broker com o Ronaldo, palco livre, camarim e vídeos.</p>
           
-          <details><summary>Ver benefícios</summary><ul><li>Palco nos dois dias do evento: 12 min no palco principal em cada dia</li><li>15 min de Talk Broker com o Ronaldo Dantas</li><li>Vídeo da marca de 1 min na abertura e no encerramento do evento</li><li>Ativação e sorteio no palco, com menção</li><li>3 posts (antes, durante e depois do evento) + reels com o Talk Broker</li><li>Entrevista exclusiva pós-evento</li><li>Logo em materiais institucionais e menção nominal durante o evento</li><li>Participação no Podcast AV</li><li>Prioridade na próxima edição</li><li>10 ingressos de cortesia</li></ul></details>
+          <details><summary>Ver benefícios</summary><ul><li>Talk Broker de 15 min com Ronaldo Dantas no palco (primeiro dia)</li><li>12 min de palco com apresentação livre (segundo dia)</li><li>Entrevista exclusiva no camarim com participação do Ronaldo Dantas</li><li>Ativação da marca nos canais de comunicação, com posts em collab nas redes sociais e divulgação dinâmica no evento</li><li>Vídeo de 1 min na abertura e no encerramento dos dois dias de evento</li><li>Participação no Podcast AV</li><li>14 ingressos: 10 Pass e 4 Ultra</li></ul></details>
           <a class="btn btn-fill" href="https://wa.me/5562998810378?text=Ol%C3%A1%21%20Quero%20a%20Cota%20Master%20da%20Academia%20de%20Vendas%2027%20%28R%24%2060%20mil%29." target="_blank" rel="noopener"><span>Quero esta cota</span></a>
         </article>
         <article class="cota c3d" data-cota="vip" style="--i:7">
@@ -1079,8 +1195,8 @@ main > section + section::before{content:"";position:absolute;left:8%;right:8%;t
           <a class="btn btn-fill" href="https://wa.me/5562998810378?text=Ol%C3%A1%21%20Quero%20a%20Cota%20Assinatura%20da%20Academia%20de%20Vendas%2027%20%28R%24%20100%20mil%29." target="_blank" rel="noopener"><span>Quero esta cota</span></a>
         </article>
       </div>
-      <div class="head center" style="margin-top:56px"><p class="eyebrow">Cota Protagonista</p><h2 class="title">As 7 palestras que a sua marca pode assinar</h2><p class="sub">Uma marca por palestra. Escolha o tema que mais combina com o seu público.</p></div>
-      <div class="palestras-cota"><a href="https://www.instagram.com/marcusarauj0/" target="_blank" rel="noopener"><b>Marcus Araújo</b><span>O futuro imediato do mercado imobiliário e suas oportunidades</span><small>@marcusarauj0</small></a><a href="https://www.instagram.com/oraulsena/" target="_blank" rel="noopener"><b>Raul Sena</b><span>Finanças do corretor: como transformar a comissão em patrimônio e estabilidade financeira</span><small>@oraulsena</small></a><a href="https://www.instagram.com/coleteconsultoria/" target="_blank" rel="noopener"><b>Colete Consultoria</b><span>Minha Casa, Minha Vida: da oportunidade ao fechamento</span><small>@coleteconsultoria</small></a><a href="https://www.instagram.com/guilhermenogueirabh/" target="_blank" rel="noopener"><b>Guilherme Nogueira</b><span>Além das vendas: o poder das parcerias para o corretor</span><small>@guilhermenogueirabh</small></a><a href="https://www.instagram.com/phftax/" target="_blank" rel="noopener"><b>Pedro Fonseca</b><span>Reforma tributária para quem vende imóveis</span><small>@phftax</small></a><a href="https://www.instagram.com/muriloarjona/" target="_blank" rel="noopener"><b>Murilo Arjona</b><span>Crédito que vende: estratégias de financiamento para fechar mais negócios</span><small>@muriloarjona</small></a><a href="https://www.instagram.com/drjorge.rodrigues/" target="_blank" rel="noopener"><b>Dr. Jorge Rodrigues</b><span>Decifrando o cliente: da leitura comportamental à decisão de compra</span><small>@drjorge.rodrigues</small></a></div>
+      <div class="head center" style="margin-top:56px"><p class="eyebrow">Cota Protagonista</p><h2 class="title">As palestras que a sua marca pode assinar</h2><p class="sub">Uma marca por palestra. Escolha o tema que mais combina com o seu público.</p></div>
+      <div class="palestras-cota"><a href="https://www.instagram.com/oraulsena/" target="_blank" rel="noopener"><b>Raul Sena</b><span>Finanças do corretor: como transformar a comissão em patrimônio e estabilidade financeira</span><small>@oraulsena</small></a><a href="https://www.instagram.com/coleteconsultoria/" target="_blank" rel="noopener"><b>Colete Consultoria</b><span>Minha Casa, Minha Vida: da oportunidade ao fechamento</span><small>@coleteconsultoria</small></a><a href="https://www.instagram.com/guilhermenogueirabh/" target="_blank" rel="noopener"><b>Guilherme Nogueira</b><span>Além das vendas: o poder das parcerias para o corretor</span><small>@guilhermenogueirabh</small></a><a href="https://www.instagram.com/phftax/" target="_blank" rel="noopener"><b>Pedro Fonseca</b><span>Reforma tributária para quem vende imóveis</span><small>@phftax</small></a><a href="https://www.instagram.com/muriloarjona/" target="_blank" rel="noopener"><b>Murilo Arjona</b><span>Crédito que vende: estratégias de financiamento para fechar mais negócios</span><small>@muriloarjona</small></a><a href="https://www.instagram.com/drjorge.rodrigues/" target="_blank" rel="noopener"><b>Dr. Jorge Rodrigues</b><span>Decifrando o cliente: da leitura comportamental à decisão de compra</span><small>@drjorge.rodrigues</small></a><a href="https://www.instagram.com/geilson.motiva/" target="_blank" rel="noopener"><b>Geilson Motiva</b><span>Mentalidade blindada: disciplina, resiliência e propósito</span><small>@geilson.motiva</small></a><a href="https://www.instagram.com/camila.alcantarafgr/" target="_blank" rel="noopener"><b>Camila Alcantara</b><span>Ambição sem limites: até onde você quer chegar?</span><small>@camila.alcantarafgr</small></a></div>
       <p class="cotas-note">Valores por edição. Fale com o time comercial para condições de pagamento e ativações sob medida.</p>
     </div>
   </section>

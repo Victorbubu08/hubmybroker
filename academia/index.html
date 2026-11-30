@@ -753,6 +753,22 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
 .po-ph{left:33%;right:33%;top:3%;height:54%}
 .po-ph img{position:absolute;max-width:none;width:auto;height:auto;left:0;top:0;opacity:0;transition:opacity .4s}
 .po-ph img.ok{opacity:1}
+/* 30/11 c: ordem de conversão (hero com contador, dores, tema, para quem, palestrantes, autoridade, ingressos, local, FAQ, CTA) */
+.hero-lot{display:inline-flex;align-items:center;gap:10px;margin:18px 0 0;background:rgba(232,56,15,.18);border:1px solid rgba(255,90,31,.6);border-radius:999px;padding:10px 18px;font-size:15px}
+.hero-lot b{color:var(--accent-2);font-variant-numeric:tabular-nums}
+.hero-lot .dot{width:9px;height:9px;border-radius:50%;background:var(--bar);animation:blink 1.2s infinite}
+.t44-dois{margin:28px 0 0;font-family:var(--display);font-size:clamp(28px,3vw,44px);text-transform:uppercase;line-height:1;color:var(--accent)}
+.deep{margin:14px 0 0;text-align:center;font-size:14px}
+.prova .deep{text-align:left}
+.deep a{color:var(--label);text-decoration:underline;text-underline-offset:3px}
+.pgrid .tier h3{font-size:clamp(36px,3.4vw,52px)}
+.pgrid .kicker{font-size:13px}
+.pgrid .hl li{font-size:15px;font-weight:500}
+.after-t{max-width:760px;margin:26px auto 0;text-align:center;display:grid;gap:8px;justify-items:center}
+.after-t p{margin:0;font-size:15px;color:var(--muted)}
+.after-t b{color:var(--fg)}
+.after-t .btn{margin-top:8px}
+.btn-xl{padding:22px 42px;font-size:16px}
 </style>
 </head>
 <body>
@@ -762,7 +778,7 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
     <span class="curto" id="lot-curto">2º lote</span>
     <span id="lot-msg">2º lote aberto · faltam para a Academia de Vendas 27</span>
     <div class="clock" aria-label="Tempo até o evento">
-      <span><b id="cd-d">00</b><small>dias</small></span>
+      <span><b id="cd-d">44</b><small>dias</small></span>
       <span><b id="cd-h">00</b><small>horas</small></span>
       <span><b id="cd-m">00</b><small>min</small></span>
       <span><b id="cd-s">00</b><small>seg</small></span>
@@ -791,10 +807,11 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
       </h1>
       <p class="lead"><strong>2 dias intensos de treinamento presencial</strong> para corretores, gestores, donos de imobiliárias e incorporadores.</p>
       <div class="actions">
-        <a class="btn btn-fill" href="#ingressos"><span data-hero-cta>Garantir o meu ingresso</span></a>
+        <a class="btn btn-fill" href="#ingressos"><span data-hero-cta>Garantir meu ingresso</span></a>
         <a class="btn btn-line" href="https://wa.me/5562998810378?text=Ol%C3%A1!%20Quero%20levar%20a%20equipe%20da%20minha%20imobili%C3%A1ria%20para%20a%20Academia%20de%20Vendas%2027." target="_blank" rel="noopener"><span>Levar meu time</span></a>
       </div>
-      <div class="proof">
+      <p class="hero-lot"><span class="dot"></span><b>2º lote aberto</b> · faltam <b data-lot-left>44 dias</b> para a Academia</p>
+      <script>(function(){var d=Math.max(0,Math.floor((new Date("2027-01-13T08:00:00-03:00").getTime()-Date.now())/86400000));document.querySelectorAll("[data-lot-left]").forEach(function(el){el.textContent=d+(d===1?" dia":" dias")})})();</script><div class="proof">
         <div class="faces" aria-hidden="true">
           <img src="fotos/rostos/chris-gardner.jpg" alt="">
           <img src="fotos/rostos/thiago-nigro.jpg" alt="">
@@ -803,30 +820,23 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
         </div>
         <p><strong>+19.500 profissionais</strong><br>já passaram pela Academia</p>
       </div>
-      <nav class="topicos" aria-label="Assuntos da página"><a href="#tema">Tema</a><a href="#para-quem">Para quem é</a><a href="#palestrantes">Palestrantes</a><a href="#ingressos">Ingressos</a><a href="#local">Local</a><a href="#duvidas">Dúvidas</a><a href="patrocinio.html">Quero patrocinar</a></nav>
+      <nav class="topicos" aria-label="Assuntos da página"><a href="#tema">Tema</a><a href="#para-quem">Para quem é</a><a href="#palestrantes">Palestrantes</a><a href="#ingressos">Ingressos</a><a href="#local">Local</a><a href="#duvidas">Dúvidas</a></nav>
     </div>
   </section>
 
-  <section class="prova" id="quem-criou">
+  <section class="dores-s" id="dores">
+    <div class="wrap head center" style="margin-top:0" style="margin-top:72px">
+      <p class="eyebrow">As dores de quem vende imóvel, hoje e em 2027</p>
+      <h2 class="title">Se você sente uma dessas dores, precisa estar lá</h2>
+      <p class="sub">O mercado mudou: cliente mais informado, crédito mais difícil, IA no atendimento e reforma tributária chegando. Quem não se prepara fica pelo caminho. Cada tema da Academia ataca uma dor real, com quem resolve isso na prática, todos os dias.</p>
+    </div>
     <div class="wrap">
-      <div class="prova-top">
-        <div class="prova-txt">
-          <p class="eyebrow">Desde 2016 · Goiânia, São Paulo e Balneário Camboriú</p>
-          <h2 class="title">+19.500 profissionais já passaram pela Academia</h2>
-          <p class="sub">Criada por Ronaldo Dantas e pela My Broker, a imobiliária que vende um imóvel a cada 49 minutos. Em 2027, a Academia volta para casa, em Goiânia.</p>
-        </div>
-        <img class="prova-img" src="fotos/2027/ronaldo.webp" alt="Ronaldo Dantas, criador da Academia de Vendas" width="720" height="969" loading="lazy" decoding="async">
-      </div>
-      <div class="prova-n">
-        <div class="tilt"><strong>+19.500</strong><span>profissionais desde 2016</span></div>
-        <div class="tilt"><strong>49 min</strong><span>uma venda a cada 49 minutos na My Broker</span></div>
-        <div class="tilt"><strong>R$ 4,7 bi</strong><span>em vendas da My Broker em 2025</span></div>
-        <div class="tilt"><strong>+80 lojas</strong><span>e 3.200 corretores na My Broker</span></div>
-      </div>
-      <div class="alumni prova-alumni">
-        <p class="eyebrow">Grandes nomes que já passaram pelo nosso palco</p>
-        <div class="names"><div class="names-track" id="names-a"></div></div>
-        <div class="names rev"><div class="names-track" id="names-b"></div></div>
+      <div class="dores dores5">
+        <article class="dor tilt"><span class="n">01</span><h3>Falta de cliente qualificado</h3><p>Onde está a demanda de 2027 e como chegar nela antes do concorrente.</p><div class="quem">Painel com especialistas<small>Prospecção é escolha</small></div></article>
+        <article class="dor tilt"><span class="n">02</span><h3>Cliente que não fecha</h3><p>Ler o perfil de quem está na sua frente e conduzir a conversa até a assinatura.</p><div class="quem">Dr. Jorge Rodrigues<small>Decifrando o cliente</small></div></article>
+        <article class="dor tilt"><span class="n">03</span><h3>Venda que trava no crédito</h3><p>Destravar o financiamento que segura o fechamento, sem susto para você nem para o cliente.</p><div class="quem">Murilo Arjona<small>Crédito que vende</small></div></article>
+        <article class="dor tilt"><span class="n">04</span><h3>Ser só mais um corretor</h3><p>Virar a autoridade que o cliente consulta, começando pelo que a reforma tributária muda na compra de imóvel.</p><div class="quem">Pedro Fonseca<small>Reforma tributária para quem vende imóveis</small></div></article>
+        <article class="dor tilt"><span class="n">05</span><h3>Baixa produtividade</h3><p>IA aplicada à rotina: prospectar, responder e acompanhar cliente sem perder o dia no celular.</p><div class="quem">Painel com especialistas<small>Enquanto você vende, a IA trabalha</small></div></article>
       </div>
     </div>
   </section>
@@ -842,20 +852,7 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
     </div>
     <div class="wrap pil-w"><p class="eyebrow pil-k">Os 5 pilares de educação do evento</p><div class="pilares"><div class="pilar tilt"><span>01</span><b>Técnicas avançadas de vendas</b></div><div class="pilar tilt"><span>02</span><b>Tecnologia e IA aplicada</b></div><div class="pilar tilt"><span>03</span><b>Negociação</b></div><div class="pilar tilt"><span>04</span><b>Mercado e marketing</b></div><div class="pilar tilt"><span>05</span><b>Desenvolvimento pessoal</b></div></div>
     </div>
-      <div class="wrap head center t44d" style="margin-top:72px">
-      <p class="eyebrow">As dores de quem vende imóvel, hoje e em 2027</p>
-      <h2 class="title">Se você sente uma dessas dores, precisa estar lá</h2>
-      <p class="sub">O mercado mudou: cliente mais informado, crédito mais difícil, IA no atendimento e reforma tributária chegando. Quem não se prepara fica pelo caminho. Cada tema da Academia ataca uma dor real, com quem resolve isso na prática, todos os dias.</p>
-    </div>
-    <div class="wrap t44d">
-      <div class="dores dores5">
-        <article class="dor tilt"><span class="n">01</span><h3>Falta de cliente qualificado</h3><p>Onde está a demanda de 2027 e como chegar nela antes do concorrente.</p><div class="quem">Painel com especialistas<small>Prospecção é escolha</small></div></article>
-        <article class="dor tilt"><span class="n">02</span><h3>Cliente que não fecha</h3><p>Ler o perfil de quem está na sua frente e conduzir a conversa até a assinatura.</p><div class="quem">Dr. Jorge Rodrigues<small>Decifrando o cliente</small></div></article>
-        <article class="dor tilt"><span class="n">03</span><h3>Venda que trava no crédito</h3><p>Destravar o financiamento que segura o fechamento, sem susto para você nem para o cliente.</p><div class="quem">Murilo Arjona<small>Crédito que vende</small></div></article>
-        <article class="dor tilt"><span class="n">04</span><h3>Ser só mais um corretor</h3><p>Virar a autoridade que o cliente consulta, começando pelo que a reforma tributária muda na compra de imóvel.</p><div class="quem">Pedro Fonseca<small>Reforma tributária para quem vende imóveis</small></div></article>
-        <article class="dor tilt"><span class="n">05</span><h3>Baixa produtividade</h3><p>IA aplicada à rotina: prospectar, responder e acompanhar cliente sem perder o dia no celular.</p><div class="quem">Painel com especialistas<small>Enquanto você vende, a IA trabalha</small></div></article>
-      </div>
-    </div>
+          <div class="wrap"><p class="t44-dois">Dois dias para voltar vendendo mais.</p></div>
   </section>
 
   <section class="fit" id="para-quem">
@@ -918,55 +915,80 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
         <p class="eyebrow">Os temas principais de 2027</p>
         <ol><li><span class="n">01</span><b>Evolua ou Morra: o futuro sob a perspectiva de 5 indicadores</b><small>Ronaldo Dantas</small></li><li><span class="n">02</span><b>Distrato zero: como antecipar riscos e proteger suas vendas</b></li><li><span class="n">03</span><b>Prospecção é escolha: quem cria oportunidades não depende da sorte</b></li><li><span class="n">04</span><b>Enquanto você vende, a IA trabalha: produtividade na sua rotina</b></li><li><span class="n">05</span><b>Negociação: construa valor antes de ouvir o pedido de desconto</b><small>Leandro Batista</small></li><li><span class="n">06</span><b>Crédito que vende: estratégias de financiamento para fechar mais negócios</b><small>Murilo Arjona</small></li><li><span class="n">07</span><b>Reforma tributária para quem vende imóveis</b><small>Pedro Fonseca</small></li><li><span class="n">08</span><b>Decifrando o cliente: da leitura comportamental à decisão de compra</b><small>Dr. Jorge Rodrigues</small></li></ol>
         <div class="actions center-a"><a class="btn btn-line" href="temas.html"><span>Ver programação completa</span></a></div>
+        <p class="deep"><a href="temas.html">Conhecer todos os palestrantes e temas →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prova" id="autoridade">
+    <div class="wrap">
+      <div class="prova-top">
+        <div class="prova-txt">
+          <p class="eyebrow">Desde 2016 · Goiânia, São Paulo e Balneário Camboriú</p>
+          <h2 class="title">+19.500 profissionais já passaram pela Academia</h2>
+          <p class="sub">Criada por Ronaldo Dantas, CEO da My Broker. Em 2027 ele sobe ao palco para mostrar como faz.</p>
+          <p class="deep"><a href="criador.html">Saiba mais sobre o criador da Academia de Vendas →</a></p>
+        </div>
+        <img class="prova-img" src="fotos/2027/ronaldo.webp" alt="Ronaldo Dantas, criador da Academia de Vendas" width="720" height="969" loading="lazy" decoding="async">
+      </div>
+      <div class="prova-n">
+        <div class="tilt"><strong>+19.500</strong><span>profissionais desde 2016</span></div>
+        <div class="tilt"><strong>49 min</strong><span>uma venda a cada 49 minutos na My Broker</span></div>
+        <div class="tilt"><strong>R$ 4,7 bi</strong><span>em vendas da My Broker em 2025</span></div>
+        <div class="tilt"><strong>+80 lojas</strong><span>e 3.200 corretores na My Broker</span></div>
+      </div>
+      <div class="alumni prova-alumni">
+        <p class="eyebrow">Grandes nomes que já passaram pelo nosso palco</p>
+        <div class="names"><div class="names-track" id="names-a"></div></div>
+        <div class="names rev"><div class="names-track" id="names-b"></div></div>
       </div>
     </div>
   </section>
 
   <section id="ingressos">
     <div class="wrap head center">
-      <p class="eyebrow">13 e 14 de janeiro de 2027 · Flamboyant Hall</p>
+      <p class="eyebrow">Ingressos</p>
       <h2 class="title" id="lot-title">Reserve seu lugar no 2º lote</h2>
-<p class="sub" id="lot-sub">Parcele em até 12x no cartão e receba a confirmação na hora, no seu e-mail.</p>
+<p class="sub" id="lot-sub">13 e 14 de janeiro de 2027 · Flamboyant Hall · Goiânia<br>Parcele em até 12x no cartão. Confirmação imediata no e-mail.</p>
       <ol class="lots" aria-label="Lotes de ingresso" id="lots"></ol>
       <div class="urg" id="urg">
         <div class="urg-a"><span class="dot"></span><b>2º lote aberto</b><span>O 1º lote esgotou. No próximo lote, o Pass sobe para <s>R$ 719,90</s> <em>R$ 914,04</em>.</span></div>
-        <div class="urg-b"><span>Faltam</span><b data-lot-left>— dias</b><span>para a Academia</span></div>
+        <div class="urg-b"><span>Faltam</span><b data-lot-left>44 dias</b><span>para a Academia</span></div>
       </div>
-      <p class="pick">Em uma frase: o <b>Pass</b> é o conteúdo, o <b>VIP</b> é o conteúdo com conforto e o <b>Ultra</b> é o conteúdo com acompanhamento depois do evento.</p>
+      <script>(function(){var d=Math.max(0,Math.floor((new Date("2027-01-13T08:00:00-03:00").getTime()-Date.now())/86400000));document.querySelectorAll("[data-lot-left]").forEach(function(el){el.textContent=d+(d===1?" dia":" dias")})})();</script>
+      <p class="pick" hidden>Em uma frase: o <b>Pass</b> é o conteúdo, o <b>VIP</b> é o conteúdo com conforto e o <b>Ultra</b> é o conteúdo com acompanhamento depois do evento.</p>
     </div>
     <div class="wrap">
       <div class="pgrid">
         <article class="tier t1 tilt">
           <h3>PASS</h3>
-          <span class="kicker">Para viver os 2 dias</span>
-          <p class="tw">Para quem quer o conteúdo completo e o networking, sem extras.</p>
+          <span class="kicker">Garanta sua entrada</span>
+          <ul class="hl"><li>Os 2 dias completos + todas as palestras</li><li>Networking com milhares de profissionais</li><li>Certificado oficial</li><li>Festa de encerramento</li></ul>
           <div class="pbox"><span class="was" data-was="pass"></span><span class="inst" data-inst="pass">12x de</span><span class="price" data-price="pass">R$ 74,45</span><span class="cash" data-cash="pass">ou R$ 719,90 à vista</span></div>
-          <a class="btn" data-buy="Pass" href="#" target="_blank" rel="noopener"><span>Comprar o Pass</span></a>
-          <p class="take">Você leva</p>
-          <ul class="hl"><li>Os 2 dias, 13 e 14 de janeiro</li><li>Todas as palestras, com os 12 palestrantes confirmados</li><li>Networking com o mercado imobiliário do país</li><li>Credencial e certificado de participação</li><li>Festa de encerramento</li></ul>
+          <a class="btn" data-buy="Pass" href="#" target="_blank" rel="noopener"><span>Comprar Pass</span></a>
         </article>
         <article class="tier t2 tilt">
-          <span class="tag">Conforto nos 2 dias</span>
           <h3>VIP</h3>
-          <span class="kicker">Para chegar e já sentar</span>
-          <p class="tw">Para quem não quer fila nem disputar lugar, e quer um espaço para conversar com calma.</p>
+          <span class="kicker">Acesso preferencial</span>
+          <p class="take">Tudo do Pass +</p>
+          <ul class="hl"><li>Credenciamento prioritário</li><li>Lugar marcado</li><li>Área VIP com coffee</li></ul>
           <div class="pbox"><span class="was" data-was="vip"></span><span class="inst" data-inst="vip">12x de</span><span class="price" data-price="vip">R$ 175,51</span><span class="cash" data-cash="vip">ou R$ 1.697,00 à vista</span></div>
-          <a class="btn" data-buy="VIP" href="#" target="_blank" rel="noopener"><span>Comprar o VIP</span></a>
-          <p class="take">Tudo do Pass, e mais</p>
-          <ul class="hl"><li>Credenciamento rápido, sem fila</li><li>Lugar marcado nos 2 dias</li><li>Área VIP com coffee</li></ul>
+          <a class="btn" data-buy="VIP" href="#" target="_blank" rel="noopener"><span>Comprar VIP</span></a>
         </article>
         <article class="tier t3 tilt">
-          <span class="tag">Com acompanhamento</span>
           <h3>ULTRA</h3>
-          <span class="kicker">Para sair com plano e mentoria</span>
-          <p class="tw">Para quem quer aplicar o que viu, com os mentores por perto nos 90 dias seguintes.</p>
+          <span class="kicker">Acesso total + acompanhamento</span>
+          <p class="take">Tudo do VIP +</p>
+          <ul class="hl"><li>Podcast AV</li><li>90 dias de acompanhamento com mentores</li><li>Acervo completo de todas as edições anteriores</li></ul>
           <div class="pbox"><span class="was" data-was="ultra"></span><span class="inst" data-inst="ultra">12x de</span><span class="price" data-price="ultra">R$ 1.040,00</span><span class="cash" data-cash="ultra">ou R$ 11.997,00 à vista</span></div>
           <a class="btn" data-buy="Ultra" href="#" target="_blank" rel="noopener"><span>Quero o Ultra</span></a>
-          <p class="take">Tudo do VIP, e mais</p>
-          <ul class="hl"><li>90 dias de acompanhamento com Ronaldo Dantas e Victor Albuquerque</li><li>Encontro com os palestrantes</li><li>Entrevista no Podcast AV com o Ronaldo</li><li>Valet do Flamboyant Shopping</li><li>Acervo de todas as edições anteriores</li><li>Desconto nas próximas edições</li></ul>
         </article>
       </div>
-      <p class="pnote">Nenhum ingresso inclui almoço: o Flamboyant Shopping tem restaurantes a poucos passos do palco. Pagamento pela Hotmart, em até 12x no cartão, com confirmação na hora no seu e-mail.</p>
+      <div class="after-t">
+        <p><b>Garantia de 7 dias:</b> se desistir em até 7 dias após a compra, devolvemos 100% do valor.</p>
+        <p><b>Quer levar sua equipe?</b> Chame no WhatsApp e receba condições especiais.</p>
+        <a class="btn btn-line" href="https://wa.me/5562998810378?text=Ol%C3%A1%2C%20equipe%20do%20Ronaldo!%20Quero%20ajuda%20com%20o%20ingresso%20da%20Academia%20de%20Vendas%2027." target="_blank" rel="noopener"><span>Falar com a equipe do Ronaldo no WhatsApp</span></a>
+      </div>
     </div>
   </section>
 
@@ -983,7 +1005,7 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
             <li><b>Hotel ao lado</b><span>Comfort Suítes Flamboyant</span></li>
             <li><b>Perto do aeroporto</b><span>fácil para quem vem de fora</span></li>
           </ul>
-          <div class="actions"><a class="btn btn-line" href="https://maps.google.com/?q=Flamboyant+Hall,+Flamboyant+Shopping,+Goi%C3%A2nia" target="_blank" rel="noopener"><span>Como chegar</span></a><a class="btn btn-line" href="#hospedagem"><span>Onde se hospedar</span></a></div>
+          <div class="actions"><a class="btn btn-line" href="https://maps.google.com/?q=Flamboyant+Hall,+Flamboyant+Shopping,+Goi%C3%A2nia" target="_blank" rel="noopener"><span>Como chegar</span></a><a class="btn btn-line" href="local.html"><span>Ver detalhes do local e hospedagem</span></a></div>
         </div>
       </div>
     </div>
@@ -997,13 +1019,10 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
     <div class="wrap">
       <div class="faq">
         <details open><summary>Quando e onde será a edição de 2027?</summary><p>Nos dias 13 e 14 de janeiro de 2027, no Flamboyant Hall, dentro do Flamboyant Shopping, em Goiânia.</p></details>
-        <details><summary>Para quem é o evento?</summary><p>Para corretores de imóveis, gestores comerciais, donos de imobiliárias, profissionais de lançamentos e quem está entrando no mercado e já vai atender clientes. Não é para quem não trabalha com imóveis nem para quem procura um curso básico, como tirar o CRECI.</p></details>
-        <details><summary>Quero levar a equipe da minha imobiliária. Tenho desconto?</summary><p>Sim! Chame a equipe do Ronaldo no WhatsApp e receba a proposta para o time da sua imobiliária.</p></details>
-        <details><summary>Inclui almoço?</summary><p>Não. O Flamboyant Shopping tem restaurantes a poucos passos do palco, e o ingresso VIP tem área com coffee.</p></details>
+        <details><summary>Preciso fazer parte da My Broker para participar?</summary><p>Não! O evento e toda a programação são abertos para todo o mercado.</p></details>
         <details><summary>E se eu mudar de ideia?</summary><p>Você tem garantia de 7 dias: se pedir em até 7 dias após a compra, recebe 100% do valor da compra.</p></details>
+        <details><summary>Quero levar a equipe da minha imobiliária. Tenho desconto?</summary><p>Sim! Chame a equipe do Ronaldo no WhatsApp e receba a proposta para o time da sua imobiliária.</p></details>
         <details><summary>Tem certificado?</summary><p>Sim. Após a finalização do evento, pela plataforma, você emite o seu Certificado Oficial de Participação.</p></details>
-        <details><summary>Quero patrocinar o evento. Como faço?</summary><p>Veja as cotas, o público e o que a sua marca pode ter na <a href="patrocinio.html">página de patrocínio</a>, ou fale com a equipe no <a href="https://wa.me/5562998810378?text=Ol%C3%A1!%20Quero%20patrocinar%20a%20Academia%20de%20Vendas%2027." target="_blank" rel="noopener">WhatsApp</a>.</p></details>
-        <details id="hospedagem"><summary>Não sou de Goiânia. Como devo preparar a minha ida?</summary><p>Nós temos parceiros que vão te guiar nas melhores escolhas de passagens, hospedagem, alimentação e pontos turísticos. Agência de turismo parceira da Academia de Vendas: TripGO, <a href="https://wa.me/556292157531" target="_blank" rel="noopener">(62) 9215-7531</a>, <a href="https://www.instagram.com/tripgoviagens/" target="_blank" rel="noopener">@tripgoviagens</a>. Rede de hotéis parceira: Atlantica Hospitality International, com o cupom de desconto <b>ACADEMIADEVENDAS</b>.</p></details>
       </div>
     </div>
   </section>
@@ -1016,12 +1035,28 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
       <h2>Quem domina o mercado <em>passou por aqui</em></h2>
       <p class="sub" id="close-sub">Seja parte dos próximos 10 anos da Academia de Vendas.</p>
       <div class="actions">
-        <a class="btn btn-fill" href="#ingressos"><span>Quero participar</span></a>
-        <a class="btn btn-line" href="https://wa.me/5562998810378?text=Ol%C3%A1%2C%20equipe%20do%20Ronaldo!%20Quero%20ajuda%20para%20escolher%20meu%20ingresso%20da%20Academia%20de%20Vendas%2027." target="_blank" rel="noopener"><span>Falar no WhatsApp</span></a>
+        <a class="btn btn-fill btn-xl" href="#ingressos"><span>Garantir meu ingresso</span></a>
+        <a class="btn btn-line" href="https://wa.me/5562998810378?text=Ol%C3%A1%2C%20equipe%20do%20Ronaldo!%20Quero%20ajuda%20para%20escolher%20meu%20ingresso%20da%20Academia%20de%20Vendas%2027." target="_blank" rel="noopener"><span>Fale com a equipe do Ronaldo</span></a>
       </div>
-      <p class="cl-sp">Tem uma marca para o mercado imobiliário? <a href="patrocinio.html">Quero patrocinar a Academia →</a></p>
     </div>
   </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1051,7 +1086,7 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
 
 
 </main>
-<nav class="sidenav" id="sidenav" aria-label="Ir para o assunto"><a href="#tema" data-s="tema"><i></i><span>Tema</span></a><a href="#para-quem" data-s="para-quem"><i></i><span>Para quem é</span></a><a href="#palestrantes" data-s="palestrantes"><i></i><span>Palestrantes</span></a><a href="#ingressos" data-s="ingressos"><i></i><span>Ingressos</span></a><a href="#local" data-s="local"><i></i><span>Local</span></a><a href="#duvidas" data-s="duvidas"><i></i><span>Dúvidas</span></a><a class="sn-cta" href="#ingressos"><span>Garantir o meu ingresso</span></a></nav>
+<nav class="sidenav" id="sidenav" aria-label="Ir para o assunto"><a href="#dores" data-s="dores"><i></i><span>Dores</span></a><a href="#tema" data-s="tema"><i></i><span>Tema</span></a><a href="#para-quem" data-s="para-quem"><i></i><span>Para quem é</span></a><a href="#palestrantes" data-s="palestrantes"><i></i><span>Palestrantes</span></a><a href="#ingressos" data-s="ingressos"><i></i><span>Ingressos</span></a><a href="#local" data-s="local"><i></i><span>Local</span></a><a href="#duvidas" data-s="duvidas"><i></i><span>Dúvidas</span></a><a class="sn-cta" href="#ingressos"><span>Garantir o meu ingresso</span></a></nav>
 
 <footer>
   <div class="wrap">

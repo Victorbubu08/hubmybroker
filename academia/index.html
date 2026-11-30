@@ -640,6 +640,21 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
 .av-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 0 0 1px rgba(255,179,138,.25),0 24px 60px rgba(232,56,15,.35)}
 .av-grid img:nth-child(2){transform:translateY(-18px)}
 @media (max-width:860px){.av-band .wrap{grid-template-columns:1fr}.av-grid{gap:8px}.av-grid img{border-radius:14px}.av-grid img:nth-child(2){transform:none}}
+/* 29/11: cards dos palestrantes em código, foto limpa em cima e textos embaixo */
+.pa.pc{aspect-ratio:auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#3a1408,#1a0803 55%,#120502);box-shadow:0 0 0 1px rgba(255,150,100,.28),0 24px 60px rgba(30,8,2,.6);transition:transform .4s var(--ease),box-shadow .4s}
+.pa.pc:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--accent),0 28px 70px rgba(232,56,15,.35)}
+.pc-ph{position:relative;aspect-ratio:1/1.02;overflow:hidden;background:radial-gradient(80% 70% at 50% 30%,#ff7a3d,#a3290a 70%)}
+.pc-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.pa.pc:hover .pc-ph img{transform:scale(1.04)}
+.pc-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,transparent,#2e1006)}
+.pc-b{display:flex;flex-direction:column;gap:4px;padding:14px 20px 22px;flex:1}
+.pc-ok{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--label);letter-spacing:.04em}
+.pc-ok::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.pc-n{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.1vw,32px);line-height:1;text-transform:uppercase;color:#fff;margin-top:2px}
+.pc-ig{font-size:12px;color:var(--accent)}
+.pc-k{align-self:flex-start;margin-top:12px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--accent-deep);color:#fff;padding:3px 9px;border-radius:4px}
+.pc-t{margin:6px 0 0;font-size:14px;line-height:1.35;color:var(--muted)}
+.pc-t b{color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -663,7 +678,7 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
     <header class="nav">
       <div class="wrap">
         <a class="logo logo-av" href="#topo"><img src="fotos/avatar/av-01.jpg" alt="" width="40" height="40"><b>ACADEMIA DE VENDAS <span>27</span></b><small>by My Broker</small></a>
-        <ul><li><a href="#edicoes">Edições</a></li><li><a href="#quem-criou">Quem criou</a></li><li><a href="#palestrantes">Palestrantes</a></li><li><a href="#programacao">Programação</a></li><li><a href="#ingressos">Ingressos</a></li><li><a href="#local">Data e local</a></li><li><a href="#patrocinio">Patrocínio</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+        <ul><li><a href="#local">Data e local</a></li><li><a href="#edicoes">Edições</a></li><li><a href="#quem-criou">Quem criou</a></li><li><a href="#palestrantes">Palestrantes</a></li><li><a href="#programacao">Programação</a></li><li><a href="#ingressos">Ingressos</a></li><li><a href="#patrocinio">Patrocínio</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
         <a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a>
       </div>
     </header>
@@ -690,7 +705,7 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
         </div>
         <p><strong>+19.500 profissionais</strong><br>já passaram pela Academia</p>
       </div>
-      <nav class="topicos" aria-label="Assuntos da página"><a href="#tema">Tema</a><a href="#edicoes">Edições</a><a href="#quem-criou">Quem criou</a><a href="#palestrantes">Palestrantes</a><a href="#programacao">Programação</a><a href="#ingressos">Ingressos</a><a href="#local">Data e local</a><a href="#patrocinio">Patrocínio</a><a href="#duvidas">Dúvidas</a></nav>
+      <nav class="topicos" aria-label="Assuntos da página"><a href="#tema">Tema</a><a href="#local">Data e local</a><a href="#edicoes">Edições</a><a href="#quem-criou">Quem criou</a><a href="#palestrantes">Palestrantes</a><a href="#programacao">Programação</a><a href="#ingressos">Ingressos</a><a href="#patrocinio">Patrocínio</a><a href="#duvidas">Dúvidas</a></nav>
     </div>
   </section>
 
@@ -705,6 +720,44 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
     </div>
     <div class="wrap pil-w"><p class="eyebrow pil-k">Os 5 pilares de educação do evento</p><div class="pilares"><div class="pilar tilt"><span>01</span><b>Técnicas avançadas de vendas</b></div><div class="pilar tilt"><span>02</span><b>Tecnologia e IA aplicada</b></div><div class="pilar tilt"><span>03</span><b>Negociação</b></div><div class="pilar tilt"><span>04</span><b>Mercado e marketing</b></div><div class="pilar tilt"><span>05</span><b>Desenvolvimento pessoal</b></div></div>
       <div class="actions center-a"><a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a></div>
+    </div>
+  </section>
+
+  <section class="venue" id="local">
+    <div class="wrap head">
+      <p class="eyebrow">Data e local · 13 e 14 de janeiro de 2027</p>
+      <h2 class="title">Flamboyant Hall: um palco à altura do maior evento de vendas</h2>
+      <p class="sub">Os dois dias acontecem no Flamboyant Hall, dentro do Flamboyant Shopping, o maior shopping do Centro-Oeste e ponto turístico de Goiânia, no Jardim Goiás. Perto do aeroporto, com uma rede completa de restaurantes e cafés, o Comfort Suítes Flamboyant ao lado e o Parque Flamboyant em frente.</p>
+    </div>
+    <div class="wrap">
+      <div class="v-vid-row">
+        <div class="v-vid tilt"><video controls playsinline preload="none" poster="video/local-poster.jpg"><source src="video/local.mp4" type="video/mp4"></video></div>
+        <div class="v-vid-txt"><p class="eyebrow">Ronaldo Dantas apresenta o local</p><h3>Todo mundo merece o melhor lugar da casa</h3><p>Aperte o play e conheça o Flamboyant Hall pelos olhos de quem criou a Academia: o palco, a estrutura e toda a conveniência do maior shopping do Centro-Oeste.</p><div class="actions"><a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a></div></div>
+      </div>
+      <div class="venue-grid">
+        <figure class="v-big"><img src="fotos/local/hall-fachada.jpg" alt="Fachada do Flamboyant Hall" decoding="async"><figcaption>Flamboyant Hall</figcaption></figure>
+        <figure><img src="fotos/local/hall-aereo.jpg" alt="Vista aérea do Flamboyant Hall" decoding="async"><figcaption>Vista aérea</figcaption></figure>
+        <div class="v-info">
+          <span class="v-k">Endereço</span>
+          <h3>Flamboyant Hall</h3>
+          <p>Flamboyant Shopping<br>Av. Dep. Jamel Cecílio, 3300<br>Jardim Goiás · Goiânia</p>
+          <a class="v-map" href="https://maps.google.com/?q=Flamboyant+Hall,+Flamboyant+Shopping,+Goi%C3%A2nia" target="_blank" rel="noopener">Como chegar →</a>
+        </div>
+      </div>
+      <ul class="venue-perks">
+        <li><b>Comfort Suítes Flamboyant</b><span>hotel ao lado do evento</span></li>
+        <li><b>Maior shopping do Centro-Oeste</b><span>restaurantes, cafés e lojas a passos do palco</span></li>
+        <li><b>Estacionamento</b><span>do próprio shopping</span></li>
+        <li><b>Perto do aeroporto</b><span>fácil para quem vem de fora</span></li>
+      </ul>
+      <div class="parceiros">
+        <article class="parc tilt"><p class="eyebrow">Rede hoteleira parceira</p><h3>Atlantica Hospitality International</h3><ul class="hoteis"><li>SJ Premium by Atlantica</li><li>Comfort Hotel Goiânia</li><li>Comfort Suítes Flamboyant</li><li>Quality Flamboyant Goiânia</li><li>Transamerica Collection Órion</li><li>WTC Stay &amp; Hotel by Atlantica</li></ul><div class="cupom-h"><small>Cupom de desconto</small><b>ACADEMIADEVENDAS</b></div></article>
+        <article class="parc tilt"><p class="eyebrow">Agência de viagens parceira</p><h3>TripGO Viagens</h3><p>Passagens, hospedagem, alimentação e passeios: a TripGO monta a sua ida para a Academia de Vendas.</p><div class="actions"><a class="btn btn-fill" href="https://wa.me/556292157531?text=Ol%C3%A1!%20Vou%20para%20a%20Academia%20de%20Vendas%2027%20e%20quero%20ajuda%20com%20a%20viagem." target="_blank" rel="noopener"><span>(62) 9215-7531</span></a><a class="btn btn-line" href="https://www.instagram.com/tripgoviagens/" target="_blank" rel="noopener"><span>@tripgoviagens</span></a></div></article>
+      </div>
+      <div class="actions venue-cta">
+        <a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a>
+        <a class="btn btn-line" href="https://wa.me/5562998810378?text=Ol%C3%A1%2C%20equipe%20do%20Ronaldo!%20Vou%20de%20fora%20para%20a%20Academia%20de%20Vendas%2027%20e%20quero%20dicas%20de%20hotel." target="_blank" rel="noopener"><span>Vem de fora? Fale com a equipe</span></a>
+      </div>
     </div>
   </section>
 
@@ -834,7 +887,7 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
       </div>
       <div class="rail-wrap">
         <button class="nav-btn rail-b rail-prev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <div class="rail" id="rail"><a class="pa pa-img" href="https://www.instagram.com/ronaldodantasjr/" target="_blank" rel="noopener"><img src="fotos/2027/card-ronaldo.jpg" alt="Ronaldo Dantas, palestrante confirmado: Evolua ou Morra" loading="lazy" decoding="async"></a><a class="pa pa-img" href="https://www.instagram.com/oraulsena/" target="_blank" rel="noopener"><img src="fotos/2027/card-raul.jpg" alt="Raul Sena, palestrante confirmado: Finanças do corretor" loading="lazy" decoding="async"></a><a class="pa pa-img" href="https://www.instagram.com/coleteconsultoria/" target="_blank" rel="noopener"><img src="fotos/2027/card-colete.jpg" alt="Colete Consultoria, palestrante confirmado: Minha Casa, Minha Vida" loading="lazy" decoding="async"></a><a class="pa pa-img" href="https://www.instagram.com/guilhermenogueirabh/" target="_blank" rel="noopener"><img src="fotos/2027/card-guilherme.jpg" alt="Guilherme Nogueira, palestrante confirmado: Além das vendas" loading="lazy" decoding="async"></a><a class="pa pa-img" href="https://www.instagram.com/phftax/" target="_blank" rel="noopener"><img src="fotos/2027/card-pedro.jpg" alt="Pedro Fonseca, palestrante confirmado: Reforma tributária para quem vende imóveis" loading="lazy" decoding="async"></a><a class="pa pa-img" href="https://www.instagram.com/muriloarjona/" target="_blank" rel="noopener"><img src="fotos/2027/card-murilo.jpg" alt="Murilo Arjona, palestrante confirmado: Crédito que vende" loading="lazy" decoding="async"></a><a class="pa pa-img" href="https://www.instagram.com/drjorge.rodrigues/" target="_blank" rel="noopener"><img src="fotos/2027/card-jorge.jpg" alt="Dr. Jorge Rodrigues, palestrante confirmado: Decifrando o cliente" loading="lazy" decoding="async"></a><a class="pa pa-img" href="https://www.instagram.com/geilson.motiva/" target="_blank" rel="noopener"><img src="fotos/2027/card-geilson.jpg" alt="Geilson Motiva, palestrante confirmado: Mentalidade blindada" loading="lazy" decoding="async"></a><a class="pa pa-img" href="https://www.instagram.com/camila.alcantarafgr/" target="_blank" rel="noopener"><img src="fotos/2027/card-camila.jpg" alt="Camila Alcantara, palestrante confirmado: Ambição sem limites" loading="lazy" decoding="async"></a><a class="pa pa-img" href="https://www.instagram.com/oleandro.batista/" target="_blank" rel="noopener"><img src="fotos/2027/card-leandro.jpg" alt="Leandro Batista, palestrante confirmado: Negociação" loading="lazy" decoding="async"></a><a class="pa pa-img" href="https://www.instagram.com/victor_mbi/" target="_blank" rel="noopener"><img src="fotos/2027/card-victor.jpg" alt="Victor Albuquerque, palestrante confirmado: O novo luxo é viver bem" loading="lazy" decoding="async"></a><a class="pa pa-img" href="https://www.instagram.com/raphasrios/" target="_blank" rel="noopener"><img src="fotos/2027/card-raphael.jpg" alt="Raphael Rios, palestrante confirmado: Alta performance não é acaso" loading="lazy" decoding="async"></a></div>
+        <div class="rail" id="rail"><a class="pa pc" href="https://www.instagram.com/ronaldodantasjr/" target="_blank" rel="noopener" aria-label="Ronaldo Dantas, palestrante confirmado: Evolua ou Morra"><div class="pc-ph"><img src="fotos/2027/ronaldo.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 15%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Ronaldo Dantas</b><span class="pc-ig">@ronaldodantasjr</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>Evolua ou Morra:</b> o futuro sob a perspectiva de 5 indicadores</p></div></a><a class="pa pc" href="https://www.instagram.com/oraulsena/" target="_blank" rel="noopener" aria-label="Raul Sena, palestrante confirmado: Finanças do corretor"><div class="pc-ph"><img src="fotos/2027/raul.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 20%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Raul Sena</b><span class="pc-ig">@oraulsena</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>Finanças do corretor:</b> como transformar a comissão em patrimônio</p></div></a><a class="pa pc" href="https://www.instagram.com/coleteconsultoria/" target="_blank" rel="noopener" aria-label="Colete Consultoria, palestrante confirmado: Minha Casa, Minha Vida"><div class="pc-ph"><img src="fotos/2027/coletes.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 20%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Colete Consultoria</b><span class="pc-ig">@coleteconsultoria</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>Minha Casa, Minha Vida:</b> da oportunidade ao fechamento</p></div></a><a class="pa pc" href="https://www.instagram.com/guilhermenogueirabh/" target="_blank" rel="noopener" aria-label="Guilherme Nogueira, palestrante confirmado: Além das vendas"><div class="pc-ph"><img src="fotos/2027/guilherme.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 35%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Guilherme Nogueira</b><span class="pc-ig">@guilhermenogueirabh</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>Além das vendas:</b> o poder das parcerias para o corretor</p></div></a><a class="pa pc" href="https://www.instagram.com/phftax/" target="_blank" rel="noopener" aria-label="Pedro Fonseca, palestrante confirmado: Reforma tributária"><div class="pc-ph"><img src="fotos/2027/pedro.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 20%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Pedro Fonseca</b><span class="pc-ig">@phftax</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>Reforma tributária:</b> o que muda para quem vende imóveis</p></div></a><a class="pa pc" href="https://www.instagram.com/muriloarjona/" target="_blank" rel="noopener" aria-label="Murilo Arjona, palestrante confirmado: Crédito que vende"><div class="pc-ph"><img src="fotos/2027/murilo.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 20%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Murilo Arjona</b><span class="pc-ig">@muriloarjona</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>Crédito que vende:</b> estratégias de financiamento para fechar mais negócios</p></div></a><a class="pa pc" href="https://www.instagram.com/drjorge.rodrigues/" target="_blank" rel="noopener" aria-label="Dr. Jorge Rodrigues, palestrante confirmado: Decifrando o cliente"><div class="pc-ph"><img src="fotos/2027/jorge.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 20%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Dr. Jorge Rodrigues</b><span class="pc-ig">@drjorge.rodrigues</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>Decifrando o cliente:</b> da leitura comportamental à decisão de compra</p></div></a><a class="pa pc" href="https://www.instagram.com/geilson.motiva/" target="_blank" rel="noopener" aria-label="Geilson Motiva, palestrante confirmado: Mentalidade blindada"><div class="pc-ph"><img src="fotos/2027/geilson.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 18%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Geilson Motiva</b><span class="pc-ig">@geilson.motiva</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>Mentalidade blindada:</b> disciplina, resiliência e propósito</p></div></a><a class="pa pc" href="https://www.instagram.com/camila.alcantarafgr/" target="_blank" rel="noopener" aria-label="Camila Alcantara, palestrante confirmado: Ambição sem limites"><div class="pc-ph"><img src="fotos/2027/camila.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 12%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Camila Alcantara</b><span class="pc-ig">@camila.alcantarafgr</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>Ambição sem limites:</b> até onde você quer chegar?</p></div></a><a class="pa pc" href="https://www.instagram.com/oleandro.batista/" target="_blank" rel="noopener" aria-label="Leandro Batista, palestrante confirmado: Negociação"><div class="pc-ph"><img src="fotos/2027/leandro.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 12%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Leandro Batista</b><span class="pc-ig">@oleandro.batista</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>Negociação:</b> construa valor antes de ouvir o pedido de desconto</p></div></a><a class="pa pc" href="https://www.instagram.com/victor_mbi/" target="_blank" rel="noopener" aria-label="Victor Albuquerque, palestrante confirmado: O novo luxo é viver bem"><div class="pc-ph"><img src="fotos/2027/victor.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 15%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Victor Albuquerque</b><span class="pc-ig">@victor_mbi</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>O novo luxo é viver bem:</b> a revolução wellness no mercado imobiliário</p></div></a><a class="pa pc" href="https://www.instagram.com/raphasrios/" target="_blank" rel="noopener" aria-label="Raphael Rios, palestrante confirmado: Alta performance não é acaso"><div class="pc-ph"><img src="fotos/2027/raphael.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 15%"></div><div class="pc-b"><span class="pc-ok">Palestrante confirmado</span><b class="pc-n">Raphael Rios</b><span class="pc-ig">@raphasrios</span><span class="pc-k">Tema da palestra</span><p class="pc-t"><b>Alta performance não é acaso:</b> a disciplina por trás dos grandes resultados</p></div></a></div>
         <button class="nav-btn rail-b rail-next" type="button" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
       </div>
       <p class="sp-more">Ainda tem muito conteúdo por vir. Aguarde as próximas confirmações!</p>
@@ -1058,43 +1111,6 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
     </div>
   </section>
 
-  <section class="venue" id="local">
-    <div class="wrap head">
-      <p class="eyebrow">Data e local · 13 e 14 de janeiro de 2027</p>
-      <h2 class="title">Flamboyant Hall: um palco à altura do maior evento de vendas</h2>
-      <p class="sub">Os dois dias acontecem no Flamboyant Hall, dentro do Flamboyant Shopping, o maior shopping do Centro-Oeste e ponto turístico de Goiânia, no Jardim Goiás. Perto do aeroporto, com uma rede completa de restaurantes e cafés, o Comfort Suítes Flamboyant ao lado e o Parque Flamboyant em frente.</p>
-    </div>
-    <div class="wrap">
-      <div class="v-vid-row">
-        <div class="v-vid tilt"><video controls playsinline preload="none" poster="video/local-poster.jpg"><source src="video/local.mp4" type="video/mp4"></video></div>
-        <div class="v-vid-txt"><p class="eyebrow">Ronaldo Dantas apresenta o local</p><h3>Todo mundo merece o melhor lugar da casa</h3><p>Aperte o play e conheça o Flamboyant Hall pelos olhos de quem criou a Academia: o palco, a estrutura e toda a conveniência do maior shopping do Centro-Oeste.</p><div class="actions"><a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a></div></div>
-      </div>
-      <div class="venue-grid">
-        <figure class="v-big"><img src="fotos/local/hall-fachada.jpg" alt="Fachada do Flamboyant Hall" decoding="async"><figcaption>Flamboyant Hall</figcaption></figure>
-        <figure><img src="fotos/local/hall-aereo.jpg" alt="Vista aérea do Flamboyant Hall" decoding="async"><figcaption>Vista aérea</figcaption></figure>
-        <div class="v-info">
-          <span class="v-k">Endereço</span>
-          <h3>Flamboyant Hall</h3>
-          <p>Flamboyant Shopping<br>Av. Dep. Jamel Cecílio, 3300<br>Jardim Goiás · Goiânia</p>
-          <a class="v-map" href="https://maps.google.com/?q=Flamboyant+Hall,+Flamboyant+Shopping,+Goi%C3%A2nia" target="_blank" rel="noopener">Como chegar →</a>
-        </div>
-      </div>
-      <ul class="venue-perks">
-        <li><b>Comfort Suítes Flamboyant</b><span>hotel ao lado do evento</span></li>
-        <li><b>Maior shopping do Centro-Oeste</b><span>restaurantes, cafés e lojas a passos do palco</span></li>
-        <li><b>Estacionamento</b><span>do próprio shopping</span></li>
-        <li><b>Perto do aeroporto</b><span>fácil para quem vem de fora</span></li>
-      </ul>
-      <div class="parceiros">
-        <article class="parc tilt"><p class="eyebrow">Rede hoteleira parceira</p><h3>Atlantica Hospitality International</h3><ul class="hoteis"><li>SJ Premium by Atlantica</li><li>Comfort Hotel Goiânia</li><li>Comfort Suítes Flamboyant</li><li>Quality Flamboyant Goiânia</li><li>Transamerica Collection Órion</li><li>WTC Stay &amp; Hotel by Atlantica</li></ul><div class="cupom-h"><small>Cupom de desconto</small><b>ACADEMIADEVENDAS</b></div></article>
-        <article class="parc tilt"><p class="eyebrow">Agência de viagens parceira</p><h3>TripGO Viagens</h3><p>Passagens, hospedagem, alimentação e passeios: a TripGO monta a sua ida para a Academia de Vendas.</p><div class="actions"><a class="btn btn-fill" href="https://wa.me/556292157531?text=Ol%C3%A1!%20Vou%20para%20a%20Academia%20de%20Vendas%2027%20e%20quero%20ajuda%20com%20a%20viagem." target="_blank" rel="noopener"><span>(62) 9215-7531</span></a><a class="btn btn-line" href="https://www.instagram.com/tripgoviagens/" target="_blank" rel="noopener"><span>@tripgoviagens</span></a></div></article>
-      </div>
-      <div class="actions venue-cta">
-        <a class="btn btn-fill" href="#ingressos"><span>Garantir o meu ingresso</span></a>
-        <a class="btn btn-line" href="https://wa.me/5562998810378?text=Ol%C3%A1%2C%20equipe%20do%20Ronaldo!%20Vou%20de%20fora%20para%20a%20Academia%20de%20Vendas%2027%20e%20quero%20dicas%20de%20hotel." target="_blank" rel="noopener"><span>Vem de fora? Fale com a equipe</span></a>
-      </div>
-    </div>
-  </section>
 
   <section class="sponsor" id="patrocinio">
     <div class="wrap">
@@ -1273,7 +1289,7 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
     </div>
   </section>
 </main>
-<nav class="sidenav" id="sidenav" aria-label="Ir para o assunto"><a href="#tema" data-s="tema"><i></i><span>Tema</span></a><a href="#edicoes" data-s="edicoes"><i></i><span>Edições</span></a><a href="#quem-criou" data-s="quem-criou"><i></i><span>Quem criou</span></a><a href="#palestrantes" data-s="palestrantes"><i></i><span>Palestrantes</span></a><a href="#programacao" data-s="programacao"><i></i><span>Programação</span></a><a href="#ingressos" data-s="ingressos"><i></i><span>Ingressos</span></a><a href="#local" data-s="local"><i></i><span>Data e local</span></a><a href="#patrocinio" data-s="patrocinio"><i></i><span>Patrocínio</span></a><a href="#duvidas" data-s="duvidas"><i></i><span>Dúvidas</span></a><a class="sn-cta" href="#ingressos"><span>Garantir o meu ingresso</span></a></nav>
+<nav class="sidenav" id="sidenav" aria-label="Ir para o assunto"><a href="#tema" data-s="tema"><i></i><span>Tema</span></a><a href="#local" data-s="local"><i></i><span>Data e local</span></a><a href="#edicoes" data-s="edicoes"><i></i><span>Edições</span></a><a href="#quem-criou" data-s="quem-criou"><i></i><span>Quem criou</span></a><a href="#palestrantes" data-s="palestrantes"><i></i><span>Palestrantes</span></a><a href="#programacao" data-s="programacao"><i></i><span>Programação</span></a><a href="#ingressos" data-s="ingressos"><i></i><span>Ingressos</span></a><a href="#patrocinio" data-s="patrocinio"><i></i><span>Patrocínio</span></a><a href="#duvidas" data-s="duvidas"><i></i><span>Dúvidas</span></a><a class="sn-cta" href="#ingressos"><span>Garantir o meu ingresso</span></a></nav>
 
 <footer>
   <div class="wrap">

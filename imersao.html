@@ -19,7 +19,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Imersão Ronaldo Dantas", "description": "Dois dias em Goiânia com Ronaldo Dantas para 20 sócios, CEOs e donos: raio-x da sua empresa, a máquina de vendas da My Broker por dentro e plano de 90 dias.", "startDate": "2027-01-11T08:30:00-03:00", "endDate": "2027-01-12T18:30:00-03:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "My Broker, Goiânia", "address": {"@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR"}}, "image": ["https://www.hubmybroker.com.br/assets/imersao/og-imersao-v3.jpg"], "organizer": {"@type": "Organization", "name": "My Broker", "url": "https://www.hubmybroker.com.br/"}, "performer": {"@type": "Person", "name": "Ronaldo Dantas"}, "maximumAttendeeCapacity": 30}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Para quem é?", "acceptedAnswer": {"@type": "Answer", "text": "Para empresários, sócios e diretores de empresas que vendem: do mercado imobiliário e de qualquer setor com um time comercial que quer crescer com método. Não é para quem está começando sozinho: para isso existe a Academia de Vendas."}}, {"@type": "Question", "name": "Por que só 30 vagas?", "acceptedAnswer": {"@type": "Answer", "text": "Porque o Ronaldo olha os números de cada participante, um por um. Com mais gente, vira palestra."}}, {"@type": "Question", "name": "Como funciona a seleção?", "acceptedAnswer": {"@type": "Answer", "text": "Você responde a aplicação (2 minutos) e, se o perfil fizer sentido, marcamos uma reunião de 30 minutos por vídeo para entender a sua empresa. A vaga só é confirmada depois dessa conversa."}}, {"@type": "Question", "name": "Quanto é o investimento?", "acceptedAnswer": {"@type": "Answer", "text": "O investimento e as condições são apresentados na reunião com o time, depois de entender se a imersão faz sentido para a sua empresa."}}, {"@type": "Question", "name": "Onde acontece?", "acceptedAnswer": {"@type": "Answer", "text": "Em Goiânia, na My Broker. O endereço e a programação completa vão para os participantes confirmados."}}, {"@type": "Question", "name": "Hospedagem e passagem estão incluídas?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O time indica hotéis próximos para quem vem de fora. Os almoços dos dois dias estão incluídos."}}, {"@type": "Question", "name": "Posso levar meu sócio?", "acceptedAnswer": {"@type": "Answer", "text": "Cada vaga é para uma pessoa. Se o sócio também vier, ele ocupa outra vaga. Fale com o time para condição de dupla."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"></noscript>
 <style>
 :root{--bg:#0b0806;--bg2:#120d0a;--card:#17110d;--linha:rgba(255,255,255,.08);--txt:#f4eee8;--mudo:#a69a90;--lar:#ff6a1f;--lar2:#ff8a3d;--lar-esc:#c2410c;--raio:22px}
 *{box-sizing:border-box}
@@ -373,6 +374,147 @@ img{max-width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sobe{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media (max-width:860px){.dor .grade,.porque{grid-template-columns:1fr}}
 </style>
+<style id="dossie">
+/* ===== Estilo dossiê: laranja, preto e papel, títulos condensados, rótulos técnicos ===== */
+:root{--bg:#111111;--bg2:#171717;--card:#1b1b1b;--linha:rgba(236,235,231,.13);--txt:#ecebe7;--mudo:#a19e98;--lar:#ff5b14;--lar2:#ff7a3d;--lar-esc:#c2410c;--papel:#e8e6e1;--raio:0px;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;--mono:"Space Mono",ui-monospace,monospace}
+body{font-family:"Inter Tight",system-ui,sans-serif;counter-reset:sec;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-5;pointer-events:none;background-image:linear-gradient(rgba(236,235,231,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(236,235,231,.035) 1px,transparent 1px);background-size:48px 48px}
+h1,h2,h3,.tit{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.95}
+h3{font-weight:700;line-height:1.05}
+.tit{font-size:clamp(36px,4.6vw,64px)}
+.tit em,h1 em,h2 em{font-style:normal;color:var(--lar)}
+.apoio{font-size:clamp(16px,1.35vw,18px)}
+
+/* cantos retos em tudo */
+.nav,.nav *,.hero *,.sec *,.quem2 *,.premios *,.apd *,.zap{border-radius:0!important}
+input[type=radio]{border-radius:50%!important}
+.brilho{display:none}
+
+/* rótulos técnicos */
+.rot{font:700 12px/1.2 var(--mono);letter-spacing:.14em;color:var(--lar)}
+.rot::before{counter-increment:sec;content:"[" counter(sec,decimal-leading-zero) "] // ";color:var(--mudo)}
+.selo{font:700 12px/1.2 var(--mono)!important;letter-spacing:.14em!important;color:#111!important;background:var(--lar)!important;box-shadow:none!important;backdrop-filter:none!important;padding:9px 14px!important}
+.hero .fatos li,.entrega .tag,.etapa .quando,.etapa li b,.apd__rot,.apd__passos li,.contagem span,.apl__etapas-lista li,.vagas__topo,.apd__conta,.compara__cab>span{font-family:var(--mono)!important;letter-spacing:.08em;text-transform:uppercase}
+.hero .fatos li{font-size:12px;background:transparent;box-shadow:inset 0 0 0 1px var(--linha)}
+
+/* botão: bloco laranja com texto preto */
+.btn{background:var(--lar)!important;color:#111!important;border:0;box-shadow:none!important;animation:none;font:700 13px/1.2 var(--mono)!important;letter-spacing:.1em!important;text-transform:uppercase;min-height:3.3rem;padding:.9rem 1.4rem}
+.btn::before,.btn::after,.btn>.lbl::before{display:none}
+.btn:hover,.btn:focus-visible{background:#ff7a3d!important;transform:translate(-2px,-2px);box-shadow:4px 4px 0 #ecebe7!important}
+.nav{background:rgba(17,17,17,.82);box-shadow:inset 0 0 0 1px var(--linha)}
+.nav.compacto{background:rgba(17,17,17,.97)}
+.nav .marca{font:800 20px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.nav ul{font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.nav .longo{display:none}.nav .curto{display:inline}
+.nav .btn{font-size:12px!important;padding:.6rem 1.1rem}
+@media (max-width:560px){.nav .btn{font-size:11px!important;padding:.55rem .8rem;min-height:2.6rem;letter-spacing:.06em!important}.nav .marca{font-size:17px}}
+
+/* cartões com cantos marcados */
+.dor li,.numeros .quatro div,.entrega .card,.etapa,.leva div,.rede__lista li,.compara,.faq details,.apl,.apl__abrir,.contagem div,.apd__card,.quem .dois div{
+  background:linear-gradient(var(--lar),var(--lar)) 0 0/14px 2px no-repeat,linear-gradient(var(--lar),var(--lar)) 0 0/2px 14px no-repeat,
+    linear-gradient(var(--lar),var(--lar)) 100% 100%/14px 2px no-repeat,linear-gradient(var(--lar),var(--lar)) 100% 100%/2px 14px no-repeat,var(--card)!important;
+  box-shadow:inset 0 0 0 1px var(--linha)!important;backdrop-filter:none}
+.dor li b{background:var(--lar);color:#111;font:800 18px/1 var(--cond)}
+.dor li strong,.leva b,.rede__lista b,.quem2__difs b,.etapa li strong{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:1.25em;letter-spacing:.01em;line-height:1.05}
+.rede__lista b,.quem2__difs b{color:var(--lar)}
+
+/* hero */
+.hero .fundo{filter:grayscale(1) contrast(1.1)}
+.hero .fundo::after{background:linear-gradient(180deg,rgba(17,17,17,.6) 0%,rgba(17,17,17,.82) 45%,var(--bg) 92%)}
+.hero .ronaldo{filter:none}
+.hero h1{font-size:clamp(40px,6.4vw,96px);font-weight:800;max-width:15ch;text-shadow:none}
+.hero h1 em{background:none;-webkit-text-fill-color:currentColor;color:var(--lar)}
+.hero .conteudo{background:linear-gradient(180deg,transparent,rgba(17,17,17,.8) 30%,var(--bg) 85%)}
+.ds-rail{position:absolute;left:0;top:0;bottom:0;width:clamp(96px,9vw,150px);background:var(--lar);color:#111;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:96px 0 32px;z-index:1}
+.ds-rail b{font:800 clamp(64px,6.4vw,112px)/.82 var(--cond);letter-spacing:-.03em}
+.ds-rail span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.ds-ticket{position:absolute;right:clamp(24px,4vw,64px);top:120px;width:250px;background:var(--papel);color:#111;z-index:1;display:grid}
+.ds-ticket__topo{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 16px 10px;border-bottom:2px solid #111}
+.ds-ticket__topo b{font:800 64px/.8 var(--cond)}
+.ds-ticket__topo small{font:700 10px/1.3 var(--mono);text-transform:uppercase;text-align:right;letter-spacing:.06em}
+.ds-ticket dl{margin:0;display:grid;grid-template-columns:1fr 1fr}
+.ds-ticket dl div{padding:10px 16px;border-bottom:1px solid rgba(17,17,17,.25)}
+.ds-ticket dl div:nth-child(odd){border-right:1px solid rgba(17,17,17,.25)}
+.ds-ticket dt{font:700 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#4a4844}
+.ds-ticket dd{margin:4px 0 0;font:800 28px/1 var(--cond);text-transform:uppercase}
+.ds-ticket dd.lar{color:var(--lar-esc)}
+.ds-ticket svg{display:block;width:100%;height:46px;padding:12px 16px 4px;box-sizing:content-box;margin-left:-16px}
+.ds-ticket__cod{font:700 10px/1 var(--mono);letter-spacing:.2em;padding:0 16px 12px}
+.ds-mira{position:absolute;left:50%;top:150px;width:min(46vw,560px);height:min(56svh,620px);transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:linear-gradient(var(--lar),var(--lar)) 0 0/28px 2px no-repeat,linear-gradient(var(--lar),var(--lar)) 0 0/2px 28px no-repeat,
+    linear-gradient(var(--lar),var(--lar)) 100% 0/28px 2px no-repeat,linear-gradient(var(--lar),var(--lar)) 100% 0/2px 28px no-repeat,
+    linear-gradient(var(--lar),var(--lar)) 0 100%/28px 2px no-repeat,linear-gradient(var(--lar),var(--lar)) 0 100%/2px 28px no-repeat,
+    linear-gradient(var(--lar),var(--lar)) 100% 100%/28px 2px no-repeat,linear-gradient(var(--lar),var(--lar)) 100% 100%/2px 28px no-repeat}
+.ds-mira i{position:absolute;font:700 10px/1.4 var(--mono);letter-spacing:.1em;color:var(--mudo);text-transform:uppercase}
+@media (max-width:1100px){.ds-ticket{display:none}}
+@media (max-width:860px){.ds-rail{display:none}.ds-mira{width:86vw;top:96px;height:52svh}.ds-mira i{display:none}}
+
+/* faixa de prêmios: tira laranja */
+.premios{background:var(--lar);border:0;padding:16px 0}
+.premios span{color:#111;font:800 22px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.premios span::before{background:#111;width:10px;height:10px}
+
+/* números */
+.numeros .fundo{filter:grayscale(1)}
+.numeros .grande{font:800 clamp(88px,17vw,240px)/.85 var(--cond);background:none;-webkit-text-fill-color:currentColor;color:var(--lar);letter-spacing:-.02em}
+.numeros .quatro b,.quem .dois b,.contagem b{font-family:var(--cond)!important;font-weight:800!important;font-size:clamp(36px,4vw,52px)!important}
+.numeros .quatro span{font:700 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* fotos em preto e branco com moldura */
+.porque .foto,.rede__foto,.etapa .foto{box-shadow:inset 0 0 0 1px var(--linha)!important}
+.porque .foto img,.rede__foto img,.etapa .foto img{filter:grayscale(1) contrast(1.08)}
+
+/* linha do tempo */
+.entregas::before{background:var(--lar);opacity:.6}
+.entrega .bola{background:var(--lar);color:#111;box-shadow:none;font:800 18px/1 var(--cond)}
+.entrega .tag{background:transparent;color:var(--lar);padding:0;font-size:11px}
+.entrega h3{font-size:24px}
+
+/* quem conduz */
+.quem2__fundo{background:linear-gradient(90deg,var(--bg) 35%,#1c1c1c 100%)}
+.quem2__foto{filter:none}
+.quem2__assina{font:800 clamp(90px,16vw,240px)/1 var(--cond);text-transform:uppercase;-webkit-text-stroke:1.5px rgba(255,91,20,.45)}
+.quem2__difs b{font-size:22px}
+
+/* comparação */
+.compara .destaque{background:rgba(255,91,20,.14);color:#ffd2bd}
+.compara__cab .destaque{color:var(--lar)}
+
+/* perguntas */
+.faq summary{font:700 22px/1.15 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.faq summary::after{border-color:var(--lar)}
+
+/* vagas: quadrados */
+.vagas__bolas i{box-shadow:none}
+.vagas__barra i{background:var(--lar);box-shadow:none}
+.apl__vagas i{opacity:1}
+
+/* chamada final: bloco laranja */
+.final{background:var(--lar);color:#111}
+.final .rot{color:#111}.final .rot::before{color:rgba(17,17,17,.6)}
+.final h2{font-size:clamp(48px,8vw,120px);font-weight:800;max-width:14ch}
+.final h2 em{color:var(--lar);background:#111;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.final .apoio{color:#2b1a10}
+.final .btn{background:#111!important;color:var(--lar)!important}
+.final .btn:hover{box-shadow:4px 4px 0 #fff!important}
+.final .contagem div{background:#111!important;box-shadow:none!important}
+.final .contagem b{color:var(--lar)!important}
+.final .contagem span{color:#bdb9b2}
+.final .vagas__topo,.final .vagas__topo b{color:#111}
+.final .vagas__topo span:last-child{color:#111}
+.final .vagas__barra{background:rgba(17,17,17,.2)}
+.final .vagas__barra i{background:#111}
+.final .vagas__bolas i{background:#111}.final .vagas__bolas i.ocupada{background:rgba(17,17,17,.25)}
+
+/* janela da aplicação */
+.apd__card{background-color:#161616}
+.apd h2{font-size:clamp(30px,4vw,44px)}
+.apd__passos li.on b,.apl__passos b,.apl__etapas-lista b{background:var(--lar);color:#111}
+.apd__campo input,.apd__campo select,.apd__campo textarea{font-family:"Inter Tight",sans-serif;background:#0d0d0d}
+.apd__fim h3{font-size:30px}
+.rodape{font:700 11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+</style>
 </head>
 <body>
 <nav class="nav" aria-label="Menu">
@@ -384,6 +526,14 @@ img{max-width:100%;display:block}
 <main id="topo">
   <section class="hero">
     <div class="fundo" aria-hidden="true"></div>
+    <div class="ds-rail" aria-hidden="true"><b>11</b><span>Imersão RD // Goiânia // Jan 2027</span><b>12</b></div>
+    <div class="ds-mira" aria-hidden="true"><i style="left:12px;top:10px">Alvo: dono da empresa</i></div>
+    <div class="ds-ticket" aria-hidden="true">
+      <div class="ds-ticket__topo"><b>RD</b><small>Imersão<br>Ronaldo Dantas</small></div>
+      <dl><div><dt>Setor</dt><dd>GYN</dd></div><div><dt>Datas</dt><dd>11–12.01</dd></div><div><dt>Lugares</dt><dd>30</dd></div><div><dt>Status</dt><dd class="lar">Aberto</dd></div></dl>
+      <svg viewBox="0 0 541 100" preserveAspectRatio="none"><path fill="#111" d="M0 0h4v100h-4zM8 0h6v100h-6zM17 0h3v100h-3zM25 0h3v100h-3zM34 0h8v100h-8zM45 0h8v100h-8zM57 0h3v100h-3zM63 0h6v100h-6zM72 0h3v100h-3zM79 0h3v100h-3zM87 0h6v100h-6zM96 0h5v100h-5zM106 0h3v100h-3zM113 0h3v100h-3zM121 0h3v100h-3zM129 0h8v100h-8zM140 0h3v100h-3zM147 0h3v100h-3zM155 0h5v100h-5zM164 0h4v100h-4zM171 0h3v100h-3zM179 0h3v100h-3zM187 0h4v100h-4zM196 0h5v100h-5zM205 0h3v100h-3zM213 0h8v100h-8zM225 0h4v100h-4zM232 0h8v100h-8zM243 0h8v100h-8zM254 0h8v100h-8zM266 0h6v100h-6zM277 0h6v100h-6zM289 0h6v100h-6zM300 0h6v100h-6zM312 0h4v100h-4zM320 0h5v100h-5zM329 0h3v100h-3zM336 0h3v100h-3zM344 0h4v100h-4zM353 0h6v100h-6zM365 0h3v100h-3zM371 0h4v100h-4zM380 0h3v100h-3zM386 0h8v100h-8zM397 0h3v100h-3zM406 0h3v100h-3zM412 0h6v100h-6zM421 0h3v100h-3zM427 0h5v100h-5zM437 0h8v100h-8zM451 0h4v100h-4zM461 0h8v100h-8zM472 0h8v100h-8zM483 0h3v100h-3zM489 0h4v100h-4zM496 0h3v100h-3zM502 0h3v100h-3zM511 0h3v100h-3zM519 0h3v100h-3zM525 0h4v100h-4zM532 0h3v100h-3z"/></svg>
+      <p class="ds-ticket__cod" style="margin:0">IMR-2027 · 0030</p>
+    </div>
     <img class="ronaldo" src="assets/imersao/ronaldo-recorte.webp" alt="Ronaldo Dantas, fundador e CEO da My Broker" width="720" height="969" fetchpriority="high">
     <div class="conteudo">
       <span class="selo">Para donos, CEOs e sócios · 2 dias presenciais</span>

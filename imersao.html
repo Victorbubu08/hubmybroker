@@ -399,15 +399,16 @@ input[type=radio]{border-radius:50%!important}
 .hero .fatos li{font-size:12px;background:transparent;box-shadow:inset 0 0 0 1px var(--linha)}
 
 /* botão: bloco laranja com texto preto */
-.btn{background:var(--lar)!important;color:#111!important;border:0;box-shadow:none!important;animation:none;font:700 13px/1.2 var(--mono)!important;letter-spacing:.1em!important;text-transform:uppercase;min-height:3.3rem;padding:.9rem 1.4rem}
-.btn::before,.btn::after,.btn>.lbl::before{display:none}
-.btn:hover,.btn:focus-visible{background:#ff7a3d!important;transform:translate(-2px,-2px);box-shadow:4px 4px 0 #ecebe7!important}
+/* botão: borda luminosa girando (efeito original), em caixa reta e letra técnica */
+.btn{font:700 13px/1.2 var(--mono)!important;letter-spacing:.1em!important;text-transform:uppercase;min-height:3.3rem;padding:.9rem 1.4rem;--lar:#ff5b14}
 .nav{background:rgba(17,17,17,.82);box-shadow:inset 0 0 0 1px var(--linha)}
 .nav.compacto{background:rgba(17,17,17,.97)}
 .nav .marca{font:800 20px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
 .nav ul{font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .nav .longo{display:none}.nav .curto{display:inline}
-.nav .btn{font-size:12px!important;padding:.6rem 1.1rem}
+.nav .btn{font-size:12px!important;padding:.6rem 1.1rem;flex:none;overflow:visible}
+.nav ul{gap:1.2rem;min-width:0}
+@media (max-width:1240px){.nav ul{display:none}}
 @media (max-width:560px){.nav .btn{font-size:11px!important;padding:.55rem .8rem;min-height:2.6rem;letter-spacing:.06em!important}.nav .marca{font-size:17px}}
 
 /* cartões com cantos marcados */
@@ -446,8 +447,18 @@ input[type=radio]{border-radius:50%!important}
     linear-gradient(var(--lar),var(--lar)) 100% 0/28px 2px no-repeat,linear-gradient(var(--lar),var(--lar)) 100% 0/2px 28px no-repeat,
     linear-gradient(var(--lar),var(--lar)) 0 100%/28px 2px no-repeat,linear-gradient(var(--lar),var(--lar)) 0 100%/2px 28px no-repeat,
     linear-gradient(var(--lar),var(--lar)) 100% 100%/28px 2px no-repeat,linear-gradient(var(--lar),var(--lar)) 100% 100%/2px 28px no-repeat}
-.ds-mira i{position:absolute;font:700 10px/1.4 var(--mono);letter-spacing:.1em;color:var(--mudo);text-transform:uppercase}
-@media (max-width:1100px){.ds-ticket{display:none}}
+.ds-mira i{display:none;position:absolute;font:700 10px/1.4 var(--mono);letter-spacing:.1em;color:var(--mudo);text-transform:uppercase}
+@media (min-width:1101px){
+  .hero{align-items:center}
+  .hero .conteudo{justify-items:start;text-align:left;max-width:calc(54% + 120px);padding:110px 0 56px calc(clamp(96px,9vw,150px) + 56px);background:none}
+  .hero .fatos{justify-content:flex-start}
+  .hero .fundo::after{background:linear-gradient(90deg,rgba(17,17,17,.92) 0%,rgba(17,17,17,.78) 45%,rgba(17,17,17,.35) 100%),linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
+  .hero .ronaldo{left:auto;right:3%;transform:none;top:auto;bottom:0;height:min(90svh,920px);-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 98%);mask-image:linear-gradient(180deg,#000 75%,transparent 98%)}
+  .ds-mira{left:auto;right:4%;transform:none;top:120px;width:min(34vw,540px);height:calc(100% - 200px)}
+  .ds-ticket{top:auto;bottom:110px;right:24px;width:230px}
+}
+@media (max-width:1100px){.ds-ticket{display:none}.hero .ronaldo{height:min(56svh,640px)}}
+@media (max-width:760px){.hero{min-height:calc(100svh + 200px)}.hero .ronaldo{height:min(50svh,520px)}.selo{font-size:10.5px!important;letter-spacing:.08em!important}.hero .fatos li{font-size:11px;padding:6px 10px}.ds-mira{height:44svh}}
 @media (max-width:860px){.ds-rail{display:none}.ds-mira{width:86vw;top:96px;height:52svh}.ds-mira i{display:none}}
 
 /* faixa de prêmios: tira laranja */
@@ -463,7 +474,7 @@ input[type=radio]{border-radius:50%!important}
 
 /* fotos em preto e branco com moldura */
 .porque .foto,.rede__foto,.etapa .foto{box-shadow:inset 0 0 0 1px var(--linha)!important}
-.porque .foto img,.rede__foto img,.etapa .foto img{filter:grayscale(1) contrast(1.08)}
+.porque .foto img,.rede__foto img,.etapa .foto img{filter:none}
 
 /* linha do tempo */
 .entregas::before{background:var(--lar);opacity:.6}
@@ -496,8 +507,6 @@ input[type=radio]{border-radius:50%!important}
 .final h2{font-size:clamp(48px,8vw,120px);font-weight:800;max-width:14ch}
 .final h2 em{color:var(--lar);background:#111;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .final .apoio{color:#2b1a10}
-.final .btn{background:#111!important;color:var(--lar)!important}
-.final .btn:hover{box-shadow:4px 4px 0 #fff!important}
 .final .contagem div{background:#111!important;box-shadow:none!important}
 .final .contagem b{color:var(--lar)!important}
 .final .contagem span{color:#bdb9b2}
@@ -633,11 +642,11 @@ input[type=radio]{border-radius:50%!important}
                 <li><b>Tarde</b><span><strong>Seu plano de 90 dias</strong>Montado e validado com o Ronaldo.</span></li></ol></div>
             </div>
           </div>
-          <div class="foto"><img src="assets/imersao/auditorio.jpg" alt="Auditório da Academia de Vendas" loading="lazy"></div>
+          <div class="foto"><img src="assets/imersao/ronaldo-palco.jpg" alt="Ronaldo Dantas no palco da Academia de Vendas, com a plateia em volta" loading="lazy"></div>
         </article>
         <article class="etapa sobe">
           <div class="txt"><span class="quando">Depois</span><h3>Seu time executa, o Ronaldo revisa</h3><p>Você volta com prioridades e plano. Trinta dias depois, um encontro online com o Ronaldo revisa o andamento com o grupo.</p></div>
-          <div class="foto"><img src="assets/imersao/sala-pequena.jpg" alt="Ronaldo Dantas conduzindo uma sala com grupo pequeno" loading="lazy"></div>
+          <div class="foto"><img src="assets/imersao/ronaldo-turma.jpg" alt="Ronaldo Dantas com uma turma em sala" loading="lazy"></div>
         </article>
       </div>
       <div class="leva">
@@ -685,7 +694,7 @@ input[type=radio]{border-radius:50%!important}
           <li><b>Rede da My Broker</b><span>Acesso aos líderes da operação, incorporadoras e parceiros da rede.</span></li>
         </ul>
       </div>
-      <div class="rede__foto sobe"><img src="assets/imersao/grupo.jpg" alt="Grupo de empresários e líderes reunidos em um encontro da My Broker" loading="lazy"></div>
+      <div class="rede__foto sobe"><img src="assets/imersao/rede-salao.jpg" alt="Empresários conversando no salão durante um evento da My Broker" loading="lazy"></div>
     </div>
   </section>
 

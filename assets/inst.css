@@ -175,3 +175,22 @@
 /* destaque dourado no menu do topo: Academia de Vendas e Seja franqueado, visível já na abertura */
 html.menu-azul .topo .tecla.i-tecla-evento,html.menu-azul .topo nav .tecla.i-tecla-evento{background:linear-gradient(135deg,#ff6a2b,#fc9c55)!important;color:#000!important}
 html.menu-azul .topo .tecla.i-tecla-evento i,html.menu-azul .topo .tecla.i-tecla-evento .rotulo{color:#000!important}
+
+/* frameworks: 3 cartões iguais, capa inteira */
+.s-apr__grade{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch}
+.s-apr__lado{display:contents!important}
+.s-apr__lead,.s-apr__item{display:flex;flex-direction:column;padding:8px 8px 18px;border-radius:24px;min-height:0}
+.s-apr__lead img,.s-apr__item img{flex:none!important;width:100%;height:auto!important;min-height:0!important;aspect-ratio:16/9;object-fit:cover;border-radius:17px}
+.s-apr__lead h3,.s-apr__item b{margin:14px 10px 0;font-size:clamp(18px,1.5vw,21px);font-weight:600;letter-spacing:-.02em;line-height:1.22}
+.s-apr__lead p{margin:6px 10px 0;font-size:14.5px}
+.s-apr__lead p:not(.s-mudo){display:none}
+.s-apr__lead .s-mudo,.s-apr__item small{margin:auto 10px 0;padding-top:8px;font-size:13px;color:var(--mudo)}
+@media (max-width:900px){.s-apr__grade{grid-template-columns:1fr 1fr!important}}
+@media (max-width:600px){.s-apr__grade{grid-template-columns:1fr!important}}
+/* parceiros: faixa passando */
+.s-parc__faixa{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.s-parc__faixa .s-parc__logos{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center;gap:clamp(48px,6vw,88px)!important;width:max-content;padding:6px 0!important;margin:0;animation:parc-rola 32s linear infinite}
+.s-parc__faixa:hover .s-parc__logos{animation-play-state:paused}
+.s-parc__faixa .s-parc__logos li{flex:none}
+@keyframes parc-rola{to{transform:translateX(calc(-50% - clamp(24px,3vw,44px)))}}
+@media (prefers-reduced-motion:reduce){.s-parc__faixa .s-parc__logos{animation:none;flex-wrap:wrap!important;width:auto}.s-parc__faixa .s-parc__logos li[aria-hidden]{display:none}}

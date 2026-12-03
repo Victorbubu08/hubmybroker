@@ -18,7 +18,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto custa abrir uma unidade?","acceptedAnswer":{"@type":"Answer","text":"O investimento inicial começa em R$ 49 mil no modelo Start, R$ 79 mil no Smart e R$ 120 mil no Pro. As condições completas são apresentadas na reunião."}},{"@type":"Question","name":"Qual modelo é para mim?","acceptedAnswer":{"@type":"Answer","text":"Start: sala comercial de até 60 m² e até 15 corretores. Smart: office ou loja de rua de até 100 m² e até 40 corretores. Pro: loja de rua, sem limite de corretores."}},{"@type":"Question","name":"Preciso participar da operação?","acceptedAnswer":{"@type":"Answer","text":"A My Broker é para quem quer um papel ativo: liderar o time, acompanhar indicadores e tomar decisões."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&family=Geist+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&family=Geist+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&family=Geist+Mono:wght@500;700&display=swap"></noscript>
 <style>
 :root{--bg:#070b16;--bg2:#0b1020;--card:#111830;--card2:#141b31;--linha:rgba(127,166,255,.16);--fg:#eef2fa;--mudo:#94a0bd;--azul:#3b6cf6;--azul2:#7fa6ff;--verde:#22c58b;--verde2:#5fe0ae;--grad:linear-gradient(100deg,#3b6cf6 0%,#2f8fd6 50%,#22c58b 100%)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -52,7 +53,7 @@ img{display:block;max-width:100%}
 #abertura.aberta .ab-capa{opacity:0;pointer-events:none}
 .ab-capa img{width:170px;margin:0 auto 26px}
 .ab-capa .mono{font-size:11px;color:var(--mudo)}
-.ab-capa h1{margin:18px auto 30px;max-width:640px;font:600 clamp(30px,4.6vw,48px)/1.12 "Montserrat";letter-spacing:-.02em}
+.ab-capa h2{margin:18px auto 30px;max-width:640px;font:600 clamp(30px,4.6vw,48px)/1.12 "Montserrat";letter-spacing:-.02em}
 .ab-capa small{display:block;margin-top:16px;font-size:12px;color:var(--mudo)}
 .ab-logo{position:absolute;z-index:2;text-align:center;opacity:0;transition:opacity .6s}
 .ab-logo img{width:min(320px,60vw)}
@@ -212,12 +213,12 @@ form .ok{font-size:14px;color:var(--verde2)}form .ok a{text-decoration:underline
   <div class="ab-capa">
     <img src="assets/simbolo-branco.png" alt="My Broker" style="width:64px">
     <p class="mono">Franquias My Broker</p>
-    <h1>Uma nova forma de ter a sua imobiliária <span class="grad-txt">chegou.</span></h1>
+    <h2>Uma nova forma de ter a sua imobiliária <span class="grad-txt">chegou.</span></h2>
     <button class="btn" id="ab-entrar" type="button">Entrar <span class="seta">↗</span></button>
   </div>
   <div class="ab-logo" aria-hidden="true"><img src="assets/my-broker-v1-480.webp" alt="" style="filter:brightness(0) invert(1)"></div>
   <div class="ab-video">
-    <video id="ab-v" playsinline muted preload="metadata" src="academia/video/destaques.mp4"></video>
+    <video id="ab-v" playsinline muted preload="none" src="academia/video/destaques.mp4"></video>
     <span class="tag mono">A rede My Broker</span>
   </div>
   <button class="ab-ctrl pula" id="ab-pula" type="button"><span id="ab-pula-t">Pular abertura</span><svg class="anel" viewBox="0 0 22 22" aria-hidden="true"><circle class="f" cx="11" cy="11" r="9"/><circle class="p" id="ab-anel" cx="11" cy="11" r="9"/></svg></button>
@@ -417,6 +418,7 @@ form .ok{font-size:14px;color:var(--verde2)}form .ok a{text-decoration:underline
   else {
     document.getElementById("ab-entrar").addEventListener("click", function(){
       ab.classList.add("aberta");
+      v.preload = "auto"; v.load();
       setTimeout(function(){ ab.classList.add("logo"); }, 900);
       setTimeout(function(){
         ab.classList.remove("logo"); ab.classList.add("video");

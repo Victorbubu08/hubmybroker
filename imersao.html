@@ -19,31 +19,49 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Imersão Ronaldo Dantas", "description": "Dois dias em Goiânia com Ronaldo Dantas para 20 sócios, CEOs e donos: raio-x da sua empresa, a máquina de vendas da My Broker por dentro e plano de 90 dias.", "startDate": "2027-01-11T08:30:00-03:00", "endDate": "2027-01-12T18:30:00-03:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "My Broker, Goiânia", "address": {"@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR"}}, "image": ["https://www.hubmybroker.com.br/assets/imersao/og-imersao-v2.jpg"], "organizer": {"@type": "Organization", "name": "My Broker", "url": "https://www.hubmybroker.com.br/"}, "performer": {"@type": "Person", "name": "Ronaldo Dantas"}, "maximumAttendeeCapacity": 30}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Para quem é?", "acceptedAnswer": {"@type": "Answer", "text": "Para empresários, sócios e diretores de empresas que vendem: do mercado imobiliário e de qualquer setor com um time comercial que quer crescer com método. Não é para quem está começando sozinho: para isso existe a Academia de Vendas."}}, {"@type": "Question", "name": "Por que só 30 vagas?", "acceptedAnswer": {"@type": "Answer", "text": "Porque o Ronaldo olha os números de cada participante, um por um. Com mais gente, vira palestra."}}, {"@type": "Question", "name": "Como funciona a seleção?", "acceptedAnswer": {"@type": "Answer", "text": "Você responde a aplicação (2 minutos) e, se o perfil fizer sentido, marcamos uma reunião de 30 minutos por vídeo para entender a sua empresa. A vaga só é confirmada depois dessa conversa."}}, {"@type": "Question", "name": "Quanto é o investimento?", "acceptedAnswer": {"@type": "Answer", "text": "O investimento e as condições são apresentados na reunião com o time, depois de entender se a imersão faz sentido para a sua empresa."}}, {"@type": "Question", "name": "Onde acontece?", "acceptedAnswer": {"@type": "Answer", "text": "Em Goiânia, na My Broker. O endereço e a programação completa vão para os participantes confirmados."}}, {"@type": "Question", "name": "Hospedagem e passagem estão incluídas?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O time indica hotéis próximos para quem vem de fora. Os almoços dos dois dias estão incluídos."}}, {"@type": "Question", "name": "Posso levar meu sócio?", "acceptedAnswer": {"@type": "Answer", "text": "Cada vaga é para uma pessoa. Se o sócio também vier, ele ocupa outra vaga. Fale com o time para condição de dupla."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root{--bg:#0b0806;--bg2:#120d0a;--card:#17110d;--linha:rgba(255,255,255,.08);--txt:#f4eee8;--mudo:#a69a90;--lar:#ff6a1f;--lar2:#ff8a3d;--lar-esc:#c2410c;--raio:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.025em;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;letter-spacing:-.025em;line-height:1.1;margin:0}
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{width:min(1180px,100% - 32px);margin:0 auto}
-.rot{display:inline-block;font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--lar2)}
+.rot{display:inline-block;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--lar2)}
 .tit{font-size:clamp(30px,4.2vw,52px);font-weight:600}
 .tit em{font-style:normal;color:var(--lar)}
 .apoio{color:var(--mudo);font-size:clamp(16px,1.4vw,19px);max-width:60ch;margin:0}
 .cab{display:grid;gap:14px;justify-items:center;text-align:center;margin-bottom:clamp(36px,5vw,64px)}
 .sec{padding:clamp(72px,10vw,128px) 0;position:relative;overflow-x:clip}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:16px 26px;font:600 16px/1 Inter,sans-serif;text-decoration:none;color:#fff;cursor:pointer;background:linear-gradient(180deg,#ff7a30,#e8590c);box-shadow:0 0 0 1px rgba(255,140,70,.45),0 10px 40px -8px rgba(255,106,31,.65);transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,160,90,.6),0 16px 50px -8px rgba(255,106,31,.8)}
-.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.btn svg{width:18px;height:18px}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --ang-off{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --pct{syntax:"<percentage>";inherits:false;initial-value:5%}
+@property --brilho{syntax:"<color>";inherits:false;initial-value:#ffd9b8}
+.btn{--dur:3s;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:3.4rem;padding:.9rem 1.7rem;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none;color:#f4eee8;font:600 15px/1.2 Montserrat,sans-serif;letter-spacing:.01em;
+  background:linear-gradient(#0b0b0c,#0b0b0c) padding-box,conic-gradient(from calc(var(--ang) - var(--ang-off)),transparent,var(--lar) var(--pct),var(--brilho) calc(var(--pct)*2),var(--lar) calc(var(--pct)*3),transparent calc(var(--pct)*4)) border-box;
+  box-shadow:inset 0 0 0 1px #1a1818;animation:btn-gira var(--dur) linear infinite;
+  transition:--ang-off .8s cubic-bezier(.25,1,.5,1),--pct .8s cubic-bezier(.25,1,.5,1),--brilho .8s cubic-bezier(.25,1,.5,1),transform .3s cubic-bezier(.25,1,.5,1),box-shadow .3s}
+.btn::before,.btn::after,.btn>.lbl::before{content:"";pointer-events:none;z-index:-1;position:absolute;top:50%;left:50%;translate:-50% -50%}
+.btn::before{--sz:calc(100% - 6px);width:var(--sz);height:var(--sz);border-radius:inherit;opacity:.4;background:radial-gradient(circle at 2px 2px,#fff .5px,transparent 0) padding-box;background-size:4px 4px;background-repeat:space;-webkit-mask-image:conic-gradient(from calc(var(--ang) + 45deg),#000,transparent 10% 90%,#000);mask-image:conic-gradient(from calc(var(--ang) + 45deg),#000,transparent 10% 90%,#000);animation:btn-gira var(--dur) linear infinite}
+.btn::after{aspect-ratio:1;width:100%;background:linear-gradient(-50deg,transparent,var(--lar),transparent);opacity:.6;-webkit-mask-image:radial-gradient(circle at bottom,transparent 40%,#000);mask-image:radial-gradient(circle at bottom,transparent 40%,#000);animation:btn-brilha var(--dur) linear infinite}
+.btn>.lbl{position:relative;z-index:1}
+.btn>.lbl::before{width:240px;height:90px;opacity:0;box-shadow:inset 0 -1ex 2rem 4px rgba(249,101,0,.45);transition:opacity .8s cubic-bezier(.25,1,.5,1)}
+.btn svg{width:18px;height:18px;position:relative;z-index:1;transition:transform .3s}
+.btn:hover,.btn:focus-visible{--pct:20%;--ang-off:95deg;--brilho:#ffb066;transform:translateY(-2px);box-shadow:inset 0 0 0 1px #1a1818,0 14px 34px -14px rgba(249,101,0,.55)}
+.btn:hover>.lbl::before{opacity:1}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:translateY(0) scale(.98);transition-duration:.12s}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@keyframes btn-gira{to{--ang:360deg}}
+@keyframes btn-brilha{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.btn,.btn::before,.btn::after{animation:none}}
 .brilho{position:absolute;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.35;background:var(--lar)}
 
 /* menu flutuante */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(18,13,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--linha)}
-.nav .marca{font:700 15px/1 Sora,sans-serif;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.nav .marca{font:700 15px/1 Montserrat,sans-serif;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
 .nav .marca span{color:var(--lar)}
 .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--mudo)}
 .nav ul a{text-decoration:none}.nav ul a:hover{color:var(--txt)}
@@ -61,7 +79,7 @@ img{max-width:100%;display:block}
 .hero .fundo::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 40%,rgba(255,106,31,.42),transparent 70%),linear-gradient(180deg,rgba(11,8,6,.55) 0%,rgba(11,8,6,.78) 45%,var(--bg) 92%)}
 .hero .ronaldo{position:absolute;left:50%;top:64px;transform:translateX(-50%);height:min(68svh,780px);width:auto;max-width:none;z-index:-1;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 55%,transparent 92%);filter:drop-shadow(0 0 60px rgba(255,106,31,.35))}
 .hero .conteudo{display:grid;justify-items:center;text-align:center;gap:16px;padding:0 16px clamp(36px,6vh,64px);background:linear-gradient(180deg,transparent,rgba(11,8,6,.75) 30%,var(--bg) 85%)}
-.selo{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(255,106,31,.12);box-shadow:inset 0 0 0 1px rgba(255,140,70,.45);font:600 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffb488}
+.selo{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(255,106,31,.12);box-shadow:inset 0 0 0 1px rgba(255,140,70,.45);font:600 12px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffb488}
 .hero h1{font-size:clamp(30px,4.4vw,58px);font-weight:700;max-width:20ch;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#ffb07a,#ff6a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{max-width:62ch;color:#e4d8ce;font-size:clamp(16px,1.5vw,19px);margin:0}
@@ -72,7 +90,7 @@ img{max-width:100%;display:block}
 /* faixa de prêmios */
 .premios{border-block:1px solid var(--linha);background:var(--bg2);overflow:hidden;padding:22px 0}
 .premios .trilho{display:flex;gap:56px;width:max-content;animation:rolar 38s linear infinite}
-.premios span{display:flex;align-items:center;gap:12px;white-space:nowrap;color:#cfc3b8;font:600 15px/1 Sora,sans-serif;letter-spacing:.01em}
+.premios span{display:flex;align-items:center;gap:12px;white-space:nowrap;color:#cfc3b8;font:600 15px/1 Montserrat,sans-serif;letter-spacing:.01em}
 .premios span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lar)}
 @keyframes rolar{to{transform:translateX(-50%)}}
 
@@ -83,18 +101,18 @@ img{max-width:100%;display:block}
 .dor .esq{display:grid;gap:18px}
 .dor ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .dor li{display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;padding:20px 22px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--linha)}
-.dor li b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,106,31,.14);color:var(--lar2);font:700 15px/1 Sora,sans-serif}
+.dor li b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,106,31,.14);color:var(--lar2);font:700 15px/1 Montserrat,sans-serif}
 .dor li p{margin:0;color:#ddd1c7}
 .dor li strong{display:block;color:var(--txt);font-weight:600;margin-bottom:2px}
 
 /* números */
 .numeros{position:relative;overflow:hidden;isolation:isolate;text-align:center}
 .numeros .fundo{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg),rgba(11,8,6,.82) 30%,rgba(11,8,6,.82) 70%,var(--bg)),url(assets/imersao/palco.jpg) center/cover}
-.numeros .grande{font:700 clamp(44px,8.5vw,112px)/1 Sora,sans-serif;letter-spacing:-.04em;background:linear-gradient(180deg,#ffc29a,#ff6a1f 70%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:16px 0 8px}
+.numeros .grande{font:700 clamp(44px,8.5vw,112px)/1 Montserrat,sans-serif;letter-spacing:-.04em;background:linear-gradient(180deg,#ffc29a,#ff6a1f 70%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:16px 0 8px}
 .numeros .leg{color:#e4d8ce;margin:0 0 clamp(36px,5vw,56px)}
 .numeros .quatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .numeros .quatro div{padding:22px 16px;border-radius:18px;background:rgba(23,17,13,.78);box-shadow:inset 0 0 0 1px var(--linha);backdrop-filter:blur(6px)}
-.numeros .quatro b{display:block;font:700 clamp(26px,3vw,38px)/1.1 Sora,sans-serif;color:var(--txt)}
+.numeros .quatro b{display:block;font:700 clamp(26px,3vw,38px)/1.1 Montserrat,sans-serif;color:var(--txt)}
 .numeros .quatro span{color:var(--mudo);font-size:14px}
 @media (max-width:760px){.numeros .quatro{grid-template-columns:1fr 1fr}}
 
@@ -109,11 +127,11 @@ img{max-width:100%;display:block}
 .entregas{position:relative;display:grid;gap:22px;max-width:920px;margin:0 auto}
 .entregas::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(255,106,31,.5) 12%,rgba(255,106,31,.5) 88%,transparent)}
 .entrega{display:grid;grid-template-columns:1fr 56px 1fr;align-items:center}
-.entrega .bola{grid-column:2;justify-self:center;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1px rgba(255,140,70,.6),0 0 24px rgba(255,106,31,.35);font:700 14px/1 Sora,sans-serif;color:var(--lar2)}
+.entrega .bola{grid-column:2;justify-self:center;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1px rgba(255,140,70,.6),0 0 24px rgba(255,106,31,.35);font:700 14px/1 Montserrat,sans-serif;color:var(--lar2)}
 .entrega .card{grid-row:1;padding:20px 22px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--linha);display:grid;gap:8px}
 .entrega:nth-child(odd) .card{grid-column:1;text-align:right;justify-items:end}
 .entrega:nth-child(even) .card{grid-column:3}
-.entrega .tag{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(255,106,31,.12);color:#ffb488;font:600 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.entrega .tag{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(255,106,31,.12);color:#ffb488;font:600 11px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .entrega h3{font-size:19px;font-weight:600}
 .entrega p{margin:0;color:var(--mudo);font-size:15px}
 @media (max-width:720px){.entregas::before{left:22px}.entrega{grid-template-columns:44px 1fr;gap:14px}.entrega .bola{grid-column:1}.entrega:nth-child(n) .card{grid-column:2;text-align:left;justify-items:start}}
@@ -124,22 +142,22 @@ img{max-width:100%;display:block}
 .etapa:nth-child(even){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .etapa:nth-child(even) .foto{order:-1}
 .etapa .txt{padding:clamp(24px,3.5vw,44px);display:grid;gap:12px;align-content:center}
-.etapa .quando{font:600 13px/1 Inter,sans-serif;color:var(--lar2);letter-spacing:.06em}
+.etapa .quando{font:600 13px/1 Montserrat,sans-serif;color:var(--lar2);letter-spacing:.06em}
 .etapa h3{font-size:clamp(24px,2.6vw,32px);font-weight:600}
 .etapa p{margin:0;color:var(--mudo)}
 .etapa .foto img{width:100%;height:100%;object-fit:cover;min-height:240px}
 .etapa ol{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
 .etapa li{display:grid;grid-template-columns:74px 1fr;gap:12px;font-size:15px;color:var(--mudo)}
-.etapa li b{font:600 12px/1.6 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lar2)}
+.etapa li b{font:600 12px/1.6 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lar2)}
 .etapa li strong{display:block;color:var(--txt);font-weight:600}
 .etapa .dias{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.etapa .dias h4{margin:0 0 8px;font:600 15px/1.3 Sora,sans-serif}
+.etapa .dias h4{margin:0 0 8px;font:600 15px/1.3 Montserrat,sans-serif}
 @media (max-width:860px){.etapa,.etapa:nth-child(even){grid-template-columns:1fr}.etapa:nth-child(even) .foto{order:0}.etapa .dias{grid-template-columns:1fr}}
 
 /* leva */
 .leva{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,40px)}
 .leva div{padding:20px 22px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--linha);display:grid;gap:4px}
-.leva b{font:600 16px/1.3 Sora,sans-serif}
+.leva b{font:600 16px/1.3 Montserrat,sans-serif}
 .leva span{color:var(--mudo);font-size:15px}
 @media (max-width:860px){.leva{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.leva{grid-template-columns:1fr}}
@@ -152,7 +170,7 @@ img{max-width:100%;display:block}
 .quem p{margin:0;color:#ddd1c7}
 .quem .dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
 .quem .dois div{padding:18px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--linha)}
-.quem .dois b{display:block;font:700 30px/1.1 Sora,sans-serif;color:var(--lar2)}
+.quem .dois b{display:block;font:700 30px/1.1 Montserrat,sans-serif;color:var(--lar2)}
 .quem .dois span{color:var(--mudo);font-size:14px}
 @media (max-width:860px){.quem{grid-template-columns:1fr}.quem .foto{max-width:420px;margin:0 auto}}
 
@@ -172,7 +190,7 @@ img{max-width:100%;display:block}
 .apl__conta{margin:0;font-size:13px;font-weight:600;color:var(--mudo)}
 .apl__q{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
 .apl__q[hidden]{display:none}
-.apl__q legend{font:600 clamp(20px,2vw,26px)/1.2 Sora,sans-serif;letter-spacing:-.02em;margin-bottom:10px;padding:0}
+.apl__q legend{font:600 clamp(20px,2vw,26px)/1.2 Montserrat,sans-serif;letter-spacing:-.02em;margin-bottom:10px;padding:0}
 .apl__q>label:not(.apl__campo),.apl__chips label{display:flex;align-items:center;gap:12px;border-radius:14px;padding:13px 16px;font-weight:500;cursor:pointer;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);transition:box-shadow .15s,background-color .15s,transform .15s}
 .apl__q>label:not(.apl__campo):hover,.apl__chips label:hover{box-shadow:inset 0 0 0 1.5px rgba(255,140,70,.6)}
 .apl__q>label:not(.apl__campo):active{transform:scale(.99)}
@@ -202,7 +220,7 @@ img{max-width:100%;display:block}
 /* perguntas */
 .faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
 .faq details{border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--linha)}
-.faq summary{list-style:none;cursor:pointer;padding:20px 56px 20px 22px;position:relative;font:600 17px/1.35 Sora,sans-serif}
+.faq summary{list-style:none;cursor:pointer;padding:20px 56px 20px 22px;position:relative;font:600 17px/1.35 Montserrat,sans-serif}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";position:absolute;right:22px;top:50%;width:12px;height:12px;margin-top:-8px;border-right:2px solid var(--lar2);border-bottom:2px solid var(--lar2);transform:rotate(45deg);transition:transform .25s}
 .faq details[open] summary::after{transform:rotate(225deg);margin-top:-2px}
@@ -234,7 +252,7 @@ img{max-width:100%;display:block}
 /* contagem */
 .contagem{display:flex;justify-content:center;gap:10px;margin-top:28px}
 .contagem div{min-width:78px;padding:14px 10px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,140,70,.25)}
-.contagem b{display:block;font:700 clamp(28px,4vw,40px)/1 Sora,sans-serif;color:var(--txt);font-variant-numeric:tabular-nums}
+.contagem b{display:block;font:700 clamp(28px,4vw,40px)/1 Montserrat,sans-serif;color:var(--txt);font-variant-numeric:tabular-nums}
 .contagem span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mudo)}
 /* quem conduz, largura total */
 .quem2{position:relative;isolation:isolate;overflow:hidden;border-block:1px solid var(--linha)}
@@ -244,11 +262,11 @@ img{max-width:100%;display:block}
 .quem2__txt p{margin:0;color:#ddd1c7}
 .quem2__txt .btn{justify-self:start;margin-top:6px}
 .quem2__foto{position:absolute;right:4%;bottom:0;height:min(100%,640px);width:auto;max-width:none;z-index:1;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);filter:drop-shadow(0 0 50px rgba(255,106,31,.3))}
-.quem2__assina{position:absolute;right:0;bottom:-0.12em;z-index:0;font:700 clamp(70px,13vw,190px)/1 Sora,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(255,140,70,.28);white-space:nowrap;pointer-events:none}
+.quem2__assina{position:absolute;right:0;bottom:-0.12em;z-index:0;font:700 clamp(70px,13vw,190px)/1 Montserrat,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(255,140,70,.28);white-space:nowrap;pointer-events:none}
 .quem2__difs{width:min(1400px,100% - 32px);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linha)}
 .quem2__difs div{padding:28px 24px;display:grid;gap:6px;border-right:1px solid var(--linha)}
 .quem2__difs div:last-child{border-right:0}
-.quem2__difs b{font:600 19px/1.25 Sora,sans-serif;color:var(--lar2)}
+.quem2__difs b{font:600 19px/1.25 Montserrat,sans-serif;color:var(--lar2)}
 .quem2__difs span{color:var(--mudo);font-size:15px}
 @media (max-width:900px){.quem2__palco{grid-template-columns:1fr;min-height:0}.quem2__foto{position:relative;right:auto;height:auto;width:min(380px,80vw);justify-self:center;margin-top:-20px}.quem2__txt{padding-bottom:0}.quem2__difs{grid-template-columns:1fr 1fr}.quem2__difs div:nth-child(2){border-right:0}.quem2__difs div:nth-child(-n+2){border-bottom:1px solid var(--linha)}.quem2__assina{font-size:22vw}}
 @media (max-width:520px){.quem2__difs{grid-template-columns:1fr}.quem2__difs div{border-right:0;border-bottom:1px solid var(--linha)}}
@@ -258,13 +276,64 @@ img{max-width:100%;display:block}
 .compara__lin>span{display:flex;align-items:center}
 .compara .sim::before{flex:none}
 .compara__lin>span{padding:16px 18px;border-top:1px solid var(--linha);font-size:15px}
-.compara__cab>span{border-top:0;font:600 14px/1.2 Sora,sans-serif;color:var(--mudo)}
+.compara__cab>span{border-top:0;font:600 14px/1.2 Montserrat,sans-serif;color:var(--mudo)}
 .compara__lin>span[role=rowheader]{color:var(--txt);font-weight:500}
 .compara .nao{color:#7d726a}
 .compara .destaque{background:rgba(255,106,31,.1);color:#ffcfae;font-weight:600}
 .compara__cab .destaque{color:var(--lar2)}
 .compara .sim::before{content:"";display:inline-block;width:8px;height:14px;margin-right:10px;border-right:2px solid var(--lar);border-bottom:2px solid var(--lar);transform:rotate(45deg) translateY(-3px)}
 @media (max-width:720px){.compara__lin{grid-template-columns:1.2fr .8fr .8fr 1fr}.compara__lin>span{padding:12px 10px;font-size:13px}}
+
+
+/* aplicação em janela, 3 etapas */
+.apl__abrir{display:grid;gap:16px;align-content:center;justify-items:start;padding:clamp(22px,3vw,36px);border-radius:22px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--linha)}
+.apl__abrir-tit{margin:0;font:700 20px/1.2 Montserrat,sans-serif}
+.apl__etapas-lista{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 18px}
+.apl__etapas-lista li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#cfc3b8}
+.apl__etapas-lista b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lar);color:#fff;font-size:12px;letter-spacing:0}
+.apd{border:0;padding:16px;background:transparent;max-width:min(720px,100%);width:100%;color:var(--txt);max-height:100dvh}
+.apd::backdrop{background:rgba(5,4,3,.78);backdrop-filter:blur(6px)}
+.apd[open]{animation:apd-entra .35s cubic-bezier(.22,1,.36,1)}
+@keyframes apd-entra{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.apd__card{position:relative;display:grid;gap:14px;padding:clamp(22px,3.5vw,36px);border-radius:24px;background:#141211;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 40px 120px -30px rgba(0,0,0,.8);font-family:Montserrat,sans-serif}
+.apd__x{position:absolute;top:16px;right:16px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#a69a90;cursor:pointer}
+.apd__x:hover{background:rgba(255,255,255,.06);color:#fff}.apd__x svg{width:20px;height:20px}
+.apd__rot{font:700 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lar)}
+.apd h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;margin:0;padding-right:40px}
+.apd__sub,.apd__dica{margin:0;color:#a69a90;font-size:14px}
+.apd__passos{list-style:none;margin:6px 0 0;padding:0;display:flex;align-items:center;gap:12px}
+.apd__passos li{display:flex;align-items:center;gap:8px;font:600 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#7d726a;flex:1}
+.apd__passos li:not(:last-child)::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
+.apd__passos b{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#26211e;color:#cfc3b8;font-size:12px}
+.apd__passos li.on{color:#f4eee8}.apd__passos li.on b{background:var(--lar);color:#fff}
+.apd__passos li.ok b{background:rgba(255,106,31,.25);color:#ffb488}
+.apd__conta{margin:0;font-size:12px;color:#7d726a;font-weight:600}
+.apd__etapa{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;min-width:0}
+.apd__etapa[hidden]{display:none}
+.apd__etapa legend{font-size:18px;font-weight:700;padding:0;margin-bottom:2px}
+.apd__etapa .apd__dica{grid-column:1/-1;margin-top:-10px}
+.apd__campo{display:grid;gap:8px;font-size:14px;font-weight:600;min-width:0}
+.apd__largo{grid-column:1/-1}
+.apd__campo i{font-style:normal;color:var(--lar)}
+.apd__campo small{font-weight:500;color:#7d726a;margin-left:6px}
+.apd__campo input,.apd__campo select,.apd__campo textarea{font:500 15px/1.3 Montserrat,sans-serif;color:#f4eee8;background:#0b0a09;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 14px;width:100%;min-width:0;appearance:none;-webkit-appearance:none}
+.apd__campo select{background-image:linear-gradient(45deg,transparent 50%,#a69a90 50%),linear-gradient(135deg,#a69a90 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
+.apd__campo textarea{resize:vertical}
+.apd__campo input:focus,.apd__campo select:focus,.apd__campo textarea:focus{outline:none;border-color:var(--lar);box-shadow:0 0 0 3px rgba(255,106,31,.18)}
+.apd__campo [aria-invalid=true]{border-color:#ff5d5d}
+.apd__opc{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);font-weight:500;cursor:pointer}
+.apd__opc input{appearance:none;flex:none;width:18px;height:18px;margin:0;border-radius:50%;border:2px solid rgba(255,255,255,.3)}
+.apd__opc input:checked{border-color:var(--lar);background:radial-gradient(var(--lar) 45%,transparent 50%)}
+.apd__opc:has(input:checked){border-color:var(--lar);background:rgba(255,106,31,.08)}
+.apd__erro{margin:0;color:#ff8a7a;font-size:13px;min-height:0}
+.apd__erro:empty{display:none}
+.apd__nav{display:flex;align-items:center;gap:14px}
+.apd__voltar{border:0;background:none;color:#a69a90;font:600 14px Montserrat,sans-serif;cursor:pointer;padding:10px 4px}
+.apd__nota{margin:0;text-align:center;font-size:12px;color:#7d726a}
+.apd__fim{display:grid;gap:12px}
+.apd__fim h3{margin:0;font-size:22px;font-weight:800}
+.apd__fim p{margin:0;color:#a69a90}
+@media (max-width:560px){.apd{padding:8px}.apd__etapa{grid-template-columns:1fr}.apd__passos li{font-size:10px;letter-spacing:.06em}}
 
 /* entrada suave */
 .sobe{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
@@ -277,7 +346,7 @@ img{max-width:100%;display:block}
 <nav class="nav" aria-label="Menu">
   <a class="marca" href="#topo">IMERSÃO <span>·</span> RONALDO DANTAS</a>
   <ul><li><a href="#por-que">A experiência</a></li><li><a href="#entregas">O que você constrói</a></li><li><a href="#diferente">Diferenciais</a></li><li><a href="#como">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
-  <a class="btn" href="#aplicar"><span class="longo">Fazer minha aplicação</span><span class="curto">Aplicar</span></a>
+  <a class="btn" href="#aplicar"><span class="lbl"><span class="longo">Fazer minha aplicação</span><span class="curto">Aplicar</span></span></a>
 </nav>
 
 <main id="topo">
@@ -290,7 +359,7 @@ img{max-width:100%;display:block}
       <p class="sub">Trinta empresários, uma mesa só. O Ronaldo olha os seus números, abre por dentro a operação que vende um imóvel a cada 49 minutos e você volta para a empresa com um plano de 90 dias.</p>
       <ul class="fatos"><li>11 e 12 de janeiro de 2027</li><li>Goiânia</li><li>Presencial</li><li>Por aplicação</li></ul>
       <div class="vagas" data-vagas></div>
-      <a class="btn" href="#aplicar">Fazer minha aplicação <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#aplicar"><span class="lbl">Fazer minha aplicação </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="nota">Para empresas com time comercial ativo.</p>
     </div>
   </section>
@@ -408,7 +477,7 @@ img{max-width:100%;display:block}
         <h2 class="tit" id="quem-tit">Quem vende <em>lidera</em>.</h2>
         <p>Ronaldo Dantas é fundador e CEO da My Broker. Começou em Goiânia, em 2011, com 12 corretores. Em 2016, na maior crise do país, enquanto o mercado cortava, investiu em quem vende e criou a Academia de Vendas.</p>
         <p>Hoje a rede tem mais de 80 lojas, mais de 3.200 corretores, uma incorporadora própria e é Great Place to Work. É essa operação que ele abre para você na imersão.</p>
-        <a class="btn" href="#aplicar">Quero sentar à mesa com o Ronaldo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#aplicar"><span class="lbl">Quero sentar à mesa com o Ronaldo </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <img class="quem2__foto" src="assets/imersao/ronaldo-recorte.webp" alt="Ronaldo Dantas" loading="lazy" width="720" height="969">
       <span class="quem2__assina" aria-hidden="true">Ronaldo Dantas</span>
@@ -446,86 +515,11 @@ img{max-width:100%;display:block}
           <div class="vagas vagas--bolas" data-vagas data-bolas></div>
           <p class="apl__nota">30 empresários · 11 e 12 de janeiro · Goiânia</p>
         </div>
-        <div class="apl__form" id="apl" role="form" aria-label="Aplicação da Imersão">
-          <div class="apl__barra" aria-hidden="true"><i id="apl-prog"></i></div>
-          <p class="apl__conta" id="apl-conta" aria-live="polite"></p>
-
-          <fieldset class="apl__q" data-k="papel"><legend>Qual é o seu papel na empresa?</legend>
-            <label><input type="radio" name="papel" value="Dono ou sócio">Dono ou sócio</label>
-            <label><input type="radio" name="papel" value="CEO ou diretor-geral">CEO ou diretor-geral</label>
-            <label><input type="radio" name="papel" value="Diretor ou gestor comercial">Diretor ou gestor comercial</label>
-            <label><input type="radio" name="papel" value="Corretor ou profissional autônomo">Corretor ou profissional autônomo</label>
-            <label><input type="radio" name="papel" value="Outro">Outro</label>
-          </fieldset>
-
-          <fieldset class="apl__q" data-k="setor"><legend>Qual é o setor da sua empresa?</legend>
-            <label><input type="radio" name="setor" value="Imobiliária">Imobiliária</label>
-            <label><input type="radio" name="setor" value="Incorporadora ou construtora">Incorporadora ou construtora</label>
-            <label><input type="radio" name="setor" value="Serviços">Serviços</label>
-            <label><input type="radio" name="setor" value="Varejo ou comércio">Varejo ou comércio</label>
-            <label><input type="radio" name="setor" value="Indústria ou agro">Indústria ou agro</label>
-            <label><input type="radio" name="setor" value="Outro setor">Outro setor</label>
-          </fieldset>
-
-          <fieldset class="apl__q" data-k="faturamento"><legend>Quanto a empresa fatura por ano?</legend>
-            <label><input type="radio" name="faturamento" value="Até R$ 1 milhão" data-p="0">Até R$ 1 milhão</label>
-            <label><input type="radio" name="faturamento" value="De R$ 1 a 5 milhões" data-p="2">De R$ 1 a 5 milhões</label>
-            <label><input type="radio" name="faturamento" value="De R$ 5 a 20 milhões" data-p="3">De R$ 5 a 20 milhões</label>
-            <label><input type="radio" name="faturamento" value="De R$ 20 a 100 milhões" data-p="3">De R$ 20 a 100 milhões</label>
-            <label><input type="radio" name="faturamento" value="Acima de R$ 100 milhões" data-p="3">Acima de R$ 100 milhões</label>
-          </fieldset>
-
-          <fieldset class="apl__q" data-k="time"><legend>Quantas pessoas vendem na sua empresa?</legend>
-            <label><input type="radio" name="time" value="Só eu" data-p="0">Só eu</label>
-            <label><input type="radio" name="time" value="2 a 10" data-p="1">2 a 10</label>
-            <label><input type="radio" name="time" value="11 a 30" data-p="2">11 a 30</label>
-            <label><input type="radio" name="time" value="31 a 100" data-p="2">31 a 100</label>
-            <label><input type="radio" name="time" value="Mais de 100" data-p="2">Mais de 100</label>
-          </fieldset>
-
-          <fieldset class="apl__q" data-k="trava"><legend>Hoje, o que mais trava o crescimento?</legend>
-            <label><input type="radio" name="trava" value="Gerar clientes">Gerar clientes</label>
-            <label><input type="radio" name="trava" value="Converter em vendas">Converter em vendas</label>
-            <label><input type="radio" name="trava" value="Montar e manter o time">Montar e manter o time</label>
-            <label><input type="radio" name="trava" value="Gestão, metas e números">Gestão, metas e números</label>
-            <label><input type="radio" name="trava" value="Depender demais de mim">Depender demais de mim</label>
-            <label><input type="radio" name="trava" value="Expandir para outras cidades">Expandir para outras cidades</label>
-          </fieldset>
-
-          <fieldset class="apl__q" data-k="quando"><legend>Se fizer sentido, quando você quer resolver isso?</legend>
-            <label><input type="radio" name="quando" value="Agora, nos próximos 90 dias" data-p="2">Agora, nos próximos 90 dias</label>
-            <label><input type="radio" name="quando" value="Neste semestre" data-p="1">Neste semestre</label>
-            <label><input type="radio" name="quando" value="Só estou pesquisando" data-p="0">Só estou pesquisando</label>
-          </fieldset>
-
-          <fieldset class="apl__q" data-k="decide"><legend>A imersão é um investimento para poucas empresas. Quem decide um investimento assim?</legend>
-            <label><input type="radio" name="decide" value="Eu decido" data-p="2">Eu decido</label>
-            <label><input type="radio" name="decide" value="Eu e meu(s) sócio(s)" data-p="2">Eu e meu(s) sócio(s)</label>
-            <label><input type="radio" name="decide" value="Outra pessoa aprova" data-p="0">Outra pessoa aprova</label>
-          </fieldset>
-
-          <fieldset class="apl__q" data-k="data"><legend>Você consegue estar em Goiânia em 11 e 12 de janeiro?</legend>
-            <label><input type="radio" name="data" value="Sim" data-p="1">Sim</label>
-            <label><input type="radio" name="data" value="Talvez, preciso ver a agenda" data-p="1">Talvez, preciso ver a agenda</label>
-            <label><input type="radio" name="data" value="Não" data-p="-9">Não</label>
-          </fieldset>
-
-          <fieldset class="apl__q apl__dados" data-k="dados"><legend>Para marcarmos a reunião</legend>
-            <label class="apl__campo">Seu nome<input name="nome" autocomplete="name" required></label>
-            <label class="apl__campo">Empresa<input name="empresa" autocomplete="organization" required></label>
-            <label class="apl__campo">Cidade e estado<input name="cidade" autocomplete="address-level2" required></label>
-            <label class="apl__campo">Instagram ou site da empresa <small>(opcional)</small><input name="site"></label>
-            <p class="apl__per">Melhor período para a reunião</p>
-            <div class="apl__chips"><label><input type="radio" name="periodo" value="manhã" checked>Manhã</label><label><input type="radio" name="periodo" value="tarde">Tarde</label></div>
-          </fieldset>
-
-          <div class="apl__res" id="apl-res" hidden tabindex="-1"></div>
-
-          <div class="apl__nav">
-            <button type="button" class="apl__voltar" id="apl-voltar">Voltar</button>
-            <button type="button" class="btn" id="apl-ir">Continuar</button>
-          </div>
-          <p class="apl__priv">Suas respostas vão só para o time da My Broker, pelo WhatsApp.</p>
+        <div class="apl__abrir">
+          <p class="apl__abrir-tit">Aplicação em 3 etapas</p>
+          <ol class="apl__etapas-lista"><li><b>1</b>Contato</li><li><b>2</b>Empresa</li><li><b>3</b>Desafio</li></ol>
+          <p class="apoio">Leva cerca de 2 minutos. O time do Ronaldo recebe no WhatsApp e marca a conversa com você.</p>
+          <a class="btn" href="#aplicar" data-abre-aplicacao><span class="lbl">Fazer minha aplicação</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -553,71 +547,57 @@ img{max-width:100%;display:block}
     <div class="wrap sobe">
       <span class="rot">Próximo passo</span>
       <h2>Sua empresa pode vender <em>sem depender de você</em>.</h2>
-      <a class="btn" href="#aplicar">Fazer minha aplicação <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#aplicar"><span class="lbl">Fazer minha aplicação </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <div class="contagem" data-contagem aria-live="off"></div>
       <div class="vagas" data-vagas style="margin:22px auto 0"></div>
     </div>
   </section>
 </main>
 
+<dialog class="apd" id="aplicacao" aria-labelledby="apd-tit">
+  <form class="apd__card" novalidate>
+    <button type="button" class="apd__x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="apd__rot">Aplicação para a Imersão</span>
+    <h2 id="apd-tit">Candidatura para a Imersão</h2>
+    <p class="apd__sub">Conte um pouco sobre sua empresa. O time do Ronaldo explica a próxima turma.</p>
+    <ol class="apd__passos" aria-hidden="true"><li class="on"><b>1</b>Contato</li><li><b>2</b>Empresa</li><li><b>3</b>Desafio</li></ol>
+    <p class="apd__conta" aria-live="polite">Etapa 1 de 3 · Contato</p>
+
+    <fieldset class="apd__etapa" data-etapa="1">
+      <legend>Seus dados de contato</legend><p class="apd__dica">Por onde o time fala com você.</p>
+      <label class="apd__campo apd__largo"><span>Nome e Sobrenome <i>*</i></span><input name="nome" autocomplete="name" placeholder="João da Silva" required></label>
+      <label class="apd__campo"><span>Seu melhor e-mail <i>*</i></span><input name="email" type="email" autocomplete="email" placeholder="voce@empresa.com" required></label>
+      <label class="apd__campo"><span>Número WhatsApp <i>*</i></span><input name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required></label>
+    </fieldset>
+
+    <fieldset class="apd__etapa" data-etapa="2" hidden>
+      <legend>Sobre a sua empresa</legend>
+      <label class="apd__campo apd__largo"><span>Cargo Ocupado <i>*</i></span><select name="cargo" required><option value="">Selecione o cargo</option><option>Sócio</option><option>CEO / Presidente</option><option>Diretor de vendas</option><option>Diretor de marketing</option><option>Diretor (outras áreas)</option><option>Gerente de Vendas</option><option>Coordenador de vendas</option><option>Coordenador de marketing</option><option>Coordenador (outras áreas)</option><option>Vendedor / Consultor Comercial</option><option>Analista / SDR / Sales Ops</option><option>Estudante</option></select></label>
+      <label class="apd__campo apd__largo"><span>Nome da empresa <i>*</i></span><input name="empresa" autocomplete="organization" placeholder="Nome da empresa" required></label>
+      <label class="apd__campo"><span>Segmento <small>Opcional</small></span><select name="segmento"><option value="">Selecione o segmento</option><option>Mercado imobiliário</option><option>Agronegócio</option><option>Agência de Marketing / Publicidade</option><option>Consultoria / Treinamentos</option><option>Distribuidora / Atacadista</option><option>E-Commerce</option><option>Educação</option><option>Engenharia / Arquitetura</option><option>Eventos / Entretenimento</option><option>Financeiro / Contábilidade</option><option>Governo / Órgãos Públicos</option><option>Indústria</option><option>Jurídico</option><option>Mídia / Comunicação / Jornalismo</option><option>Recursos Humanos</option><option>Saúde / Estética</option><option>Serviços</option><option>Software / SaaS / Cloud</option><option>Telecomunicações</option><option>TI / Tecnologia</option><option>Varejo</option></select></label>
+      <label class="apd__campo"><span>Faturamento Anual <i>*</i></span><select name="faturamento" required><option value="">Selecione o faturamento anual</option><option>Ainda não faturamos</option><option>Até 600 mil ao ano</option><option>De 600 mil a 1 milhão ao ano</option><option>De 1 milhão a 2 milhões ao ano</option><option>De 2 milhões a 5 milhões ao ano</option><option>De 5 milhões a 10 milhões ao ano</option><option>De 10 milhões a 50 milhões ao ano</option><option>De 50 milhões a 200 milhões ao ano</option><option>Acima de 200 milhões ao ano</option></select></label>
+    </fieldset>
+
+    <fieldset class="apd__etapa" data-etapa="3" hidden>
+      <legend>Onde está o seu maior gargalo</legend><p class="apd__dica">Quanto mais preciso, melhor a análise do time.</p>
+      <div class="apd__campo apd__largo" role="radiogroup" aria-label="Desafio de Vendas"><span>Desafio de Vendas <small>Opcional</small></span>
+        <label class="apd__opc"><input type="radio" name="desafio" value="Não tenho um processo"><span>Não tenho um processo</span></label><label class="apd__opc"><input type="radio" name="desafio" value="Não tenho um modelo para a gestão do time comercial"><span>Não tenho um modelo para a gestão do time comercial</span></label><label class="apd__opc"><input type="radio" name="desafio" value="Não consigo gerar demanda"><span>Não consigo gerar demanda</span></label><label class="apd__opc"><input type="radio" name="desafio" value="Não consigo converter a demanda gerada em venda"><span>Não consigo converter a demanda gerada em venda</span></label><label class="apd__opc"><input type="radio" name="desafio" value="Gero demanda o suficiente porém a qualidade é baixa"><span>Gero demanda o suficiente porém a qualidade é baixa</span></label>
+      </div>
+      <label class="apd__campo apd__largo"><span>Desafio de Vendas · Detalhamento <small>Opcional</small></span><textarea name="detalhe" rows="3" maxlength="2000" placeholder="Isso ajuda o time a preparar uma análise mais precisa para você."></textarea></label>
+      <label class="apd__campo apd__largo"><span>Quando você pretende começar a resolver esse desafio? <small>Opcional</small></span><select name="prazo"><option value="">Selecione o prazo</option><option>Sem prazo definido</option><option>Nos próximos 2 a 3 meses</option><option>Ainda este mês</option><option>Agora</option></select></label>
+    </fieldset>
+
+    <div class="apd__fim" hidden></div>
+    <p class="apd__erro" role="alert"></p>
+    <div class="apd__nav"><button type="button" class="apd__voltar" data-voltar hidden>Voltar</button><button type="submit" class="btn apd__ir"><span class="lbl">Continuar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <p class="apd__nota">O envio abre uma conversa com o time no WhatsApp e não confirma vaga ou compra.</p>
+  </form>
+</dialog>
 <footer class="rodape">
   <div class="wrap"><span>© 2026 My Broker · Imersão Ronaldo Dantas</span><span><a href="ronaldo.html">Ronaldo Dantas</a> · <a href="academia/">Academia de Vendas</a> · <a href="index.html">My Broker</a></span></div>
 </footer>
 <script>window.MB={raiz:"",pagina:"ronaldo"}</script>
-<script>
-(function () {
-  var f = document.getElementById('apl'); if (!f) return;
-  var qs = [].slice.call(f.querySelectorAll('.apl__q')), i = 0;
-  var ir = document.getElementById('apl-ir'), voltar = document.getElementById('apl-voltar');
-  var res = document.getElementById('apl-res'), conta = document.getElementById('apl-conta'), prog = document.getElementById('apl-prog');
-  function mostra() {
-    qs.forEach(function (q, k) { q.hidden = k !== i; });
-    voltar.hidden = i === 0;
-    ir.textContent = i === qs.length - 1 ? 'Enviar aplicação' : 'Continuar';
-    conta.textContent = 'Pergunta ' + (i + 1) + ' de ' + qs.length;
-    prog.style.width = (i / qs.length * 100) + '%';
-  }
-  function valor(n) { var el = f.querySelector('[name="' + n + '"]:checked') || f.querySelector('input[name="' + n + '"]:not([type=radio])'); return el ? el.value.trim() : ''; }
-  function pontos(n) { var el = f.querySelector('[name="' + n + '"]:checked'); return el ? +(el.getAttribute('data-p') || 0) : 0; }
-  // escolher uma opção já avança
-  f.addEventListener('change', function (e) {
-    if (e.target.type === 'radio' && e.target.name !== 'periodo' && i < qs.length - 1) setTimeout(function () { i++; mostra(); foca(); }, 220);
-  });
-  function foca() { var el = qs[i].querySelector('input'); if (el) el.focus({preventScroll: true}); }
-  voltar.addEventListener('click', function () { if (i > 0) { i--; mostra(); foca(); } });
-  f.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'radio') { e.preventDefault(); ir.click(); } });
-  ir.addEventListener('click', function () {
-    var q = qs[i];
-    if (q.getAttribute('data-k') !== 'dados') {
-      if (!q.querySelector('input:checked')) { conta.textContent = 'Escolha uma opção para continuar.'; return; }
-      i++; mostra(); foca(); return;
-    }
-    var faltou = null;
-    ['nome', 'empresa', 'cidade'].forEach(function (n) {
-      var el = f.querySelector('input[name="' + n + '"]'), vazio = !el.value.trim();
-      el.setAttribute('aria-invalid', vazio ? 'true' : 'false'); if (vazio && !faltou) faltou = el;
-    });
-    if (faltou) { faltou.focus(); conta.textContent = 'Preencha nome, empresa e cidade.'; return; }
-    var papel = valor('papel');
-    var perfil = pontos('data') >= 0;
-    var linhas = ['Olá, equipe do Ronaldo! Fiz a aplicação da Imersão de 11 e 12 de janeiro e quero agendar a reunião.', '',
-      'Nome: ' + valor('nome'), 'Empresa: ' + valor('empresa') + (valor('site') ? ' (' + valor('site') + ')' : ''), 'Cidade: ' + valor('cidade'),
-      'Papel: ' + papel, 'Setor: ' + valor('setor'), 'Faturamento anual: ' + valor('faturamento'), 'Pessoas que vendem: ' + valor('time'),
-      'O que trava: ' + valor('trava'), 'Quando quer resolver: ' + valor('quando'), 'Quem decide: ' + valor('decide'),
-      'Goiânia em 11 e 12/01: ' + valor('data'), 'Melhor período para a reunião: ' + valor('periodo'), '', perfil ? '[Aplicação da imersão]' : '[Aplicação da imersão · não pode em 11 e 12/01]'];
-    var url = 'https://wa.me/5562998810378?text=' + encodeURIComponent(linhas.join('\n'));
-    qs.forEach(function (x) { x.hidden = true; });
-    ir.hidden = true; voltar.hidden = true; prog.style.width = '100%'; conta.textContent = 'Aplicação concluída';
-    res.hidden = false;
-    res.innerHTML = perfil
-      ? '<span class="apl__selo">Seu perfil combina com a imersão</span><h3>Próximo passo: a reunião de 30 minutos</h3><p>Mande a aplicação pelo WhatsApp: o Ronaldo já recebe as suas respostas e oferece os horários livres para a reunião por vídeo com o time, de ' + valor('periodo') + '.</p><a class="btn" target="_blank" rel="noopener" href="' + url + '">Agendar minha reunião no WhatsApp</a>'
-      : '<span class="apl__selo alt">Datas desta turma</span><h3>Mande a sua aplicação mesmo assim</h3><p>Você disse que não consegue estar em Goiânia em 11 e 12 de janeiro. Mande a aplicação: o time conversa com você e avisa das próximas turmas e de outros formatos com o Ronaldo.</p><a class="btn" target="_blank" rel="noopener" href="' + url + '">Enviar a aplicação no WhatsApp</a>';
-    res.focus();
-    try { if (window.fbq) fbq('track', 'Lead', {content_name: 'Imersão · aplicação', status: perfil ? 'perfil' : 'avaliar'}); } catch (err) {}
-  });
-  mostra();
-})();
-</script>
+
 <script>
 (function () {
   var els = document.querySelectorAll('.sobe');
@@ -659,6 +639,54 @@ img{max-width:100%;display:block}
     c.innerHTML = '<div><b>' + dias + '</b><span>dias</span></div><div><b>' + p(h) + '</b><span>horas</span></div><div><b>' + p(m) + '</b><span>min</span></div><div><b>' + p(s) + '</b><span>seg</span></div>';
   }
   if (c) { tick(); setInterval(tick, 1000); }
+})();
+</script>
+<script>
+(function () {
+  var d = document.getElementById('aplicacao'); if (!d) return;
+  var f = d.querySelector('form'), etapas = [].slice.call(f.querySelectorAll('.apd__etapa')), passos = [].slice.call(f.querySelectorAll('.apd__passos li'));
+  var conta = f.querySelector('.apd__conta'), erro = f.querySelector('.apd__erro'), voltar = f.querySelector('[data-voltar]'), ir = f.querySelector('.apd__ir'), fim = f.querySelector('.apd__fim');
+  var nomes = ['Contato', 'Empresa', 'Desafio'], i = 0;
+  function mostra() {
+    etapas.forEach(function (e, k) { e.hidden = k !== i; });
+    passos.forEach(function (p, k) { p.classList.toggle('on', k === i); p.classList.toggle('ok', k < i); });
+    conta.textContent = 'Etapa ' + (i + 1) + ' de 3 · ' + nomes[i];
+    voltar.hidden = i === 0; ir.querySelector('.lbl').textContent = i === 2 ? 'Enviar aplicação' : 'Continuar'; erro.textContent = '';
+  }
+  function abre(e) { if (e) e.preventDefault(); if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); var c = etapas[i].querySelector('input,select'); if (c) setTimeout(function () { c.focus(); }, 60); try { if (window.fbq) fbq('track', 'InitiateCheckout', {content_name: 'Imersão · abriu aplicação'}); } catch (x) {} }
+  document.querySelectorAll('a[href="#aplicar"]').forEach(function (a) { a.addEventListener('click', abre); });
+  d.querySelector('[data-fecha]').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  voltar.addEventListener('click', function () { if (i > 0) { i--; mostra(); } });
+  function v(n) { var el = f.elements[n]; if (!el) return ''; if (el.length && !el.tagName) { var c = [].filter.call(el, function (x) { return x.checked; })[0]; return c ? c.value : ''; } return (el.value || '').trim(); }
+  f.whats.addEventListener('input', function () { var t = this.value.replace(/\D/g, '').slice(0, 11); this.value = t.length <= 2 ? t : t.length <= 6 ? '(' + t.slice(0, 2) + ') ' + t.slice(2) : t.length <= 10 ? '(' + t.slice(0, 2) + ') ' + t.slice(2, 6) + '-' + t.slice(6) : '(' + t.slice(0, 2) + ') ' + t.slice(2, 7) + '-' + t.slice(7); });
+  function valida() {
+    var faltas = [];
+    [].forEach.call(etapas[i].querySelectorAll('[required]'), function (el) {
+      var ok = !!el.value.trim();
+      if (ok && el.name === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim());
+      if (ok && el.name === 'whats') ok = el.value.replace(/\D/g, '').length >= 10;
+      if (ok && el.name === 'nome') ok = el.value.trim().length >= 2;
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) faltas.push(el);
+    });
+    if (faltas.length) { erro.textContent = faltas[0].name === 'email' ? 'Confira o e-mail.' : faltas[0].name === 'whats' ? 'Confira o WhatsApp com DDD.' : 'Preencha os campos obrigatórios.'; faltas[0].focus(); return false; }
+    return true;
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); if (!valida()) return;
+    if (i < 2) { i++; mostra(); var c = etapas[i].querySelector('input,select'); if (c) c.focus(); return; }
+    var linhas = ['Olá, equipe do Ronaldo! Fiz a aplicação da Imersão de 11 e 12 de janeiro.', '',
+      'Nome: ' + v('nome'), 'E-mail: ' + v('email'), 'WhatsApp: ' + v('whats'), 'Cargo: ' + v('cargo'), 'Empresa: ' + v('empresa'),
+      'Segmento: ' + (v('segmento') || '-'), 'Faturamento anual: ' + v('faturamento'), 'Desafio de vendas: ' + (v('desafio') || '-'),
+      'Detalhamento: ' + (v('detalhe') || '-'), 'Quando quer resolver: ' + (v('prazo') || '-'), '', '[Aplicação da imersão]'];
+    var url = 'https://wa.me/5562998810378?text=' + encodeURIComponent(linhas.join('\n'));
+    etapas.forEach(function (x) { x.hidden = true; }); f.querySelector('.apd__nav').hidden = true; conta.textContent = 'Aplicação concluída';
+    passos.forEach(function (p) { p.classList.remove('on'); p.classList.add('ok'); });
+    fim.hidden = false;
+    fim.innerHTML = '<h3>Falta só enviar no WhatsApp</h3><p>Suas respostas já estão na mensagem. O time do Ronaldo responde por lá e marca a conversa com você.</p><a class="btn" target="_blank" rel="noopener" href="' + url + '"><span class="lbl">Enviar no WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';
+    try { if (window.fbq) fbq('track', 'Lead', {content_name: 'Imersão · aplicação', value: 0, currency: 'BRL'}); } catch (x) {}
+  });
+  mostra();
 })();
 </script>
 <script src="assets/rastreio.js?v=2" defer></script>

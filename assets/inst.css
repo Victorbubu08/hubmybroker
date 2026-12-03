@@ -38,6 +38,9 @@
 .i-mapa__tela svg{display:block;width:100%;height:auto}
 .i-mapa__tela .uf{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.28);stroke-width:1;transition:fill .3s}
 .i-mapa__tela .uf.on{fill:rgba(255,255,255,.18)}
+@media (min-width:901px){.i-mapa{align-items:start}.i-mapa__tela{position:sticky;top:96px}}
+.i-mapa__tela .uf.tem{fill:rgba(252,156,85,.16);stroke:rgba(252,156,85,.55)}
+.i-regiao button small{font-size:11px;font-weight:700;opacity:.55;margin-left:2px}
 .i-pino circle.halo{fill:rgba(252,156,85,.28);transform-box:fill-box;transform-origin:center;animation:i-halo 2.6s ease-out infinite}
 .i-pino circle.ponto{fill:#fff;stroke:#2a3ae1;stroke-width:2.5}
 .i-pino.sede circle.ponto{fill:#FC9C55;stroke:#fff}

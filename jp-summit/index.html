@@ -13,19 +13,19 @@
 <meta property="og:title" content="João Pessoa Summit 2027 | 27 de abril">
 <meta property="og:description" content="O maior evento do mercado imobiliário do Nordeste, onde nasce o primeiro sol das Américas.">
 <meta property="og:url" content="https://www.hubmybroker.com.br/jp-summit/">
-<meta property="og:image" content="https://www.hubmybroker.com.br/jp-summit/fotos/og-jp-summit.jpg">
+<meta property="og:image" content="https://www.hubmybroker.com.br/jp-summit/fotos/og-jp-summit-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@1,400..700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@1,400..700&display=swap"></noscript>
 <style>
 :root{
   --bg:#06141c;--bg2:#0a1e28;--card:rgba(12,40,52,.72);--fg:#f6f1ea;--muted:rgba(232,240,240,.72);--line:rgba(120,210,200,.18);
   --sol:#ff7a1a;--sol2:#ffb547;--mar:#22c3b3;--mar2:#7fe3d6;--on:#06141c;
-  --display:"Anton",Impact,"Arial Narrow",sans-serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+  --display:"Montserrat",system-ui,sans-serif;--serif:"Playfair Display",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif;--mono:"Montserrat",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -185,6 +185,21 @@ footer .cred{font-size:12px;opacity:.75}
 .sobe{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
 .sobe.ok{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sobe{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* tipografia do Digital: títulos em Montserrat fina, destaque em Playfair itálico */
+.title,.hero h1,.final h2{font-family:var(--display)!important;font-weight:200!important;text-transform:none!important;letter-spacing:-.02em!important}
+.title{font-size:clamp(36px,5vw,68px)!important;line-height:1.05!important}
+.hero h1{font-size:clamp(54px,10vw,150px)!important;line-height:.95!important}
+.final h2{font-size:clamp(44px,8vw,112px)!important;line-height:1!important}
+.title .muted,.hero h1 span,.final h2 span{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
+.quem h3,.prog h3,.tk h3,.pal b{font-family:var(--display)!important;font-weight:300!important;text-transform:none!important;letter-spacing:-.01em}
+.pal b{font-size:22px!important;font-weight:400!important}
+.nums b,.contagem b{font-family:var(--display)!important;font-weight:200!important}
+.quem .ic{font-family:var(--serif);font-style:italic;font-weight:500}
+.logo{font-family:var(--display);font-weight:300;text-transform:none;letter-spacing:.01em}.logo span{font-family:var(--serif);font-style:italic;font-weight:500}
+.faixa span{font-family:var(--display);font-weight:300;text-transform:none;letter-spacing:.02em}
+.eyebrow,.btn,.nav ul,.hero .data,.contagem span,.prog .h,.tk .tag,.tk .preco,.pal small,figcaption{font-family:var(--sans)!important;letter-spacing:.2em}
+.faq summary::after{font-family:var(--display);font-weight:200}
 </style>
 </head>
 <body>

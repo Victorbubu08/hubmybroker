@@ -28,6 +28,9 @@
 
   var q = new URLSearchParams(location.search);
   var origem = get("sessionStorage", "mb_o"), meio = get("sessionStorage", "mb_m") || "", campanha = get("sessionStorage", "mb_c") || "";
+  /* o anúncio exato (utm_content={{ad.name}} no link do Meta), guardado na visita até a compra */
+  if (q.get("utm_content")) set("sessionStorage", "mb_a", q.get("utm_content").slice(0, 80));
+  var anuncio = get("sessionStorage", "mb_a") || "";
   if (!origem || q.get("utm_source")) {
     var src = (q.get("utm_source") || "").toLowerCase(), med = (q.get("utm_medium") || "").toLowerCase();
     var ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
@@ -36,7 +39,8 @@
       origem = /youtube|^yt$/.test(src) ? "youtube"
         : /instagram|^ig$/.test(src) ? (pago ? "anuncio" : "instagram")
         : /facebook|^fb$|meta/.test(src) ? (pago ? "anuncio" : "facebook")
-        : /google/.test(src) ? "google" : /whats|^wa$/.test(src) ? "whatsapp" : "outro";
+        : /google/.test(src) ? "google" : /whats|^wa$/.test(src) ? "whatsapp"
+        : /^(an|msg|th|audience_network|messenger|threads)$/.test(src) && pago ? "anuncio" : "outro";
     } else if (q.get("fbclid")) origem = "anuncio";
     else if (q.get("gclid")) origem = "google";
     else if (/youtube|youtu\.be/.test(ref)) origem = "youtube";
@@ -47,12 +51,14 @@
     else if (ref && !/hubmybroker/.test(ref)) origem = "outro";
     else origem = origem || "direto";
     meio = med || (src ? "" : ref && !/hubmybroker/.test(ref) ? "link" : meio);
+    /* onde o anúncio apareceu (fb, ig, an = Audience Network, msg, th): fica no meio, ex. "paid_an" */
+    if (src && pago) meio = (med + "_" + src).slice(0, 40);
     campanha = q.get("utm_campaign") || (src ? "" : campanha);
     set("sessionStorage", "mb_o", origem); set("sessionStorage", "mb_m", meio); set("sessionStorage", "mb_c", campanha);
   }
 
   function envia(tipo) {
-    var body = JSON.stringify({site: "mybroker", tipo: tipo, visitante: id, origem: origem, meio: meio, campanha: campanha,
+    var body = JSON.stringify({site: "mybroker", tipo: tipo, visitante: id, origem: origem, meio: meio, campanha: campanha, anuncio: anuncio,
       pagina: location.pathname.replace(/^.*?(\/academia\/|\/[^\/]*$)/, "$1") || "/"});
     try { fetch(API, {method: "POST", mode: "no-cors", keepalive: true, body: body}); } catch (e) {}
   }
@@ -62,6 +68,10 @@
     var el = e.target.closest ? e.target.closest("a,[data-buy]") : null;
     if (!el) return;
     var buy = el.getAttribute("data-buy");
+    if (buy && el.href && /hotmart\.com/.test(el.href)) {
+      /* leva o anúncio (ou a campanha) para a venda no Hotmart, no campo src */
+      try { var u = new URL(el.href); u.searchParams.set("sck", "site"); var s = anuncio || campanha || origem || ""; if (s) u.searchParams.set("src", s.slice(0, 60)); el.href = u.toString(); } catch (er) {}
+    }
     if (buy) { px("InitiateCheckout", {content_name: "Academia de Vendas 27 - " + buy, currency: "BRL"}); return envia("comprar_" + buy.toLowerCase()); }
     var href = el.getAttribute("href") || "";
     if (/wa\.me|whatsapp\.com/.test(href)) { px("Contact", {content_name: /academia/.test(location.pathname) ? "Academia" : /franquia/.test(location.pathname) ? "Franquia" : "Site"}); envia("whatsapp"); }

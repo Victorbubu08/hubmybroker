@@ -117,6 +117,29 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
   border-radius:999px;padding:10px 18px;z-index:9;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
 .hide{display:none!important}
+.lead{font-size:18px;color:var(--fg);margin:14px 0 0;max-width:560px}
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.passos li{position:relative;padding:0 0 22px 44px}
+.passos li:before{content:"";position:absolute;left:13px;top:30px;bottom:0;width:2px;background:var(--line)}
+.passos li:last-child{padding-bottom:0}.passos li:last-child:before{display:none}
+.passos .n{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;
+  font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);background:var(--bg)}
+.passos li.ok .n{background:var(--ok);border-color:var(--ok);color:#000}
+.passos b{display:block;font-size:17px;line-height:1.3;margin:3px 0 4px}
+.passos p{margin:0;color:var(--muted);font-size:15px}
+.passos .btn{margin-top:10px}
+.info{display:grid;gap:10px}
+.info .card b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px;font-weight:600}
+.dias{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.dias div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.dias strong{display:block;font-family:var(--display);font-weight:400;font-size:34px;line-height:1}
+.dias span{display:block;margin-top:6px;line-height:1.5;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.prog{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.prog li{border-top:1px solid var(--line);padding:10px 0}
+.prog small{display:block;font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.prog span{display:block;color:var(--muted);font-size:14px}
+.sub{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.sub p{margin:0 0 10px}
 @media (min-width:720px){.sp{flex-basis:260px}.pecas{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -140,8 +163,9 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
   <!-- INÍCIO -->
   <div class="tab" id="t-inicio">
     <div class="blk hero">
-      <p class="eyebrow">13 e 14 de janeiro de 2027</p>
-      <h1>Olá, <span id="nome"></span>!<br>Seu lugar está garantido.</h1>
+      <p class="eyebrow">13 e 14 de janeiro de 2027 · Goiânia</p>
+      <h1><span id="nome"></span>, seu lugar está garantido.</h1>
+      <p class="lead">Este é o seu canto da Academia até janeiro: o seu ingresso, tudo sobre os dois dias e uma dica por semana para você chegar no evento já vendendo mais.</p>
       <div class="count" aria-live="polite">
         <div><b id="cd">0</b><small>dias</small></div><div><b id="ch">0</b><small>horas</small></div>
         <div><b id="cm">0</b><small>min</small></div><div><b id="cs">0</b><small>seg</small></div>
@@ -149,16 +173,21 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
       <p class="meta">Das 8h às 20h · Flamboyant Hall · Goiânia</p>
     </div>
     <div class="blk">
+      <p class="eyebrow">Daqui até o evento</p>
+      <h2>O que acontece agora</h2>
+      <ol class="passos" id="passos"></ol>
+    </div>
+    <div class="blk">
       <a class="card go" data-ir="revista"><span><span class="eyebrow" style="display:block">Revista da Academia</span><b id="revTeaser"></b></span></a>
       <div class="row" style="margin-top:10px">
-        <a class="btn ghost" data-ir="ingresso">Meu ingresso</a><a class="btn ghost" data-ir="indicar">Indicar e ganhar</a>
+        <a class="btn ghost" data-ir="evento">O dia do evento</a><a class="btn ghost" data-ir="indicar">Chamar um colega</a>
       </div>
     </div>
     <div class="blk">
       <p class="eyebrow">No palco</p>
       <h2>Os palestrantes</h2>
       <div class="speakers" id="speakers"></div>
-      <p class="hint">Arraste para o lado · toda semana um novo nome é revelado</p>
+      <p class="hint">Arraste para o lado para ver todos</p>
     </div>
     <div class="blk">
       <p class="eyebrow">O local</p>
@@ -167,14 +196,14 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
         <div>
           <h3>Flamboyant Hall</h3>
           <p>Dentro do Flamboyant Shopping, no Jardim Goiás, em Goiânia. Restaurantes, cafés e praça de alimentação no shopping, hotéis a poucos minutos e o aeroporto perto.</p>
-          <a class="btn ghost" id="mapa" target="_blank" rel="noopener">Abrir no mapa</a>
+          <div class="row"><a class="btn ghost" id="mapa" target="_blank" rel="noopener">Abrir no mapa</a><a class="btn ghost" data-ir="evento">Como chegar e onde ficar</a></div>
         </div>
       </div>
     </div>
     <div class="blk">
       <div class="card">
         <p class="eyebrow">Ficou com dúvida?</p>
-        <p>A equipe responde no WhatsApp, todos os dias.</p>
+        <p>Fala com a gente no WhatsApp. Quem responde é a equipe do Ronaldo.</p>
         <a class="btn full" id="zap" target="_blank" rel="noopener">Falar com a equipe</a>
       </div>
     </div>
@@ -209,17 +238,36 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
     <div class="blk" style="border:0">
       <p class="eyebrow">Toda quinta</p>
       <h2>Revista da Academia</h2>
-      <p class="muted" style="margin:0 0 16px">Uma edição por semana até o evento: as novidades da Academia e uma dica para você aplicar já. Também chega no seu e-mail.</p>
+      <p class="muted" style="margin:0 0 16px">Uma edição nova toda quinta, até o evento: o que vem por aí na Academia e uma dica para você aplicar na semana.</p>
       <div id="eds"></div>
     </div>
   </div>
 
-  <!-- DICAS -->
-  <div class="tab" id="t-dicas">
+  <!-- EVENTO -->
+  <div class="tab" id="t-evento">
     <div class="blk">
-      <p class="eyebrow">Para aplicar já</p>
-      <h2>Dicas da semana</h2>
-      <div id="dicas"></div>
+      <p class="eyebrow">O dia do evento</p>
+      <h2>Dois dias de Academia</h2>
+      <div class="dias"><div><strong>13 JAN</strong><span>Quarta<br>8h às 20h</span></div><div><strong>14 JAN</strong><span>Quinta<br>8h às 20h</span></div></div>
+      <div class="info">
+        <div class="card"><b>Credenciamento</b><p id="cred"></p></div>
+        <div class="card"><b>Programação</b><div id="prog"></div></div>
+      </div>
+    </div>
+    <div class="blk">
+      <p class="eyebrow">Como chegar</p>
+      <h2>Flamboyant Hall</h2>
+      <div class="info">
+        <div class="card"><b>Endereço</b><p>Dentro do Flamboyant Shopping, no Jardim Goiás, em Goiânia. O aeroporto fica perto.</p><a class="btn ghost sm" id="mapa2" target="_blank" rel="noopener">Abrir no mapa</a></div>
+        <div class="card"><b>Estacionamento</b><p id="estac"></p></div>
+        <div class="card"><b>Comer</b><p id="comer"></p></div>
+        <div class="card"><b>Vem de fora?</b><p>Há hotéis a poucos minutos do shopping. Reserve cedo: janeiro é alta temporada.</p><a class="btn ghost sm" id="hoteis" target="_blank" rel="noopener">Ver hotéis perto</a></div>
+      </div>
+    </div>
+    <div class="blk">
+      <p class="eyebrow">Na mochila</p>
+      <h2>O que levar</h2>
+      <ul class="list" id="levar"></ul>
     </div>
     <div class="blk">
       <p class="eyebrow">Até o evento</p>
@@ -233,15 +281,15 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
   <div class="tab" id="t-indicar">
     <div class="blk">
       <div class="ref">
-        <p class="eyebrow">Indique e ganhe</p>
-        <h2 style="font-size:34px">Traga um colega e ganhe 5%</h2>
-        <p>Cada ingresso vendido pelo seu link pessoal te rende 5%, pago direto pela Hotmart.</p>
-        <ol class="steps">
-          <li>Toque em <b>Pegar meu link</b> e peça a afiliação (se não tiver conta na Hotmart, cria na hora).</li>
-          <li>A equipe aprova o seu pedido.</li>
-          <li>Seu link pessoal aparece na Hotmart, em <b>Minhas afiliações</b>. É ele que você compartilha.</li>
-        </ol>
-        <a class="btn full" id="afiliado" target="_blank" rel="noopener">Pegar meu link</a>
+        <p class="eyebrow">Chame um colega</p>
+        <h2 style="font-size:34px">Quem vai com você?</h2>
+        <p>Evento rende mais em dupla: vocês trocam anotações nos dois dias e colocam em prática juntos na volta.</p>
+        <a class="btn full" id="convidar" target="_blank" rel="noopener">Convidar pelo WhatsApp</a>
+      </div>
+      <div class="sub">
+        <p class="eyebrow" style="margin-bottom:6px">Quer ganhar com isso?</p>
+        <p>Com o seu link de afiliado, cada ingresso vendido te rende 5%, pago direto pela Hotmart. Toque abaixo e peça a afiliação; depois que a equipe aprovar, o link aparece na Hotmart em <b>Minhas afiliações</b>.</p>
+        <a class="btn ghost full" id="afiliado" target="_blank" rel="noopener">Pedir meu link de afiliado</a>
       </div>
     </div>
     <div class="blk">
@@ -252,7 +300,7 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
     <div class="blk">
       <p class="eyebrow">Peças para divulgar</p>
       <h2>Compartilhe</h2>
-      <p class="muted" style="margin:0 0 12px">Legenda pronta (troque o link do site pelo seu link pessoal da Hotmart, se já tiver):</p>
+      <p class="muted" style="margin:0 0 12px">Legenda pronta para o seu post (se já tiver o link de afiliado, troque o link do site por ele):</p>
       <p class="leg" id="legenda"></p>
       <button class="btn ghost sm" id="copiaLeg" type="button" style="margin-bottom:16px">Copiar legenda</button>
       <div class="pecas" id="pecas"></div>
@@ -263,8 +311,8 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
 <nav class="nav hide" id="nav" aria-label="Menu"><div class="wrap">
   <button data-tab="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
   <button data-tab="ingresso"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>Ingresso</button>
+  <button data-tab="evento"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></svg>Evento</button>
   <button data-tab="revista"><span class="badge"><svg viewBox="0 0 24 24"><path d="M4 5h12v14H6a2 2 0 0 1-2-2z"/><path d="M16 8h4v9a2 2 0 0 1-4 0"/><path d="M7 9h6M7 13h6"/></svg><i class="hide" id="novo"></i></span>Revista</button>
-  <button data-tab="dicas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Dicas</button>
   <button data-tab="indicar"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Indicar</button>
 </div></nav>
 <div class="toast" id="toast"></div>
@@ -288,7 +336,7 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
       .finally(function(){$('gateForm').classList.add('hide');$('gateOk').classList.remove('hide')});
   });
 
-  var D=null;
+  var D=null, TABS=['inicio','ingresso','evento','revista','indicar'];
   function ir(tab){
     document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.id==='t-'+tab)});
     document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab)});
@@ -326,7 +374,44 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
     $('pill').textContent=d.ingresso;$('pill').classList.remove('hide');$('tier').textContent='· '+d.ingresso;
     var c=encodeURIComponent(d.codigo);
     $('ticket').src='/api/ingresso/imagem?c='+c;$('pdf').href='/api/ingresso/pdf?c='+c;$('codigo').textContent=d.codigo;
-    $('mapa').href=d.mapa;$('afiliado').href=d.afiliado;$('zap').href=d.whatsapp;
+    $('mapa').href=d.mapa;$('mapa2').href=d.mapa;$('hoteis').href=d.hoteis;$('afiliado').href=d.afiliado;$('zap').href=d.whatsapp;
+    $('convidar').href='https://wa.me/?text='+encodeURIComponent('Vou na Academia de Vendas 27, dias 13 e 14 de janeiro no Flamboyant Hall, em Goiânia. Bora junto? '+d.site);
+
+    // Próximos passos
+    var tier=d.ingresso, rapido=(tier==='VIP'||tier==='Ultra');
+    var prox=d.proxima?'Próxima edição: quinta, '+dataBR(d.proxima)+'.':'';
+    var passos=[
+      {ok:true,t:'Ingresso confirmado',p:'Seu ingresso '+tier+' está aqui, com QR Code. É ele que você mostra na entrada.',b:['Ver meu ingresso','#ingresso']},
+      d.grupo?{ok:store('av27_grupo')==='1',t:'Entre no grupo dos participantes',p:'Os avisos do evento saem lá primeiro, e o networking já começa antes de janeiro.',b:['Entrar no grupo',d.grupo,1]}
+             :{t:'Grupo dos participantes',p:'O link do grupo no WhatsApp chega aqui e no seu WhatsApp assim que abrir.'},
+      {t:'Toda quinta, uma dica nova',p:'A Revista da Academia traz uma dica para você aplicar na semana. '+prox,b:['Abrir a revista','#revista']},
+      {t:'Deixe tudo pronto',p:'Hospedagem, estacionamento, o que levar e um checklist, tudo na aba Evento.',b:['Ver o dia do evento','#evento']},
+      {t:'13 e 14 de janeiro, 8h',p:'Flamboyant Hall, em Goiânia. '+(rapido?'Seu ingresso tem credenciamento rápido, sem fila.':'Chegue com antecedência para o credenciamento.')}
+    ];
+    passos.forEach(function(x,i){
+      var li=el('li',x.ok?'ok':''),n=el('span','n',x.ok?'✓':String(i+1));li.appendChild(n);
+      li.appendChild(el('b',null,x.t));li.appendChild(el('p',null,x.p));
+      if(x.b){var a=el('a','btn sm '+(x.b[2]?'':'ghost'),x.b[0]);a.href=x.b[1];
+        if(x.b[2]){a.target='_blank';a.rel='noopener';a.addEventListener('click',function(){store('av27_grupo','1');li.className='ok';n.textContent='✓'})}
+        else a.addEventListener('click',function(e){e.preventDefault();ir(x.b[1].slice(1))});
+        li.appendChild(a)}
+      $('passos').appendChild(li);
+    });
+
+    // O dia do evento
+    $('cred').textContent=(d.credenciamento?d.credenciamento+'. ':'O horário de abertura do credenciamento sai aqui e no WhatsApp antes do evento. ')+
+      (rapido?'Com o '+tier+' você tem credenciamento rápido, sem fila.':'Chegue com antecedência e com o QR Code aberto no celular.');
+    if(d.programacao&&d.programacao.length){
+      var ul=el('ul','prog');d.programacao.forEach(function(x){var li=el('li');li.appendChild(el('small',null,x.dia+' · '+x.hora));
+        li.appendChild(document.createTextNode(x.titulo));if(x.quem)li.appendChild(el('span',null,x.quem));ul.appendChild(li)});$('prog').appendChild(ul);
+    }else{
+      $('prog').appendChild(el('p',null,'A programação com o horário de cada palestra sai aqui em breve. Já confirmados no palco:'));
+      var ul2=el('ul','prog');d.palestrantes.forEach(function(x){var li=el('li');li.appendChild(document.createTextNode(x.nome));li.appendChild(el('span',null,x.tema));ul2.appendChild(li)});
+      $('prog').appendChild(ul2);
+    }
+    $('estac').textContent=tier==='Ultra'?'Seu ingresso Ultra inclui o valet do Flamboyant Shopping.':'O Flamboyant Shopping tem estacionamento próprio. O valet está incluso só no ingresso Ultra.';
+    $('comer').textContent='O shopping tem restaurantes, cafés e praça de alimentação a poucos passos do Hall.'+(rapido?' No '+tier+' você tem a área VIP com coffee.':'');
+    d.levar.forEach(function(t){$('levar').appendChild(el('li',null,t))});
     d.beneficios.forEach(function(b){$('benef').appendChild(el('li',null,b))});
 
     d.palestrantes.forEach(function(p){
@@ -343,7 +428,6 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
       var quando=d.proxima?'na quinta, '+dataBR(d.proxima):'em breve';
       $('revTeaser').textContent='A primeira edição chega '+quando+'.';
       $('eds').appendChild(el('div','empty','A primeira edição chega '+quando+'. Toda semana, uma novidade da Academia e uma dica para você aplicar já.'));
-      $('dicas').appendChild(el('div','empty','A primeira dica chega '+quando+', junto com a revista.'));
     }else{
       var ult=d.edicoes[0];
       $('revTeaser').textContent='Edição '+ult.n+': '+ult.titulo;
@@ -354,8 +438,6 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
         k.appendChild(el('h3',null,e.titulo));k.appendChild(el('p',null,e.abertura));
         var dc=el('div','dica');dc.appendChild(el('b',null,e.dica_titulo));dc.appendChild(document.createTextNode(e.dica));k.appendChild(dc);
         k.appendChild(el('p',null,e.novidade));$('eds').appendChild(k);
-        var dt=e.dica_titulo.replace(/^Dica da semana:\s*/i,''),dd=el('div','dica');dd.appendChild(el('b',null,dt.charAt(0).toUpperCase()+dt.slice(1)));
-        dd.appendChild(document.createTextNode(e.dica));dd.appendChild(el('p','hint','Edição '+e.n+' · '+dataBR(e.data)));$('dicas').appendChild(dd);
       });
     }
 
@@ -385,10 +467,11 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
     }
     tick();setInterval(tick,1000);
     var h=(location.hash||'').slice(1);
-    ir(['inicio','ingresso','revista','dicas','indicar'].indexOf(h)>=0?h:'inicio');
+    if(h==='dicas')h='revista';
+    ir(TABS.indexOf(h)>=0?h:'inicio');
   }
 
-  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(D&&['inicio','ingresso','revista','dicas','indicar'].indexOf(h)>=0)ir(h)});
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(h==='dicas')h='revista';if(D&&TABS.indexOf(h)>=0)ir(h)});
   var pedido=null;
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedido=e;$('instalar').classList.remove('hide')});
   $('instalar').addEventListener('click',function(){if(pedido){pedido.prompt();pedido=null;$('instalar').classList.add('hide')}});

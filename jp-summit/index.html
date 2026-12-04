@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>João Pessoa Summit 2027 | O maior evento de vendas imobiliárias do Nordeste</title>
+<title>João Pessoa Summit 2027 | O maior evento do mercado imobiliário do Nordeste</title>
 <meta name="description" content="27 de abril de 2027, em João Pessoa. O maior evento de vendas imobiliárias do Nordeste: negociação, gestão de time, lançamentos, crédito e o comprador que chega à região.">
 <link rel="canonical" href="https://www.hubmybroker.com.br/jp-summit/">
 <meta name="theme-color" content="#0E1322">
@@ -804,6 +804,44 @@ h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:
 .jp-galeria figcaption{position:absolute;left:16px;bottom:14px;right:16px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 @media (max-width:860px){.jp-galeria{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}.jp-galeria figure:first-child{grid-column:1/-1;grid-row:auto}}
 .mono3d{display:none!important}
+
+/* ---- seções claras no tom do Digital (papel) ---- */
+#dores,#autoridade,#duvidas{background:#ECE7E0}
+#para-quem,#local{background:#E4DED4}
+#dores,#autoridade,#duvidas,#para-quem,#local{--fg:#1D2547;--muted:#555B74;--card:#F7F3EE;--card-2:#FFFFFF;--line:rgba(29,37,71,.12);--label:#C23A17;--accent:#C23A17;color:#1D2547}
+#dores .sub,#autoridade .sub,#para-quem .sub,#local .sub{color:#555B74;opacity:1}
+#dores .dor,#para-quem .fit-c,#autoridade .prova-n > div,#duvidas details{background:#F7F3EE!important;box-shadow:0 1px 0 rgba(29,37,71,.06),0 24px 50px -30px rgba(29,37,71,.35)!important;border-color:rgba(29,37,71,.1)!important;color:#1D2547}
+#dores .dor p,#dores .dor .quem small,#duvidas details p,#para-quem li,#autoridade .prova-n span{color:#555B74!important;opacity:1!important}
+#dores .dor .n,#autoridade .prova-n strong{color:#C23A17!important}
+#dores .dor .quem{color:#1D2547;border-color:rgba(29,37,71,.12)!important}
+#para-quem .fit-c.yes{background:linear-gradient(150deg,#D9461F,#B5361A)!important;color:#FFF3EA}
+#para-quem .fit-c.yes li{color:#FFE4D6!important}
+#para-quem .fit-c.yes h3{color:#FFF3EA}
+#para-quem .fit-q a,#local .vs-addr{color:#C23A17}
+#local .venue-perks b{color:#1D2547}#local .venue-perks span{color:#555B74}
+#local .btn-line,#duvidas .btn-line{color:#1D2547;border-color:#1D2547}
+#duvidas summary{color:#1D2547}
+.tilt .glare{mix-blend-mode:soft-light}
+/* ---- palestrantes e ingressos: noite com brilho terra ---- */
+#palestrantes,#ingressos{background:radial-gradient(60% 50% at 50% 0%,rgba(217,70,31,.28),transparent 70%),#0E1322}
+/* ---- ingressos em 3D ---- */
+#ingressos .pgrid{perspective:1600px;gap:30px;margin-top:60px;padding:20px 0 40px}
+#ingressos .tier{overflow:visible;transform-style:preserve-3d;will-change:transform;animation:jp-flutua 7s ease-in-out infinite;
+  box-shadow:0 50px 70px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08) inset;--ry:14deg}
+#ingressos .tier::before{border-radius:inherit}
+#ingressos .tier.t2{--ry:0deg;animation-delay:-2.3s;box-shadow:0 60px 90px -40px rgba(217,70,31,.75),0 0 0 1px rgba(255,199,174,.25) inset}
+#ingressos .tier.t3{--ry:-14deg;animation-delay:-4.6s;color:#1D2547}
+#ingressos .tier h3{transform:translateZ(70px)}
+#ingressos .tier .kicker,#ingressos .tier .take{transform:translateZ(45px)}
+#ingressos .tier .hl{transform:translateZ(30px)}
+#ingressos .tier .pbox{transform:translateZ(55px)}
+#ingressos .tier .btn{transform:translateZ(80px)}
+#ingressos .tier:hover{animation:none}
+@keyframes jp-flutua{0%,100%{transform:rotateX(12deg) rotateY(var(--ry)) translateY(0)}50%{transform:rotateX(5deg) rotateY(calc(var(--ry) * -.5)) translateY(-16px)}}
+#ingressos .after-t{position:relative;z-index:2}
+@media (max-width:900px){#ingressos .tier{--ry:0deg!important;animation-name:jp-flutua-m}
+  @keyframes jp-flutua-m{0%,100%{transform:rotateX(8deg) translateY(0)}50%{transform:rotateX(3deg) translateY(-10px)}}}
+@media (prefers-reduced-motion:reduce){#ingressos .tier{animation:none;transform:none}}
 .t44 span{font-style:normal!important;text-transform:none!important;font-weight:200!important;letter-spacing:-.03em!important}
 .t44 b{text-transform:none!important;font-family:var(--serif)!important;font-style:italic!important;font-weight:600!important;letter-spacing:-.01em!important}
 .pilar b{text-transform:none!important;font-weight:400!important;font-size:clamp(18px,1.6vw,22px)!important;line-height:1.2!important;letter-spacing:-.01em!important}
@@ -862,8 +900,8 @@ h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:
     <div class="mono3d" id="mono3d" aria-hidden="true"><div class="m3-tilt" id="m3t"><div class="m3-inner" id="m3"></div></div></div>
     <div class="wrap">
       <p class="meta"><b>27 de abril de 2027</b> · João Pessoa · Paraíba</p>
-      <h1 aria-label="O maior evento de vendas imobiliárias do Nordeste.">
-        <span class="w" aria-hidden="true"><span style="--d:0.05s">O</span></span> <span class="w" aria-hidden="true"><span style="--d:0.11s">maior</span></span> <span class="w" aria-hidden="true"><span style="--d:0.17s">evento</span></span> <span class="w" aria-hidden="true"><span style="--d:0.23s">de</span></span> <span class="w" aria-hidden="true"><span style="--d:0.29s">vendas</span></span> <span class="w" aria-hidden="true"><span style="--d:0.35s">imobiliárias</span></span> <span class="w" aria-hidden="true"><span style="--d:0.41s">do</span></span> <span class="w" aria-hidden="true"><span style="--d:0.47s">Nordeste.</span></span>
+      <h1 aria-label="O maior evento do mercado imobiliário do Nordeste.">
+        <span class="w" aria-hidden="true"><span style="--d:0.05s">O</span></span> <span class="w" aria-hidden="true"><span style="--d:0.11s">maior</span></span> <span class="w" aria-hidden="true"><span style="--d:0.17s">evento</span></span> <span class="w" aria-hidden="true"><span style="--d:0.23s">do</span></span> <span class="w" aria-hidden="true"><span style="--d:0.29s">mercado</span></span> <span class="w" aria-hidden="true"><span style="--d:0.35s">imobiliário</span></span> <span class="w" aria-hidden="true"><span style="--d:0.41s">do</span></span> <span class="w" aria-hidden="true"><span style="--d:0.47s">Nordeste.</span></span>
       </h1>
       <p class="lead"><strong>Um dia inteiro sobre vender imóvel</strong>, em João Pessoa, para corretores, gestores, donos de imobiliárias e incorporadores do Nordeste.</p>
       <div class="actions">

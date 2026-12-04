@@ -77,7 +77,10 @@
     if (/wa\.me|whatsapp\.com/.test(href)) { px("Contact", {content_name: /academia/.test(location.pathname) ? "Academia" : /franquia/.test(location.pathname) ? "Franquia" : "Site"}); envia("whatsapp"); }
     else if (/mybroker-portal|portal/.test(href) && /^https?:/.test(href)) envia("portal");
   }, true);
+  /* páginas com formulário em etapas (Imersão) avisam os próprios eventos: abriu, enviou */
+  window.mbRastreio = function (tipo, pixel, dados) { if (pixel) px(pixel, dados); envia(tipo); };
   document.addEventListener("submit", function (e) {
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-rastreio")) return;
     var p = location.pathname;
     px("Lead", {content_name: /franquia/.test(p) ? "Franquia" : /corretor/.test(p) ? "Corretor" : "Contato"});
     envia(/franquia/.test(p) ? "form_franquia" : /corretor/.test(p) ? "form_corretor" : "whatsapp");

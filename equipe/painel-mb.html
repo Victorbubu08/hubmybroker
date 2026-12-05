@@ -912,12 +912,12 @@ async function reunioes() {
       failed: ['não chegou: o WhatsApp recusou', 'bad'], sending: ['enviando', 'wait'], '': ['sem aviso registrado', 'bad']};
     const al = av.leads;
     if (al) {
-      const ok = (al.contagem.sent || 0) + (al.contagem.sent_template || 0);
+      const ok = (al.contagem.sent || 0) + (al.contagem.sent_template || 0) + (al.contagem.sent_evolution || 0);
       const nao = (al.contagem.needs_template || 0) + (al.contagem.failed || 0);
       const semModelo = Object.entries(al.modelos || {}).filter(([, v]) => v !== 'aprovado').map(([k]) => k);
-      const partes = [al.para.length ? `As fichas de lead vão para o WhatsApp terminado em ${al.para.join(', ')}.` : 'Nenhum WhatsApp de vendedora configurado: as fichas de lead não vão para ninguém (Treinamento da IA → vendedoras).',
+      const partes = [al.para.length ? `As fichas de lead vão ${al.canal === 'evolution' ? 'pelo número de avisos da My Broker ' : ''}para ${al.para.map(p => p === 'grupo' ? 'o grupo de leads' : 'o WhatsApp terminado em ' + p).join(', ')}.` : 'Nenhum WhatsApp de vendedora configurado: as fichas de lead não vão para ninguém (Treinamento da IA → vendedoras).',
         `Últimos ${al.dias} dias: ${ok} chegaram, ${nao} não chegaram.`];
-      if (nao && semModelo.length) partes.push(`Para chegar sempre, a vendedora precisa ter escrito para o WhatsApp do Ronaldo nas últimas 24h ou o Meta precisa aprovar o modelo ${semModelo.join(' e ')}.`);
+      if (nao && semModelo.length && al.canal !== 'evolution') partes.push(`Para chegar sempre, a vendedora precisa ter escrito para o WhatsApp do Ronaldo nas últimas 24h ou o Meta precisa aprovar o modelo ${semModelo.join(' e ')}.`);
       $('leads-aviso').textContent = partes.join(' ');
       $('leads-aviso').className = 'hot-sub' + (nao || !al.para.length ? ' bad' : '');
       $('leads-aviso').hidden = false;

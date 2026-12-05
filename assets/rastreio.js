@@ -74,6 +74,15 @@
     }
     if (buy) { px("InitiateCheckout", {content_name: "Academia de Vendas 27 - " + buy, currency: "BRL"}); return envia("comprar_" + buy.toLowerCase()); }
     var href = el.getAttribute("href") || "";
+    if (/wa\.me|whatsapp\.com/.test(href) && !el.hasAttribute("data-sem-ref")) {
+      /* a origem da visita vai no fim da mensagem, "(ref: anuncio · nome_do_anuncio)": o CRM grava e mostra na ficha do lead */
+      try {
+        var u2 = new URL(el.href), t = u2.searchParams.get("text") || "";
+        var det = (anuncio || campanha || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9_.-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 50);
+        var ref = "(ref: " + (origem || "direto") + (det ? " · " + det : "") + ")";
+        if (!/\(ref:/.test(t)) { u2.searchParams.set("text", (t ? t + " " : "") + ref); el.href = u2.toString(); }
+      } catch (er) {}
+    }
     if (/wa\.me|whatsapp\.com/.test(href)) { px("Contact", {content_name: /academia/.test(location.pathname) ? "Academia" : /franquia/.test(location.pathname) ? "Franquia" : "Site"}); envia("whatsapp"); }
     else if (/mybroker-portal|portal/.test(href) && /^https?:/.test(href)) envia("portal");
   }, true);

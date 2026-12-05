@@ -343,15 +343,15 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
       </div>
       <div class="sub">
         <p class="eyebrow" style="margin-bottom:6px">Indique e ganhe</p>
-        <p>Com o seu link de afiliado, cada ingresso Pass vendido por ele te rende <b>5%</b>, pago direto pela Hotmart quando a venda é confirmada.</p>
-        <ol class="passos3"><li>Toque em <b>Pedir meu link</b> e confirme a afiliação na Hotmart.</li><li>A equipe aprova o seu pedido.</li><li>Seu link aparece na Hotmart em <b>Minhas afiliações</b>. É só mandar.</li></ol>
+        <p>Cada ingresso vendido pelo seu link te rende <b>5%</b>, pago direto pela Hotmart quando a venda é confirmada. Pass, VIP ou Ultra: o que o colega escolher, você ganha.</p>
+        <ol class="passos3"><li>Peça a afiliação nos <b>3 ingressos</b> abaixo (na Hotmart, cada ingresso tem o seu link).</li><li>A equipe aprova os seus pedidos.</li><li>Seus links aparecem na Hotmart em <b>Minhas afiliações</b>. Mande o de cada ingresso para quem quer aquele.</li></ol>
         <div class="calc">
           <label for="calcN" class="muted" style="font-size:14px">Se <b id="calcNv">5</b> colegas comprarem pelo seu link, você recebe cerca de</label>
           <input type="range" id="calcN" min="1" max="30" value="5">
           <p class="val" id="calcR">R$ 230</p>
-          <p class="muted" style="font-size:12px;margin:6px 0 0">Conta aproximada no Pass do lote atual. A Hotmart calcula os 5% sobre o valor da venda já sem a taxa dela.</p>
+          <p class="muted" style="font-size:12px;margin:6px 0 0">Conta aproximada com o Pass do lote atual; num VIP ou num Ultra você ganha bem mais. A Hotmart calcula os 5% sobre o valor da venda já sem a taxa dela.</p>
         </div>
-        <a class="btn full" id="afiliado" target="_blank" rel="noopener">Pedir meu link de afiliado</a>
+        <div id="afiliados" style="display:grid;gap:8px"></div>
       </div>
     </div>
     <div class="blk">
@@ -469,7 +469,7 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
     $('pill').textContent=d.ingresso;$('pill').classList.remove('hide');$('tier').textContent='· '+d.ingresso;
     var c=encodeURIComponent(d.codigo);
     $('ticket').src='/api/ingresso/imagem?c='+c;$('pdf').href='/api/ingresso/pdf?c='+c;$('codigo').textContent=d.codigo;
-    $('mapa').href=d.mapa;$('mapa2').href=d.mapa;$('hoteis').href=d.hoteis;$('afiliado').href=d.afiliado;$('zap').href=d.whatsapp;
+    $('mapa').href=d.mapa;$('mapa2').href=d.mapa;$('hoteis').href=d.hoteis;(d.afiliados||[{ingresso:'Pass',link:d.afiliado}]).forEach(function(a,i){var b=el('a','btn full'+(i?' ghost':''),'Pedir afiliação no '+a.ingresso);b.href=a.link;b.target='_blank';b.rel='noopener';$('afiliados').appendChild(b)});$('zap').href=d.whatsapp;
     $('convidar').addEventListener('click',function(){missao('convite')});
     $('convidar').href='https://wa.me/?text='+encodeURIComponent('Vou na Academia de Vendas 27, dias 13 e 14 de janeiro no Flamboyant Hall, em Goiânia. Bora junto? '+d.site);
 

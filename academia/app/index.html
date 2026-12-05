@@ -160,6 +160,28 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
 .sub{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
 .sub p{margin:0 0 10px}
 @media (min-width:720px){.sp{flex-basis:260px}.pecas{grid-template-columns:repeat(3,1fr)}}
+
+/* preparação: missões, metas e calculadora */
+.prep{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.ring{--p:0;width:92px;height:92px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),rgba(255,255,255,.08) 0);transition:background .6s var(--ease)}
+.ring b{width:74px;height:74px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--display);font-size:28px;font-weight:400}
+.prep p{margin:0}.prep .nivel{font-family:var(--display);font-size:24px;text-transform:uppercase;line-height:1;color:var(--fg)}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.miss li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .3s,background .3s}
+.miss li .ic{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:transparent}
+.miss li.feito{border-color:rgba(74,222,128,.35)}.miss li.feito .ic{background:var(--ok);border-color:var(--ok);color:#0a0a0a}
+.miss li .tx{flex:1;min-width:0}.miss li .tx b{display:block;font-size:15px}.miss li .tx small{color:var(--muted);font-size:13px}
+.miss li .btn{flex:none}.miss li.feito .btn{display:none}
+.metas{display:grid;gap:10px;margin:12px 0}
+.metas label{display:block;font-size:13px;color:var(--label);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.metas input{width:100%;margin-top:6px;background:rgba(255,255,255,.04);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px}
+.metas input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.calc{margin:14px 0 4px;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}
+.calc input[type=range]{width:100%;accent-color:var(--accent);margin:10px 0}
+.calc .val{font-family:var(--display);font-size:44px;line-height:1;color:var(--accent)}
+.passos3{list-style:none;counter-reset:p;margin:12px 0;padding:0;display:grid;gap:8px}
+.passos3 li{counter-increment:p;position:relative;padding-left:34px;font-size:15px;line-height:1.45}.passos3 li::before{content:counter(p);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){.ring,.miss li{transition:none}}
 </style>
 </head>
 <body>
@@ -190,6 +212,19 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
         <div><b id="cm">0</b><small>min</small></div><div><b id="cs">0</b><small>seg</small></div>
       </div>
       <p class="meta">Das 8h às 20h · Flamboyant Hall</p>
+    </div>
+    <div class="blk" id="prep-blk">
+      <p class="eyebrow">Sua preparação</p>
+      <h2>Chegue pronto em janeiro</h2>
+      <div class="prep"><div class="ring" id="ring"><b id="ringPct">0%</b></div><div><p class="nivel" id="nivel">Começando</p><p class="muted" id="nivelTx">Cumpra as missões até o evento. Quem chega com meta clara sai da Academia vendendo mais.</p></div></div>
+      <ul class="miss" id="miss"></ul>
+    </div>
+    <div class="blk" id="metas-blk">
+      <p class="eyebrow">Missão do dia</p>
+      <h2>Suas 3 metas para 2027</h2>
+      <p class="muted" style="margin:0">Escreva agora e leve no evento: cada palestra vai ganhar um porquê. Fica salvo só neste celular.</p>
+      <div class="metas" id="metas"></div>
+      <button class="btn ghost sm" id="copiaMetas" type="button">Copiar minhas metas</button>
     </div>
     <div class="blk">
       <p class="eyebrow">Daqui até o evento</p>
@@ -226,12 +261,13 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
         <a class="btn full" id="zap" target="_blank" rel="noopener">Falar com a equipe</a>
       </div>
     </div>
-    <div class="blk">
+    <div class="blk" id="instalar-blk">
       <div class="card">
         <p class="eyebrow">Tenha no celular</p>
         <p><b>iPhone:</b> toque em Compartilhar e depois em "Adicionar à Tela de Início".</p>
         <p><b>Android:</b> no menu do navegador, toque em "Instalar app" ou "Adicionar à tela inicial".</p>
         <button class="btn ghost hide" id="instalar" type="button">Instalar agora</button>
+        <button class="btn ghost sm" id="jaInstalei" type="button">Já está na minha tela</button>
       </div>
     </div>
   </div>
@@ -306,9 +342,16 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
         <a class="btn full" id="convidar" target="_blank" rel="noopener">Convidar pelo WhatsApp</a>
       </div>
       <div class="sub">
-        <p class="eyebrow" style="margin-bottom:6px">Quer ganhar com isso?</p>
-        <p>Com o seu link de afiliado, cada ingresso vendido te rende 5%, pago direto pela Hotmart. Toque abaixo e peça a afiliação; depois que a equipe aprovar, o link aparece na Hotmart em <b>Minhas afiliações</b>.</p>
-        <a class="btn ghost full" id="afiliado" target="_blank" rel="noopener">Pedir meu link de afiliado</a>
+        <p class="eyebrow" style="margin-bottom:6px">Indique e ganhe</p>
+        <p>Com o seu link de afiliado, cada ingresso Pass vendido por ele te rende <b>5%</b>, pago direto pela Hotmart quando a venda é confirmada.</p>
+        <ol class="passos3"><li>Toque em <b>Pedir meu link</b> e confirme a afiliação na Hotmart.</li><li>A equipe aprova o seu pedido.</li><li>Seu link aparece na Hotmart em <b>Minhas afiliações</b>. É só mandar.</li></ol>
+        <div class="calc">
+          <label for="calcN" class="muted" style="font-size:14px">Se <b id="calcNv">5</b> colegas comprarem pelo seu link, você recebe cerca de</label>
+          <input type="range" id="calcN" min="1" max="30" value="5">
+          <p class="val" id="calcR">R$ 230</p>
+          <p class="muted" style="font-size:12px;margin:6px 0 0">Conta aproximada no Pass do lote atual. A Hotmart calcula os 5% sobre o valor da venda já sem a taxa dela.</p>
+        </div>
+        <a class="btn full" id="afiliado" target="_blank" rel="noopener">Pedir meu link de afiliado</a>
       </div>
     </div>
     <div class="blk">
@@ -317,7 +360,7 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
       <div class="pecas" id="euvou"></div>
     </div>
     <div class="blk">
-      <p class="eyebrow">Peças para divulgar</p>
+      <p class="eyebrow">Peças oficiais da campanha</p>
       <h2>Compartilhe</h2>
       <p class="muted" style="margin:0 0 12px">Legenda pronta para o seu post (se já tiver o link de afiliado, troque o link do site por ele):</p>
       <p class="leg" id="legenda"></p>
@@ -359,6 +402,7 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
   function ir(tab){
     document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.id==='t-'+tab)});
     document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab)});
+    if(tab==='ingresso')missao('ingresso');
     if(tab==='revista'&&D&&D.edicoes.length){store('av27_lida',String(D.edicoes[0].n));$('novo').classList.add('hide')}
     if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);
     window.scrollTo(0,0);
@@ -369,6 +413,7 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
   function dataBR(iso){var p=iso.split('-');return p[2]+'/'+p[1]}
 
   async function compartilhar(url,nome){
+    if(/eu-vou/.test(url))missao('euvou');
     try{
       if(navigator.canShare){
         var blob=await (await fetch(url)).blob(), file=new File([blob],nome,{type:blob.type||'image/jpeg'});
@@ -385,8 +430,39 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
     d.appendChild(b);c.appendChild(d);box.appendChild(c);
   }
 
+  var MISS=[
+    {k:'ingresso',t:'Abra seu ingresso',p:'O QR Code que você mostra na entrada.',b:'Ver',ir:'ingresso'},
+    {k:'metas',t:'Escreva suas 3 metas para 2027',p:'Você leva no evento e cobra de si depois.',b:'Escrever',el:'metas-blk'},
+    {k:'euvou',t:'Poste que você vai',p:'Seu card Eu vou, com o seu nome.',b:'Postar',ir:'indicar'},
+    {k:'convite',t:'Chame um colega',p:'Evento rende mais em dupla.',b:'Chamar',ir:'indicar'},
+    {k:'checklist',t:'Complete o checklist',p:'Hospedagem, estacionamento e o que levar.',b:'Abrir',ir:'evento'},
+    {k:'app',t:'Tenha o app no celular',p:'Na tela de início, a um toque.',b:'Como',el:'instalar-blk'}
+  ];
+  var feitas={};
+  function missao(k,v){
+    if(!D)return;
+    if(v===false)delete feitas[k];else{if(feitas[k])return;feitas[k]=1;if(v!==0)toast('Missão cumprida: '+MISS.filter(function(m){return m.k===k})[0].t)}
+    store('av27_miss_'+D.codigo,JSON.stringify(feitas));desenhaMiss();
+  }
+  function desenhaMiss(){
+    var n=MISS.filter(function(m){return feitas[m.k]}).length,pct=Math.round(100*n/MISS.length);
+    $('ring').style.setProperty('--p',pct);$('ringPct').textContent=pct+'%';
+    $('nivel').textContent=pct===100?'Pronto para 2027':pct>=50?'Quase lá':pct>0?'Em preparação':'Começando';
+    $('nivelTx').textContent=pct===100?'Missões cumpridas. Agora é chegar em 13 de janeiro e colocar em prática.':(MISS.length-n)+' '+(MISS.length-n===1?'missão falta':'missões faltam')+' para você chegar pronto. Quem chega com meta clara sai da Academia vendendo mais.';
+    var ul=$('miss');ul.textContent='';
+    MISS.forEach(function(m){
+      var li=el('li',feitas[m.k]?'feito':'');li.appendChild(el('span','ic','✓'));
+      var tx=el('div','tx');tx.appendChild(el('b',null,m.t));tx.appendChild(el('small',null,m.p));li.appendChild(tx);
+      var b=el('button','btn sm ghost',m.b);b.type='button';
+      b.addEventListener('click',function(){if(m.ir)ir(m.ir);else{var alvo=$(m.el);if(alvo)alvo.scrollIntoView({behavior:'smooth',block:'start'})}});
+      li.appendChild(b);ul.appendChild(li);
+    });
+  }
+
   function render(d){
     D=d;store('av27_code',d.codigo);
+    try{feitas=JSON.parse(store('av27_miss_'+d.codigo)||'{}')||{}}catch(e){feitas={}}
+    if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)feitas.app=1;
     if(params.get('c'))history.replaceState(null,'',location.pathname+location.hash);
     $('gate').classList.add('hide');$('nav').classList.remove('hide');
     $('nome').textContent=d.primeiro||'participante';
@@ -394,6 +470,7 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
     var c=encodeURIComponent(d.codigo);
     $('ticket').src='/api/ingresso/imagem?c='+c;$('pdf').href='/api/ingresso/pdf?c='+c;$('codigo').textContent=d.codigo;
     $('mapa').href=d.mapa;$('mapa2').href=d.mapa;$('hoteis').href=d.hoteis;$('afiliado').href=d.afiliado;$('zap').href=d.whatsapp;
+    $('convidar').addEventListener('click',function(){missao('convite')});
     $('convidar').href='https://wa.me/?text='+encodeURIComponent('Vou na Academia de Vendas 27, dias 13 e 14 de janeiro no Flamboyant Hall, em Goiânia. Bora junto? '+d.site);
 
     // Próximos passos
@@ -461,7 +538,8 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
 
     var key='av27_check_'+d.codigo, feitos={};
     try{feitos=JSON.parse(store(key)||'{}')||{}}catch(e){}
-    function barra(){var n=Object.keys(feitos).filter(function(k){return feitos[k]}).length;$('barra').style.width=(100*n/d.checklist.length)+'%'}
+    function barra(){var n=Object.keys(feitos).filter(function(k){return feitos[k]}).length;$('barra').style.width=(100*n/d.checklist.length)+'%';
+      if(n===d.checklist.length)missao('checklist');else if(feitas.checklist)missao('checklist',false)}
     d.checklist.forEach(function(t,i){
       var li=el('li'),lb=el('label'),cb=el('input');cb.type='checkbox';cb.checked=!!feitos[i];
       cb.addEventListener('change',function(){feitos[i]=cb.checked;store(key,JSON.stringify(feitos));barra()});
@@ -478,6 +556,24 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
     });
     d.pecas.forEach(function(p,i){peca($('pecas'),p.img,p.titulo,p.formato,'academia-27-'+(i+1)+'.jpg')});
 
+    // Metas
+    var mk='av27_metas_'+d.codigo, metas=[];
+    try{metas=JSON.parse(store(mk)||'[]')||[]}catch(e){}
+    ['Uma meta de vendas (ex.: fechar 3 imóveis até março)','Uma habilidade para melhorar (ex.: contornar o "vou pensar")','Uma meta pessoal (ex.: tirar férias em julho)'].forEach(function(ph,i){
+      var lb=el('label',null,'Meta '+(i+1)),inp=el('input');inp.type='text';inp.maxLength=140;inp.placeholder=ph;inp.value=metas[i]||'';
+      inp.addEventListener('input',function(){metas[i]=inp.value;store(mk,JSON.stringify(metas));
+        var ok=[0,1,2].every(function(j){return (metas[j]||'').trim().length>2});if(ok)missao('metas');else if(feitas.metas)missao('metas',false)});
+      lb.appendChild(inp);$('metas').appendChild(lb);
+    });
+    $('copiaMetas').addEventListener('click',function(){
+      var t='Minhas 3 metas para 2027 (Academia de Vendas 27):\n'+[0,1,2].map(function(j){return (j+1)+'. '+(metas[j]||'')}).join('\n');
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Metas copiadas')},function(){toast('Segure o texto para copiar')});
+    });
+    // Calculadora do afiliado
+    function calc(){var n=+$('calcN').value;$('calcNv').textContent=n;$('calcR').textContent='R$ '+Math.round(n*d.comissao).toLocaleString('pt-BR')}
+    $('calcN').addEventListener('input',calc);calc();
+    desenhaMiss();
+
     function tick(){
       var s=Math.max(0,Math.floor(d.evento-Date.now()/1000));
       $('cd').textContent=Math.floor(s/86400);$('ch').textContent=Math.floor(s%86400/3600);
@@ -492,7 +588,9 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
   window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(h==='dicas')h='revista';if(D&&TABS.indexOf(h)>=0)ir(h)});
   var pedido=null;
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedido=e;$('instalar').classList.remove('hide')});
-  $('instalar').addEventListener('click',function(){if(pedido){pedido.prompt();pedido=null;$('instalar').classList.add('hide')}});
+  $('instalar').addEventListener('click',function(){if(pedido){pedido.prompt();pedido=null;$('instalar').classList.add('hide');missao('app')}});
+  window.addEventListener('appinstalled',function(){missao('app')});
+  $('jaInstalei').addEventListener('click',function(){missao('app')});
 
   if(!code){gate();return}
   fetch('/api/participante?c='+encodeURIComponent(code)).then(function(r){return r.json()}).then(function(d){

@@ -609,6 +609,7 @@ body.restrito .per,body.restrito #foto-zap,body.restrito #foto-msg{display:none}
 
     <section class="tile t-hot t-kan" id="leads">
       <header class="head"><h2>Esteira de leads</h2><span class="tag" id="q-count">0</span></header>
+      <p class="hot-sub" id="leads-aviso" hidden></p>
       <p class="didatico" style="margin:0 0 12px;border:0;padding:0">Cada pessoa que chamou no WhatsApp, e cada aplicação da Imersão, é um cartão. Mova pela etapa: arraste (no celular, segure e arraste), use as setas ou escolha a etapa no cartão. A etapa também se muda na lista de conversas. Fica salvo para toda a equipe. A etiqueta <b>IA</b> mostra o que o Ronaldo percebeu na conversa; <b>com Lara</b>, quem está atendendo pelo WhatsApp.</p>
       <div class="fk-bar"><div class="perfis" id="fk-perfis" role="group" aria-label="Filtrar por assunto"></div>
         <label class="fk-per">Mostrar <select id="fk-dias"><option value="30">últimos 30 dias</option><option value="7">últimos 7 dias</option><option value="0">todos</option></select></label>
@@ -909,6 +910,18 @@ async function reunioes() {
     const j = await r.json(), l = j.reunioes, av = j.avisos || {para: [], lista: []};
     const AVISO = {sent: ['chegou no WhatsApp da equipe', 'ok'], sent_template: ['chegou no WhatsApp da equipe', 'ok'], needs_template: ['não chegou: janela de 24h fechada', 'bad'],
       failed: ['não chegou: o WhatsApp recusou', 'bad'], sending: ['enviando', 'wait'], '': ['sem aviso registrado', 'bad']};
+    const al = av.leads;
+    if (al) {
+      const ok = (al.contagem.sent || 0) + (al.contagem.sent_template || 0);
+      const nao = (al.contagem.needs_template || 0) + (al.contagem.failed || 0);
+      const semModelo = Object.entries(al.modelos || {}).filter(([, v]) => v !== 'aprovado').map(([k]) => k);
+      const partes = [al.para.length ? `As fichas de lead vão para o WhatsApp terminado em ${al.para.join(', ')}.` : 'Nenhum WhatsApp de vendedora configurado: as fichas de lead não vão para ninguém (Treinamento da IA → vendedoras).',
+        `Últimos ${al.dias} dias: ${ok} chegaram, ${nao} não chegaram.`];
+      if (nao && semModelo.length) partes.push(`Para chegar sempre, a vendedora precisa ter escrito para o WhatsApp do Ronaldo nas últimas 24h ou o Meta precisa aprovar o modelo ${semModelo.join(' e ')}.`);
+      $('leads-aviso').textContent = partes.join(' ');
+      $('leads-aviso').className = 'hot-sub' + (nao || !al.para.length ? ' bad' : '');
+      $('leads-aviso').hidden = false;
+    }
     $('avisos-sub').textContent = av.para.length ? `Os avisos de reunião vão para o WhatsApp terminado em ${av.para.join(', ')}.` : 'Nenhum WhatsApp da equipe configurado para receber os avisos de reunião.';
     $('reunioes').innerHTML = '<thead><tr><th>Quando</th><th>Nome</th><th>Cidade</th><th>Modelo</th><th>Resumo</th><th>WhatsApp</th><th>Status</th><th>Aviso para você</th></tr></thead><tbody>' +
       (l.length ? l.map(x => { const a = AVISO[x.aviso] || [x.aviso, '']; return `<tr><td class="mono">${esc(x.quando)}</td><td>${esc(x.nome)}</td><td>${esc(x.cidade)}</td><td>${esc(x.modelo)}</td><td>${esc(x.resumo)}</td><td><a href="https://wa.me/${esc(x.sender)}" target="_blank" rel="noopener">${esc(x.numero)}</a></td><td><span class="st${x.status === 'marcada' ? ' ok' : ''}">${esc(x.status)}</span></td><td><span class="st ${a[1]}">${esc(a[0])}</span></td></tr>`; }).join('')

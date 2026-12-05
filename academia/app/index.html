@@ -182,6 +182,7 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
 .passos3{list-style:none;counter-reset:p;margin:12px 0;padding:0;display:grid;gap:8px}
 .passos3 li{counter-increment:p;position:relative;padding-left:34px;font-size:15px;line-height:1.45}.passos3 li::before{content:counter(p);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
 @media (prefers-reduced-motion:reduce){.ring,.miss li{transition:none}}
+a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;font-family:var(--mono);font-size:12px;color:var(--label)}
 </style>
 </head>
 <body>
@@ -344,7 +345,7 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
       <div class="sub">
         <p class="eyebrow" style="margin-bottom:6px">Indique e ganhe</p>
         <p>Cada ingresso vendido pelo seu link te rende <b>5%</b>, pago direto pela Hotmart quando a venda é confirmada. Pass, VIP ou Ultra: o que o colega escolher, você ganha.</p>
-        <ol class="passos3"><li>Peça a afiliação nos <b>3 ingressos</b> abaixo (na Hotmart, cada ingresso tem o seu link).</li><li>A equipe aprova os seus pedidos.</li><li>Seus links aparecem na Hotmart em <b>Minhas afiliações</b>. Mande o de cada ingresso para quem quer aquele.</li></ol>
+        <ol class="passos3"><li>Afilie-se nos <b>3 ingressos</b> abaixo, com um clique em cada (na Hotmart, cada ingresso tem o seu link).</li><li>Seus links aparecem na hora na Hotmart, em <b>Minhas afiliações</b>.</li><li>Mande o de cada ingresso para quem quer aquele.</li></ol>
         <div class="calc">
           <label for="calcN" class="muted" style="font-size:14px">Se <b id="calcNv">5</b> colegas comprarem pelo seu link, você recebe cerca de</label>
           <input type="range" id="calcN" min="1" max="30" value="5">
@@ -469,7 +470,7 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
     $('pill').textContent=d.ingresso;$('pill').classList.remove('hide');$('tier').textContent='· '+d.ingresso;
     var c=encodeURIComponent(d.codigo);
     $('ticket').src='/api/ingresso/imagem?c='+c;$('pdf').href='/api/ingresso/pdf?c='+c;$('codigo').textContent=d.codigo;
-    $('mapa').href=d.mapa;$('mapa2').href=d.mapa;$('hoteis').href=d.hoteis;(d.afiliados||[{ingresso:'Pass',link:d.afiliado}]).forEach(function(a,i){var b=el('a','btn full'+(i?' ghost':''),'Pedir afiliação no '+a.ingresso);b.href=a.link;b.target='_blank';b.rel='noopener';$('afiliados').appendChild(b)});$('zap').href=d.whatsapp;
+    $('mapa').href=d.mapa;$('mapa2').href=d.mapa;$('hoteis').href=d.hoteis;(d.afiliados||[{ingresso:'Pass',link:d.afiliado}]).forEach(function(a,i){var b=el('a','btn full'+(i?' ghost':''),'Afiliar-me no '+a.ingresso);b.href=a.link;b.target='_blank';b.rel='noopener';$('afiliados').appendChild(b)});$('zap').href=d.whatsapp;
     $('convidar').addEventListener('click',function(){missao('convite')});
     $('convidar').href='https://wa.me/?text='+encodeURIComponent('Vou na Academia de Vendas 27, dias 13 e 14 de janeiro no Flamboyant Hall, em Goiânia. Bora junto? '+d.site);
 
@@ -510,11 +511,12 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
     d.beneficios.forEach(function(b){$('benef').appendChild(el('li',null,b))});
 
     d.palestrantes.forEach(function(p){
-      var k=el('article','sp'),ph=el('div','ph');
+      var k=el(p.ig?'a':'article','sp'),ph=el('div','ph');
+      if(p.ig){k.href='https://www.instagram.com/'+p.ig+'/';k.target='_blank';k.rel='noopener';k.setAttribute('aria-label',p.nome+' no Instagram')}
       if(p.foto)ph.style.backgroundImage='url(/academia/fotos/2027/'+p.foto+')';
       else{ph.classList.add('ini');ph.textContent=p.nome.split(' ').map(function(w){return w[0]}).slice(0,2).join('')}
       ph.appendChild(el('div','nm',p.nome));k.appendChild(ph);
-      var tx=el('div','tx');tx.appendChild(el('p','tema',p.tema));if(p.resumo)tx.appendChild(el('p','res',p.resumo));
+      var tx=el('div','tx');tx.appendChild(el('p','tema',p.tema));if(p.resumo)tx.appendChild(el('p','res',p.resumo));if(p.ig)tx.appendChild(el('p','ig','@'+p.ig));
       k.appendChild(tx);$('speakers').appendChild(k);
     });
 

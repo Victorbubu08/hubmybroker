@@ -134,6 +134,7 @@ section{position:relative}
 .facts small{color:var(--muted);font-size:13px}
 
 /* compare */
+.swipe{display:none;align-items:center;gap:8px;margin-top:18px;font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.5}
 .cmp{width:100%;border-collapse:collapse;margin-top:48px;font-size:15px}
 .cmp th,.cmp td{text-align:left;padding:18px 12px;border-bottom:1px solid var(--line)}
 .cmp th{font-weight:500;color:var(--muted);font-size:13px}
@@ -198,12 +199,18 @@ footer nav{display:flex;gap:24px}
   .pain-grid,.speaker,.apply{grid-template-columns:1fr;gap:40px}
   .nums{grid-template-columns:1fr 1fr}.num:nth-child(3){padding-left:0;border-left:0}
   .num{border-bottom:1px solid var(--line);padding-bottom:28px}
-  .deliv{grid-template-columns:1fr}.card{min-height:0}.card h3{margin-top:28px}
+  /* phone: the deliverables and the two days slide sideways instead of stacking */
+  .deliv,.tl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin-left:-20px;margin-right:-20px;padding:0 20px;scroll-padding:0 20px}
+  .deliv::-webkit-scrollbar,.tl::-webkit-scrollbar{display:none}
+  .deliv{gap:10px;background:none;border:0;overflow-y:hidden}
+  .card{flex:0 0 78%;scroll-snap-align:start;min-height:230px;border:1px solid rgba(13,13,12,.12)}.card h3{margin-top:28px}
   .head{flex-direction:column;align-items:start}
-  .tl{grid-template-columns:1fr;gap:36px;padding-left:28px}
-  .tl::before,.tl .prog{top:0;bottom:0;left:5px;right:auto;width:1px;height:auto}
-  .tl .prog{transform-origin:top;transform:scaleY(var(--p,0))}
-  .step i{position:absolute;left:-28px;top:6px}
+  .tl{gap:0;margin-top:48px}
+  .tl::before,.tl .prog{display:none}
+  .step{flex:0 0 74%;scroll-snap-align:start;padding:0 22px 0 0;border-top:1px solid var(--line);margin-top:5px}
+  .step i{margin:-6px 0 24px}
+  .swipe{display:flex}
   .cmp{font-size:13px}.cmp th,.cmp td{padding:14px 6px}
   .nav .btn{display:none}
   .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;justify-content:center;transform:translateY(140%);transition:transform .45s var(--ease-out)}
@@ -283,6 +290,7 @@ footer nav{display:flex;gap:24px}
       <h2 class="serif">Sem palco. Sem plateia. <em>Com os seus números.</em></h2>
       <p>Grupo pequeno, análise da operação de cada empresário e um plano que sai validado no segundo dia.</p>
     </div>
+    <p class="swipe" aria-hidden="true">Deslize para o lado <span>→</span></p>
     <div class="deliv rv">
       <article class="card"><span class="k">01</span><div><h3>Raio-x</h3><p>Funil, time, metas e margem da sua operação.</p></div></article>
       <article class="card"><span class="k">02</span><div><h3>Método 49</h3><p>O método de vendas por trás de uma venda a cada 49 minutos.</p></div></article>
@@ -298,6 +306,7 @@ footer nav{display:flex;gap:24px}
   <div class="wrap">
     <p class="eyebrow">Como funciona</p>
     <h2 class="serif" style="font-size:clamp(40px,6vw,88px);line-height:.95;margin-top:20px;max-width:14ch">Começa antes. <em>Termina depois.</em></h2>
+    <p class="swipe" aria-hidden="true">Deslize para o lado <span>→</span></p>
     <div class="tl" id="tl">
       <div class="prog"></div>
       <div class="step"><i></i><h4>Antes</h4><p>Você envia o diagnóstico com os números da empresa.</p></div>

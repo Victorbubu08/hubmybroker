@@ -442,15 +442,20 @@ tbody tr:hover{background:#ffffff0a}
 .salto-acao b{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;background:#22c58b;color:#04130a;font-size:12px;border-radius:999px}
 .salto-acao.zero b{background:#16213f26;color:#16213f}
 /* acesso da equipe (EQUIPE_MB): só leads, conversas e reuniões; tráfego, origens, anúncios e vendas ficam no acesso do dono */
-body.restrito .tile:not(.t-hot):not(.t-kan):not(.t-conv):not(.t-meet):not(.t-how){display:none!important}
-body.restrito .saltos a:not(.salto-acao):not([href="#leads"]):not([href="#funil-sec"]):not([href="#conversas"]):not([href="#reunioes-sec"]){display:none}
+body.restrito .tile:not(.t-hot):not(.t-kan):not(.t-conv):not(.t-meet):not(.t-how):not(.t-ia){display:none!important}
+.t-ia[hidden]{display:none!important}
+.ia-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.ia-tabs .btn[aria-pressed=true]{background:var(--hot);border-color:var(--hot)}
+.ia-box textarea{width:100%;min-height:340px;background:#0f1528;color:var(--fg);border:1px solid var(--line);padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
+.ia-box input{width:100%;background:#0f1528;color:var(--fg);border:1px solid var(--line);padding:10px 12px;font:inherit}
+.ia-msg{font-size:13px;margin-top:8px;min-height:18px}.ia-hist{font-size:12px;opacity:.8;margin-top:14px}.ia-hist li{margin:4px 0}.ia-hist button{margin-left:8px}
+body.restrito .saltos a:not(.salto-acao):not(.salto-ia):not([href="#leads"]):not([href="#funil-sec"]):not([href="#conversas"]):not([href="#reunioes-sec"]){display:none}
 body.restrito .per,body.restrito #foto-zap,body.restrito #foto-msg{display:none}
 </style>
 </head>
 <body>
 <header class="topo"><div class="topo__in">
   <a class="marca" href="#"><b>MY BROKER<i aria-hidden="true"></i></b><small>PAINEL</small></a>
-  <nav class="saltos" aria-label="Seções"><a href="#compradores">Vendas</a><a href="#anuncios-sec">Anúncios</a><a href="#acao" class="salto-acao">Precisa da equipe <b id="acao-nav">0</b></a><a href="#leads">Esteira</a><a href="#conversas">Conversas</a><a href="#news-sec">Participantes</a><a href="#emails-sec">E-mails</a><a href="#base-sec">Base antiga</a><a href="#cotas-sec">Cotas</a><a href="#reunioes-sec">Reuniões</a><a href="#links-sec">Links</a></nav>
+  <nav class="saltos" aria-label="Seções"><a href="#compradores">Vendas</a><a href="#anuncios-sec">Anúncios</a><a href="#acao" class="salto-acao">Precisa da equipe <b id="acao-nav">0</b></a><a href="#leads">Esteira</a><a href="#conversas">Conversas</a><a href="#news-sec">Participantes</a><a href="#emails-sec">E-mails</a><a href="#base-sec">Base antiga</a><a href="#cotas-sec">Cotas</a><a href="#ia-sec" class="salto-ia" hidden>Treinamento da IA</a><a href="#reunioes-sec">Reuniões</a><a href="#links-sec">Links</a></nav>
 </div></header>
 <div class="wrap">
   <nav class="nav" aria-label="Painel">
@@ -643,6 +648,24 @@ body.restrito .per,body.restrito #foto-zap,body.restrito #foto-msg{display:none}
       <h3 class="sub3">Quem respondeu</h3>
       <div class="scroll"><table id="bs-resp"></table></div>
     </section>
+    <section class="tile t-ia" id="ia-sec" style="grid-column:1/-1" hidden>
+      <header class="head"><h2>Treinamento da IA e vendedoras</h2><span class="tag" id="ia-tag"></span></header>
+      <p class="hot-sub">O que você salvar aqui vale para as próximas respostas do Ronaldo no WhatsApp (em até 1 minuto). Cada salvamento guarda a versão anterior no histórico, para desfazer.</p>
+      <div class="ia-tabs" role="group" aria-label="O que editar">
+        <button class="btn" data-ia="treinamento" aria-pressed="true">Regras de venda</button>
+        <button class="btn" data-ia="conhecimento" aria-pressed="false">Base de conhecimento</button>
+        <button class="btn" data-ia="vendedoras" aria-pressed="false">Quem recebe os leads</button>
+      </div>
+      <div class="ia-box">
+        <p class="hot-sub" id="ia-ajuda"></p>
+        <textarea id="ia-texto" spellcheck="false" aria-label="Texto"></textarea>
+        <input id="ia-nums" type="text" inputmode="tel" placeholder="62 98221-3799, 62 9xxxx-xxxx" aria-label="Números" hidden>
+        <div class="acts"><button class="btn pri" id="ia-salvar">Salvar</button><button class="btn" id="ia-padrao">Voltar ao padrão</button></div>
+        <p class="ia-msg" id="ia-msg" role="status"></p>
+      </div>
+      <ul class="ia-hist" id="ia-hist"></ul>
+    </section>
+
     <section class="tile t-cotas" id="cotas-sec" style="grid-column:1/-1">
       <header class="head"><h2>Cotas de patrocínio · Academia 27</h2><span class="tag" id="cotas-tag">…</span></header>
       <p class="hot-sub">Quando uma marca fechar, escreva o nome e toque em Vendida. O site, o mídia kit e o Ronaldo do WhatsApp passam a mostrar quantas restam.</p>
@@ -1536,6 +1559,48 @@ $('cotas-g').addEventListener('change', e => {
   salvaCota(i.closest('.cota-p').dataset.id, {[i.dataset.campo]: Number(i.value)});
 });
 cotas();
+// Treinamento da IA e vendedoras (só dono e gestor: /api/painel/ia responde 403 para os outros)
+let iaD = null, iaAba = 'treinamento';
+const IA_AJUDA = {
+  treinamento: 'Como o Ronaldo conversa e vende: tom, roteiro, objeções, quando chamar a equipe. Mantenha {fatos} no texto: ali entram sozinhos o lote, os preços e os links de compra do dia.',
+  conhecimento: 'Os fatos que o Ronaldo pode usar (empresa, produtos, programação, perguntas frequentes). O que não estiver aqui ele não inventa: diz que vai confirmar com a equipe.',
+  vendedoras: 'Os WhatsApp que recebem cada lead novo e as conversas (até 10, separados por vírgula). Cada pessoa precisa mandar um "oi" para o número do Ronaldo para receber as conversas inteiras.'
+};
+function iaQuando(t) { return t ? new Date(t * 1000).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) : ''; }
+function iaDesenha() {
+  if (!iaD) return;
+  document.querySelectorAll('[data-ia]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ia === iaAba)));
+  const it = iaD[iaAba], nums = iaAba === 'vendedoras';
+  $('ia-ajuda').textContent = IA_AJUDA[iaAba];
+  $('ia-texto').hidden = nums; $('ia-nums').hidden = !nums;
+  if (nums) $('ia-nums').value = it.valor; else $('ia-texto').value = it.valor;
+  $('ia-tag').textContent = it.editado ? 'editado por ' + it.autor + ' · ' + iaQuando(it.at) : 'padrão';
+  $('ia-hist').innerHTML = (iaD.historico || []).map(h => `<li>${esc(iaQuando(h.at))} · ${esc({treinamento: 'Regras', conhecimento: 'Base', vendedoras: 'Vendedoras'}[h.nome] || h.nome)} · ${esc(h.autor)}<button class="btn" data-desfazer="${esc(h.id)}">Desfazer</button></li>`).join('');
+}
+async function ia() {
+  try {
+    const r = await fetch('/api/painel/ia', {credentials: 'same-origin'});
+    if (!r.ok) return;
+    iaD = await r.json();
+    $('ia-sec').hidden = false; document.querySelector('.salto-ia').hidden = false;
+    iaDesenha();
+  } catch (e) {}
+}
+async function iaEnvia(corpo) {
+  $('ia-msg').textContent = 'Salvando…';
+  const r = await fetch('/api/painel/ia', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(corpo)});
+  if (r.ok) { iaD = await r.json(); iaDesenha(); $('ia-msg').textContent = 'Salvo. Vale para as próximas respostas.'; return; }
+  const e = await r.json().catch(() => ({}));
+  $('ia-msg').textContent = {fatos: 'Faltou {fatos} no texto: coloque de volta (é onde entram lote, preços e links).', vendedoras: 'Coloque de 1 a 10 números com DDD.', valor: 'O texto está vazio ou grande demais.'}[e.campo] || 'Não salvou. Tente de novo.';
+}
+document.addEventListener('click', ev => {
+  const aba = ev.target.closest('[data-ia]'); if (aba) { iaAba = aba.dataset.ia; $('ia-msg').textContent = ''; iaDesenha(); return; }
+  const dz = ev.target.closest('[data-desfazer]'); if (dz) { if (confirm('Voltar o texto que esta mudança substituiu?')) iaEnvia({desfazer: dz.dataset.desfazer}); return; }
+  if (ev.target.closest('#ia-salvar')) iaEnvia({nome: iaAba, valor: iaAba === 'vendedoras' ? $('ia-nums').value : $('ia-texto').value});
+  if (ev.target.closest('#ia-padrao') && confirm('Voltar este item ao texto padrão? O atual fica no histórico.')) iaEnvia({nome: iaAba, padrao: true});
+});
+ia();
+
 </script>
 </body>
 </html>

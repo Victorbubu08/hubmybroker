@@ -15,3 +15,12 @@ A tela do Painel My Broker (kanban, conversas, leads, anúncios) fica neste repo
 - Se o arquivo quebrar (sumir ou não ter as chamadas `/api/painel/...`), o painel continua com a última versão boa.
 - Os dados (conversas, funil, leads) vêm de `/api/painel/...` no servidor e só respondem para quem entrou. Não coloque senha, chave ou dado de cliente neste arquivo: o repositório é público.
 - Para testar uma mudança, publique e abra `/painel/mb` logado. Aberto direto em `/equipe/painel-mb.html`, ele manda para `/painel/mb`.
+
+## Treinamento da IA e vendedoras (no painel)
+
+No painel, a seção **Treinamento da IA e vendedoras** edita:
+- as regras de venda do Ronaldo;
+- a base de conhecimento dele;
+- os WhatsApp que recebem os leads.
+
+Ela aparece só para o dono e para quem está em GESTOR_MB. O texto fica no servidor, não neste repositório, e cada mudança vai para o histórico, de onde dá para desfazer.

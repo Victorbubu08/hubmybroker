@@ -848,7 +848,7 @@ async function quentes() {
     const r = await fetch('/api/painel/quentes', {credentials: 'same-origin'});
     if (!r.ok) return;
     const l = (await r.json()).quentes;
-    qLista = l; acao(); desenhaFunil();
+    qLista = l; auto(() => { acao(); desenhaFunil(); });
     const quando = t => { const h = (Date.now() / 1000 - t) / 3600; return h < 1 ? 'agora há pouco' : h < 24 ? Math.round(h) + ' h atrás' : Math.round(h / 24) + ' d atrás'; };
     const bola = (cor, t) => `<i class="dot" style="background:${cor};width:10px;height:10px" title="${esc(t)}"></i>`;
     $('q-legend').innerHTML = Object.values(PROD).map(([n, c]) => `<span>${bola(c, n)}${esc(n)}</span>`).join('');
@@ -940,12 +940,31 @@ const PERFIS = [['', 'Todos'], ['franquia', 'Franquia'], ['ronaldo', 'Palestra e
 const PERFIL_NOME = Object.assign({imersao: 'Imersão', liga: 'Liga de Vendas'}, Object.fromEntries(PERFIS.slice(1)));
 const PERFIL_COR = {imersao: 'oklch(0.76 0.15 45)', liga: 'oklch(0.82 0.1 200)', franquia: 'oklch(0.78 0.15 155)', ronaldo: 'oklch(0.72 0.15 300)', academia: 'oklch(0.72 0.14 250)', corretor: 'oklch(0.82 0.1 200)',
   imovel: 'oklch(0.62 0.2 272)', outros: 'oklch(0.6 0.03 272)', sem_resposta: 'oklch(0.4 0.03 272)'};
+// Atualização automática sem atrapalhar quem está usando: enquanto a pessoa escolhe numa lista, escreve ou arrasta um
+// cartão, o redesenho daquele bloco espera ela terminar (antes, a cada minuto o painel fechava a lista e soltava o cartão).
+let pintaAuto = false;
+const pintaDepois = new Set();
+function auto(fn) { pintaAuto = true; try { fn(); } finally { pintaAuto = false; } }
+function adiar(fn, ...els) {
+  if (!pintaAuto) return false;
+  let ocupado = false;
+  try {
+    const a = document.activeElement;
+    ocupado = !!(fkToque || fkArrastando) || els.some(el => el && a && el.contains(a) && /^(SELECT|TEXTAREA|INPUT)$/.test(a.tagName));
+  } catch (e) {}
+  if (ocupado) pintaDepois.add(fn);
+  return ocupado;
+}
+function pintaPendentes() {
+  setTimeout(() => { if (!pintaDepois.size) return; const l = [...pintaDepois]; pintaDepois.clear(); auto(() => l.forEach(f => f())); }, 60);
+}
+['focusout', 'pointerup', 'dragend'].forEach(ev => document.addEventListener(ev, pintaPendentes));
 async function conversas() {
   try {
     const r = await fetch('/api/painel/conversas?site=mb', {credentials: 'same-origin'});
     if (!r.ok) return;
-    convTodas = (await r.json()).conversas; esteira();
-    listar(); resumo(); desenhaFunil(); abreLeadDoLink();
+    convTodas = (await r.json()).conversas;
+    auto(() => { esteira(); listar(); resumo(); desenhaFunil(); }); abreLeadDoLink();
   } catch (e) {}
 }
 // ?lead=NUMBER (the "Ver no painel" button of the lead card on WhatsApp) opens that conversation once
@@ -977,6 +996,8 @@ function destacar(p) {
   $('c-leg').querySelectorAll('button').forEach(b => b.style.opacity = !p || b.dataset.p === p ? 1 : .45);
 }
 function listar() {
+  if (adiar(listar, $('perfis'), $('conv-etapa'), $('conv-list'))) return;
+  const rolouLista = $('conv-list').scrollTop;
   const noGrupo = (c, p) => p === 'comprou' ? c.comprou : p === 'descartada' ? c.descartada : (c.perfil === p && !c.descartada);
   const conta = p => p ? convTodas.filter(c => noGrupo(c, p)).length : convTodas.filter(c => !c.descartada).length;
   const grupos = [['', 'Todos'], ['comprou', 'Compraram'], ...PERFIS.slice(1), ['descartada', 'Sem sentido']];
@@ -996,6 +1017,7 @@ function listar() {
     (fkPronto ? `<span class="et-chip" style="--c:${fkCor(etapaDe(c))}">${esc(fkNomeEtapa(etapaDe(c)))}</span>` : '') + (c.atendendo ? `<span class="et-chip hum">com ${esc(c.atendendo)}</span>` : '') + `${c.descartada ? `<small class="desc">sem sentido: ${esc(c.descartada)}</small>` : ''}` +
     `<small class="mono">${esc(c.numero)} · ${num(c.mensagens)} ${c.mensagens === 1 ? 'msg' : 'msgs'} · ${data(c.ultima)}</small><small>${esc(c.previa)}</small></button>`).join('')
     : `<p class="empty" style="padding:10px">${q ? 'Ninguém com “' + esc($('conv-busca').value.trim()) + '”.' : 'Ninguém neste grupo ainda.'}</p>`;
+  if (pintaAuto) $('conv-list').scrollTop = rolouLista;
 }
 const sem = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 $('conv-busca').addEventListener('input', listar);
@@ -1012,6 +1034,7 @@ async function abrir(id, nome) {
   $('conv-thread').innerHTML = '<p class="empty"><svg class="spin" width="12" height="12" viewBox="0 0 24 24" style="display:inline;vertical-align:-1px"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><path d="M21 12a9 9 0 0 0-9-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg> Carregando…</p>';
   const r = await fetch('/api/painel/conversa?c=' + encodeURIComponent(id), {credentials: 'same-origin'});
   const d = r.ok ? await r.json() : {turnos: [], instrucoes: [], envios: []};
+  if (convAtual !== id) return;   // a pessoa já abriu outra conversa: a resposta mais lenta não sobrescreve
   const itens = d.turnos.map(x => ({at: x.at, html: `<div class="msg cli"><time>${data(x.at)} · cliente</time>${esc(x.cliente)}</div>` +
     (x.resposta ? `<div class="msg ron"><time>Ronaldo</time>${esc(x.resposta)}</div>` : '')}))
     .concat(d.envios.map(e => ({at: e.sent_at, html: `<div class="msg ron"><time>${data(e.sent_at)} · Ronaldo, a pedido de ${esc(e.autor || 'equipe')}</time>${esc(e.texto)}</div>`})))
@@ -1096,7 +1119,11 @@ $('foto-zap').addEventListener('click', async e => {
   e.target.disabled = false;
 });
 load();
-setInterval(load, 60000);
+// a cada minuto, só com a aba aberta na tela; ao voltar para a aba depois de um tempo, atualiza na hora
+let ultimaCarga = Date.now();
+const recarrega = () => { ultimaCarga = Date.now(); load(); };
+setInterval(() => { if (!document.hidden) recarrega(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ultimaCarga > 60000) recarrega(); });
 
 // gráficos novos: desenhados a partir de d.extra
 const DIAS_SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
@@ -1181,6 +1208,7 @@ const COLS = [
   ['comprou', 'Compraram', '#7fa6ff', 'Confirme se o ingresso chegou e peça indicação de colegas que também iriam.']];
 function esteira() {
   if (!qLista || !convTodas.length || !$('esteira')) return;
+  if (adiar(esteira, $('esteira'))) return;
   const quando = t => { const h = (Date.now() / 1000 - t) / 3600; return h < 1 ? 'agora' : h < 24 ? Math.round(h) + ' h' : Math.round(h / 24) + ' d'; };
   const naEsteira = new Set(qLista.map(x => x.id.slice(-8)));
   const por = {negociacao: [], pensando: [], contato: [], fechando: [], novos: [], comprou: []};
@@ -1195,7 +1223,10 @@ function esteira() {
       return `<div class="cartao"><b><span class="dot" style="background:${p[1]}" title="${esc(p[0])}"></span>${esc(x.nome)}</b><small>${esc(String(x.txt).slice(0, 90))}</small><small>${esc(p[0])} · ${quando(x.t)}</small>` +
         `<div class="ac"><button type="button" data-id="${esc(x.id)}" data-nome="${esc(x.nome)}" class="abre">Conversa</button>${k === 'contato' || k === 'fechando' ? `<a class="z" href="https://wa.me/${n}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div></div>`; }).join('') +
     `</div></section>`).join('');
-  $('esteira').querySelectorAll('.abre').forEach(b => b.onclick = () => { abrir(b.dataset.id, b.dataset.nome); document.querySelector('.t-conv')?.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  if (!$('esteira').dataset.ouve) {
+    $('esteira').dataset.ouve = '1';
+    $('esteira').addEventListener('click', e => { const b = e.target.closest('.abre'); if (!b) return; abrir(b.dataset.id, b.dataset.nome); document.querySelector('.t-conv')?.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  }
 }
 
 // esteira de leads: um funil só, com etapas que a equipe edita; o assunto é filtro. Salvo para toda a equipe.
@@ -1209,7 +1240,7 @@ async function funil() {
   try {
     const r = await fetch('/api/painel/funil', {credentials: 'same-origin'});
     if (!r.ok) return;
-    fk = await r.json(); fkPronto = true; desenhaFunil(); listar(); if (qLista) acao();
+    fk = await r.json(); fkPronto = true; auto(() => { desenhaFunil(); listar(); if (qLista) acao(); });
   } catch (e) {}
 }
 const fkLista = () => fk.etapas.lista || fk.etapas.academia || [];
@@ -1239,6 +1270,8 @@ function fkTodos() {
 const fkNoPeriodo = x => !fkDias || Date.now() / 1000 - (x.t || 0) < fkDias * 86400 || (fk.posicoes[x.chave] && x.etapa !== (fkLista()[0] || [''])[0] && !['fechou', 'perdido'].includes(x.etapa));
 function desenhaFunil() {
   if (!fkPronto || !$('fk')) return;
+  if (adiar(desenhaFunil, $('fk'), $('fk-perfis'))) return;
+  const rolou = [...$('fk').querySelectorAll('.cards')].map(c => c.scrollTop), rolouX = $('fk').scrollLeft;
   const etapas = fkLista(), todos = fkTodos().filter(fkNoPeriodo);
   $('q-count').textContent = num(todos.length);
   $('fk-perfis').innerHTML = FK_PERFIS.map(([p, nome]) => `<button type="button" data-p="${p}" aria-pressed="${p === fkPerfil}">${p ? `<span class="dot" style="background:${PERFIL_COR[p] || '#f5a524'}"></span>` : ''}${nome}<b>${num(todos.filter(x => !p || x.perfil === p).length)}</b></button>`).join('');
@@ -1262,6 +1295,8 @@ function desenhaFunil() {
         `<label>Assunto<select class="fk-perfil" aria-label="Mudar o assunto">${opcPerfil(x.perfil)}</select></label></div></div>`; }).join('') +
       (l.length > mostra.length ? `<button type="button" class="feed-more fk-mais" data-e="${esc(e)}">Ver mais ${l.length - mostra.length}</button>` : '')
       : '<p class="fk-vazio">Ninguém aqui.</p>') + `</div></section>`; }).join('') || '<p class="empty">Sem etapas.</p>';
+  $('fk').scrollLeft = rolouX;
+  $('fk').querySelectorAll('.cards').forEach((c, i) => { if (rolou[i]) c.scrollTop = rolou[i]; });
 }
 function fkMudar(k, mudanca) {   // de qualquer lugar do painel: o assunto vai junto quando o cartão ainda não foi movido
   const pos = fk.posicoes[k], card = fkTodos().find(x => x.chave === k);
@@ -1380,7 +1415,7 @@ $('fk').addEventListener('touchmove', e => { if (fkToque && fkToque.ativo) e.pre
 $('fk').addEventListener('contextmenu', e => { if (fkToque) e.preventDefault(); });
 let fkArrastando = null;
 $('fk').addEventListener('dragstart', e => { const c = e.target.closest('.cartao'); if (!c) return; fkArrastando = c.dataset.k; c.classList.add('arrasta'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', fkArrastando); });
-$('fk').addEventListener('dragend', e => { const c = e.target.closest('.cartao'); if (c) c.classList.remove('arrasta'); document.querySelectorAll('.fk .col.sobre').forEach(x => x.classList.remove('sobre')); });
+$('fk').addEventListener('dragend', e => { fkArrastando = null; const c = e.target.closest('.cartao'); if (c) c.classList.remove('arrasta'); document.querySelectorAll('.fk .col.sobre').forEach(x => x.classList.remove('sobre')); });
 $('fk').addEventListener('dragover', e => { const col = e.target.closest('.col'); if (!col || !fkArrastando) return; e.preventDefault(); document.querySelectorAll('.fk .col.sobre').forEach(x => x !== col && x.classList.remove('sobre')); col.classList.add('sobre'); });
 $('fk').addEventListener('drop', e => {
   const col = e.target.closest('.col'); if (!col || !fkArrastando) return;
@@ -1495,7 +1530,7 @@ $('bs-liga').addEventListener('click', async () => {
   const r = await fetch('/api/painel/base/envio', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ativo: ligar})});
   if (r.ok) desenhaBase(await r.json());
 });
-base(); setInterval(base, 60000);
+base(); setInterval(() => { if (!document.hidden && !document.body.classList.contains('restrito')) base(); }, 60000);
 async function news() {
   try { const r = await fetch('/api/painel/newsletter', {credentials: 'same-origin'}); if (r.ok) desenhaNews(await r.json()); } catch (e) {}
 }
@@ -1517,7 +1552,7 @@ $('nw-liga').addEventListener('click', async () => {
   const r = await fetch('/api/painel/newsletter', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ativa: ligar})});
   if (r.ok) desenhaNews(await r.json());
 });
-news(); setInterval(news, 120000);
+news(); setInterval(() => { if (!document.hidden && !document.body.classList.contains('restrito')) news(); }, 120000);
 async function emails() {
   try { const r = await fetch('/api/painel/emails', {credentials: 'same-origin'}); if (r.ok) desenhaEmails(await r.json()); } catch (e) {}
 }
@@ -1537,7 +1572,7 @@ function desenhaEmails(n) {
     if (r.ok) desenhaEmails(await r.json());
   });
 }
-emails(); setInterval(emails, 120000);
+emails(); setInterval(() => { if (!document.hidden && !document.body.classList.contains('restrito')) emails(); }, 120000);
 
 /* cotas de patrocínio: o time marca as vendas aqui; site, mídia kit e Ronaldo leem o mesmo */
 let cotasL = [];

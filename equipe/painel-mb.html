@@ -450,8 +450,7 @@ body.restrito .tile:not(.t-hot):not(.t-kan):not(.t-conv):not(.t-meet):not(.t-how
 .ia-msg{font-size:13px;margin-top:8px;min-height:18px}.ia-hist{font-size:12px;opacity:.8;margin-top:14px}.ia-hist li{margin:4px 0}.ia-hist button{margin-left:8px}
 body.restrito .saltos a:not(.salto-acao):not(.salto-ia):not([href="#leads"]):not([href="#funil-sec"]):not([href="#conversas"]):not([href="#reunioes-sec"]){display:none}
 body.restrito .per,body.restrito #foto-zap,body.restrito #foto-msg{display:none}
-
-.t-cort[hidden]{display:none!important}.cort-f{display:grid;gap:10px;grid-template-columns:1fr 1fr}.cort-f input,.cort-f select{width:100%;background:#0f1528;color:var(--fg);border:1px solid var(--line);padding:10px 12px;font:inherit}.cort-f .full{grid-column:1/-1}@media(max-width:640px){.cort-f{grid-template-columns:1fr}}.cort-l{font-size:13px;margin-top:14px}.cort-l li{margin:4px 0}</style>
+</style>
 </head>
 <body>
 <header class="topo"><div class="topo__in">
@@ -666,20 +665,6 @@ body.restrito .per,body.restrito #foto-zap,body.restrito #foto-msg{display:none}
         <p class="ia-msg" id="ia-msg" role="status"></p>
       </div>
       <ul class="ia-hist" id="ia-hist"></ul>
-    </section>
-
-    <section class="tile t-cort" id="cort-sec" style="grid-column:1/-1" hidden>
-      <header class="head"><h2>Cortesia da Academia 27</h2><span class="tag" id="cort-tag"></span></header>
-      <p class="hot-sub">A pessoa recebe tudo como se tivesse comprado: o e-mail de boas-vindas com o ingresso em PDF, o QR Code que abre a porta e a área do participante. Só não recebe o recibo da Hotmart, e a cortesia não conta como venda para a Meta.</p>
-      <form class="cort-f" id="cort-f">
-        <input id="cort-email" type="email" required placeholder="E-mail da pessoa" aria-label="E-mail" class="full">
-        <input id="cort-nome" type="text" placeholder="Nome (sai no ingresso)" aria-label="Nome">
-        <input id="cort-fone" type="tel" placeholder="WhatsApp (opcional)" aria-label="WhatsApp">
-        <select id="cort-ing" aria-label="Ingresso"><option value="pass">Pass</option><option value="vip">VIP</option><option value="ultra">Ultra</option></select>
-        <button class="btn pri" type="submit">Gerar cortesia</button>
-      </form>
-      <p class="ia-msg" id="cort-msg" role="status"></p>
-      <ul class="cort-l" id="cort-l"></ul>
     </section>
 
     <section class="tile t-cotas" id="cotas-sec" style="grid-column:1/-1">
@@ -1587,31 +1572,6 @@ $('cotas-g').addEventListener('change', e => {
   salvaCota(i.closest('.cota-p').dataset.id, {[i.dataset.campo]: Number(i.value)});
 });
 cotas();
-// Cortesia da Academia (só o dono)
-function cortLista(l) {
-  $('cort-tag').textContent = l.length ? l.length + ' gerada' + (l.length > 1 ? 's' : '') : '';
-  $('cort-l').innerHTML = l.map(c => `<li>${esc(c.nome || c.email)} · ${esc(c.email)} · ${esc(c.ingresso)} · <code>${esc(c.codigo)}</code></li>`).join('');
-}
-async function cortesias() {
-  try {
-    const r = await fetch('/api/painel/cortesia', {credentials: 'same-origin'});
-    if (!r.ok) return;
-    $('cort-sec').hidden = false;
-    cortLista((await r.json()).lista || []);
-  } catch (e) {}
-}
-$('cort-f').addEventListener('submit', async ev => {
-  ev.preventDefault();
-  const email = $('cort-email').value.trim();
-  if (!confirm('Gerar cortesia ' + $('cort-ing').selectedOptions[0].text + ' para ' + email + '? O e-mail com o ingresso sai na hora.')) return;
-  $('cort-msg').textContent = 'Gerando…';
-  const r = await fetch('/api/painel/cortesia', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({email, nome: $('cort-nome').value, telefone: $('cort-fone').value, ingresso: $('cort-ing').value})});
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) { $('cort-msg').textContent = d.campo === 'email' ? 'Confira o e-mail.' : 'Não gerou. Tente de novo.'; return; }
-  $('cort-msg').textContent = `Pronto: ingresso ${d.ingresso} ${d.codigo} para ${d.email}. ` + (d.email_enviado ? 'E-mail enviado.' : 'Atenção: o e-mail não saiu. O ingresso já vale; mande o código para a pessoa ou peça o reenvio.');
-  $('cort-f').reset();
-  cortesias();
 });
 cortesias();
 

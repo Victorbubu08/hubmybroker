@@ -1607,8 +1607,6 @@ $('cotas-g').addEventListener('change', e => {
   salvaCota(i.closest('.cota-p').dataset.id, {[i.dataset.campo]: Number(i.value)});
 });
 cotas();
-});
-cortesias();
 
 // Treinamento da IA e vendedoras (só dono e gestor: /api/painel/ia responde 403 para os outros)
 let iaD = null, iaAba = 'treinamento';

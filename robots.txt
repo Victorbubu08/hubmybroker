@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /divulgar.html
+Disallow: /equipe/
 Disallow: /hotmart/
 Disallow: /ponte.html
 Disallow: /store.html

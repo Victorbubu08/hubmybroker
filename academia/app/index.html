@@ -93,6 +93,10 @@ ul.list li:before{content:"";position:absolute;left:15px;top:19px;width:12px;hei
 .ed{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
 .ed .dt{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .ed p{margin:0 0 10px}
+.edfull{margin:10px 0}.edfull summary{cursor:pointer;color:var(--accent);font-weight:600;margin:4px 0 10px}
+.edfull blockquote{margin:12px 0 16px;padding:2px 0 2px 14px;border-left:3px solid var(--accent);font-style:italic;font-size:17px}
+.edfull h4{font-size:20px;text-transform:uppercase;margin:4px 0 12px}.edk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.edp{border-top:1px solid var(--line);padding:12px 0}.edp b{display:block;text-transform:uppercase;margin-bottom:6px}.edp .lev{background:rgba(255,255,255,.06);border-radius:10px;padding:10px 12px;font-size:14px}
 .dica{background:rgba(255,90,31,.1);border:1px solid rgba(255,90,31,.35);border-radius:14px;padding:14px;margin:12px 0}
 .dica b{display:block;color:var(--accent);margin-bottom:4px}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:18px;color:var(--muted)}
@@ -533,6 +537,17 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
       d.edicoes.forEach(function(e,i){
         var k=el('article','ed');k.appendChild(el('p','dt','Edição '+e.n+' · '+dataBR(e.data)+(i===0?' · nova':'')));
         k.appendChild(el('h3',null,e.titulo));k.appendChild(el('p',null,e.abertura));
+        if(e.historia&&e.historia.length){
+          var dt=document.createElement('details');dt.className='edfull';if(i===0)dt.open=true;
+          dt.appendChild(el('summary',null,'Ler a edição completa'));
+          e.historia.forEach(function(t,j){dt.appendChild(el('p',null,t));if(j===1&&e.citacao)dt.appendChild(el('blockquote',null,e.citacao))});
+          if(e.metodo){dt.appendChild(el('p','edk','O que levar para a sua semana'));dt.appendChild(el('h4',null,e.metodo.nome));
+            e.metodo.passos.forEach(function(ps,j){var b=el('div','edp');b.appendChild(el('b',null,('0'+(j+1)).slice(-2)+' · '+ps[0]));
+              b.appendChild(el('p',null,ps[1]));b.appendChild(el('p','lev','Para levar: '+ps[2]));dt.appendChild(b)})}
+          if(e.palco)dt.appendChild(el('p','edk','No palco: '+e.palco.nome+' · '+e.palco.tema));
+          if(e.pergunta)dt.appendChild(el('blockquote',null,e.pergunta));
+          k.appendChild(dt);
+        }
         var dc=el('div','dica');dc.appendChild(el('b',null,e.dica_titulo));dc.appendChild(document.createTextNode(e.dica));k.appendChild(dc);
         k.appendChild(el('p',null,e.novidade));$('eds').appendChild(k);
       });

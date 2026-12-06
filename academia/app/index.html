@@ -44,7 +44,8 @@ h3{font-size:26px;margin-bottom:10px}
 .blk{padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
 .blk:last-child{border-bottom:0}
 .hero{position:relative;isolation:isolate;margin:0 -16px 8px;padding:44px 16px 24px;text-align:center;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url(/academia/fotos/video-poster.jpg) center 60%/cover no-repeat}
+.hero-v{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+@media (prefers-reduced-motion:reduce){.hero-v{display:none}.hero{background:url(/academia/fotos/video-poster.jpg) center 60%/cover no-repeat}}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,5,3,.35) 0%,rgba(12,5,3,.55) 35%,rgba(12,5,3,.92) 72%,var(--bg) 100%)}
 .hero .chip{display:inline-block;font-family:var(--mono);color:#fff;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px;
   background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)}
@@ -70,6 +71,7 @@ h3{font-size:26px;margin-bottom:10px}
 .tp-c{padding:2px 2px 24px}
 .tp-c>p{margin:0 0 12px}
 .tp .dias{margin-bottom:14px}
+.local-v{display:block;width:100%;max-width:360px;aspect-ratio:9/16;object-fit:cover;border-radius:16px;margin:0 auto 16px;background:#000}
 .sub-blk{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
 .card p{margin:0 0 10px}
@@ -232,6 +234,7 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
   <!-- INÍCIO: o essencial em cima; o resto em tópicos que abrem e fecham -->
   <div class="tab" id="t-inicio">
     <div class="hero">
+      <video class="hero-v" autoplay muted loop playsinline preload="auto" poster="/academia/fotos/video-poster.jpg" aria-hidden="true"><source src="/academia/video/destaques.mp4" type="video/mp4"></video>
       <p class="chip"><b>13 e 14 de janeiro</b> · Goiânia</p>
       <h1><span id="nome"></span>, seu lugar está garantido.</h1>
       <p class="lead">Aqui ficam o seu ingresso e tudo o que você precisa saber até o evento.</p>
@@ -246,7 +249,8 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
         <summary><span><span class="ti">Ingresso, data e local</span><small id="tp-ing-s">13 e 14 de janeiro · Flamboyant Hall</small></span></summary>
         <div class="tp-c">
           <div class="dias"><div><strong>13 JAN</strong><span>Quarta<br>8h às 20h</span></div><div><strong>14 JAN</strong><span>Quinta<br>8h às 20h</span></div></div>
-          <p class="muted">Flamboyant Hall, dentro do Flamboyant Shopping, no Jardim Goiás, em Goiânia.</p>
+          <p class="muted">Flamboyant Hall, dentro do Flamboyant Shopping, no Jardim Goiás, em Goiânia. O Ronaldo mostra o lugar:</p>
+          <video class="local-v" controls playsinline preload="none" poster="/academia/video/local-poster.jpg"><source src="/academia/video/local.mp4" type="video/mp4"></video>
           <div class="row"><a class="btn" data-ir="ingresso">Ver meu ingresso</a><a class="btn ghost" id="mapa" target="_blank" rel="noopener">Abrir no mapa</a></div>
         </div>
       </details>

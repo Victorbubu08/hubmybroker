@@ -47,6 +47,47 @@ a{color:inherit;text-decoration:none}
 .ia-hist li{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .ia-hist li:last-child{border-bottom:0}.ia-hist li button{margin-left:auto}
 
+/* telas do dono: vendas, anúncios, cotas e e-mails */
+.kpis.est .kpi{cursor:default}
+.kpi .v.din{font-size:34px}
+.kpi .v.alerta{color:var(--bad)}
+.rolagem{overflow-x:auto}
+.tab{width:100%;border-collapse:collapse;font-size:13px}
+.tab th{text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tab td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tab tr:last-child td{border-bottom:0}
+.tab tbody tr:hover{background:#ffffff05}
+.tab .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tab small{display:block;color:var(--mfg);font-size:11.5px;margin-top:2px}
+.tab .lk{color:var(--blue2);font-size:12px;margin-right:12px}.tab .lk:hover{color:var(--fg)}
+.tab button.lk{padding:0}
+.st{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;background:#f5a5241f;color:var(--warn);white-space:nowrap}
+.st.ok{background:#3ccf6a1f;color:var(--ok)}.st.bad{background:#ff7a661f;color:var(--bad)}
+.jor{display:inline-flex;align-items:center;gap:6px}.jor i{width:8px;height:8px;flex:none}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.degs{padding:16px 20px}
+.dg{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:14px;align-items:center;padding:8px 0;font-size:13px}
+.dg>span{color:var(--mfg)}
+.dg .tr{height:8px;background:#ffffff0d}.dg .tr i{display:block;height:100%;background:var(--hot);transition:width .8s var(--ease)}
+.dg b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}.dg b small{color:var(--dim);font-weight:400;margin-left:6px}
+.txt{font-size:13px;color:var(--mfg);line-height:1.6;padding:14px 20px;border-top:1px solid var(--line)}
+.txt b{color:var(--fg);font-weight:600}
+.aviso{padding:20px 22px;font-size:13.5px;color:var(--mfg);line-height:1.6}.aviso b{color:var(--fg)}
+.ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mfg)}
+.cotas-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.cota{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.cota.zerou{opacity:.6}
+.cota h3{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+.cota h3 span:last-child{font-size:12px;font-weight:400;color:var(--mfg);white-space:nowrap}
+.cota .tr{height:6px;background:#ffffff0d}.cota .tr i{display:block;height:100%;background:var(--hot)}
+.cota .pat{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mfg)}
+.cota .pat span{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;background:#ffffff0d;color:var(--fg)}
+.cota .pat button{color:var(--mfg);font-size:14px;line-height:1}.cota .pat button:hover{color:var(--bad)}
+.cota form{display:flex;gap:8px}
+.cota input{background:var(--card2);border:1px solid var(--line);padding:7px 10px;font-size:12.5px;min-width:0}
+.cota form input{flex:1}
+.cota .aj{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mfg)}.cota .aj input{width:80px}
+@media (max-width:1100px){.duas{grid-template-columns:1fr}}
 
 /* estrutura: menu à esquerda, conteúdo à direita */
 .app{display:grid;grid-template-columns:var(--sidew) 1fr;height:100vh;height:100dvh}
@@ -291,10 +332,10 @@ select.sel{background:var(--card2);border:1px solid var(--line);padding:6px 28px
     </nav>
     <div class="nav-t dono hide" id="dono-t">Só o dono</div>
     <nav class="nav dono hide" id="dono">
-      <a class="ext" href="/equipe/painel-mb-antigo.html#compradores"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Vendas</a>
-      <a class="ext" href="/equipe/painel-mb-antigo.html#anuncios-sec"><svg viewBox="0 0 24 24"><path d="M3 10v4l11 5V5zM14 8a4 4 0 0 1 0 8"/></svg>Anúncios</a>
-      <a class="ext" href="/equipe/painel-mb-antigo.html#cotas-sec"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg>Cotas</a>
-      <a class="ext" href="/equipe/painel-mb-antigo.html#emails-sec"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>E-mails</a>
+      <a href="#vendas" data-v="vendas"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Vendas</a>
+      <a href="#anuncios" data-v="anuncios"><svg viewBox="0 0 24 24"><path d="M3 10v4l11 5V5zM14 8a4 4 0 0 1 0 8"/></svg>Anúncios</a>
+      <a href="#cotas" data-v="cotas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg>Cotas</a>
+      <a href="#emails" data-v="emails"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>E-mails</a>
     </nav>
     <div class="side-pe">
       <div><b id="quem">Equipe</b><br><span id="papel">Painel da equipe</span></div>
@@ -376,6 +417,58 @@ select.sel{background:var(--card2);border:1px solid var(--line);padding:6px 28px
         <div class="sec-h" style="margin-top:22px"><h2>Histórico de mudanças</h2></div>
         <div class="card"><ul class="ia-hist" id="ia-hist"></ul></div>
         <div class="card vazio hide" id="ia-sem">Só o dono e os gestores editam o treinamento da IA.</div>
+      </section>
+      <section class="view" id="v-vendas">
+        <div class="barra" style="margin-bottom:18px"><div class="chips" id="vd-per" role="group" aria-label="Período">
+          <button type="button" data-d="1" aria-pressed="false">Hoje</button><button type="button" data-d="7" aria-pressed="true">7 dias</button><button type="button" data-d="30" aria-pressed="false">30 dias</button><button type="button" data-d="0" aria-pressed="false">Tudo</button></div></div>
+        <div class="kpis est">
+          <div class="card kpi destaque"><span class="rot">Vendido na Academia</span><span class="v din num" id="vd-valor">–</span><small id="vd-valor-s">todas as vendas aprovadas</small></div>
+          <div class="card kpi"><span class="rot">Ingressos</span><span class="v num" id="vd-ing">–</span><small id="vd-ing-s">meta de 200</small></div>
+          <div class="card kpi"><span class="rot">No período</span><span class="v din num" id="vd-per-v">–</span><small id="vd-per-s"></small></div>
+          <div class="card kpi"><span class="rot">Pessoas no site</span><span class="v num" id="vd-pes">–</span><small id="vd-pes-s">no período</small></div>
+        </div>
+        <div class="duas sec">
+          <div><div class="sec-h"><h2>Do site à compra</h2><span class="sub" id="vd-fn-sub"></span></div><div class="card"><div class="degs" id="vd-funil"></div><p class="txt" id="vd-funil-txt"></p></div></div>
+          <div><div class="sec-h"><h2>Funil da Academia</h2><span class="sub">7 dias</span></div><div class="card"><div class="degs" id="vd-ac"></div><p class="txt" id="vd-ac-txt"></p></div></div>
+        </div>
+        <div class="sec">
+          <div class="sec-h"><h2>Compradores</h2><span class="sub" id="vd-n"></span></div>
+          <div class="card rolagem"><table class="tab" id="vd-lista"></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="v-anuncios">
+        <div class="kpis est" id="ad-conta"></div>
+        <div class="kpis est sec" id="ad-resumo" style="margin-top:14px"></div>
+        <div class="sec">
+          <div class="sec-h"><h2>Campanhas</h2><span class="sub" id="ad-periodo"></span></div>
+          <div class="card rolagem"><table class="tab" id="ad-tab"></table><p class="txt" id="ad-txt">Carregando os números do Meta…</p></div>
+        </div>
+      </section>
+
+      <section class="view" id="v-cotas">
+        <div class="sec-h"><h2>Cotas de patrocínio · Academia 27</h2><span class="tag" id="ct-tag">…</span></div>
+        <p class="ia-sub">Quando uma marca fechar, escreva o nome e toque em Vendida. O site, o mídia kit e o Ronaldo do WhatsApp passam a mostrar quantas restam.</p>
+        <div class="cotas-g" id="ct-g"><div class="card vazio">Carregando…</div></div>
+      </section>
+
+      <section class="view" id="v-emails">
+        <div class="sec-h"><h2>Revista da Academia · quem comprou</h2><span class="tag" id="nw-tag"></span></div>
+        <div class="card">
+          <p class="aviso">Toda <b>segunda às 11h</b> sai uma edição da <b>Revista da Academia</b> para quem comprou o ingresso; a mesma edição aparece no app do participante. Só vai a edição da semana e quem clica em "não quero receber" sai da lista.</p>
+          <div class="kpis est" id="nw-resumo" style="padding:0 20px 18px;grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+          <div class="rolagem"><table class="tab" id="nw-eds"></table></div>
+          <div class="ctl"><button type="button" class="btn pri" id="nw-liga">Ligar a Revista</button><span id="nw-ritmo"></span></div>
+        </div>
+        <div class="sec">
+          <div class="sec-h"><h2>Newsletter dos corretores · ex-participantes</h2><span class="tag" id="em-tag"></span></div>
+          <div class="card">
+            <p class="aviso">E-mails de quem já participou da Academia e de outros eventos. Cada edição só sai quando alguém aperta <b>Enviar</b>. Vai aos poucos (no máximo o limite por dia, das 9h às 20h) e pula quem já comprou a Academia 27 e quem pediu para sair.</p>
+            <div class="kpis est" id="em-resumo" style="padding:0 20px 18px;grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+            <div class="rolagem"><table class="tab" id="em-eds"></table></div>
+            <p class="ctl" id="em-ritmo"></p>
+          </div>
+        </div>
       </section>
     </main>
   </div>
@@ -461,6 +554,7 @@ function desenha(auto) {
   else if (S.view === 'esteira') esteira();
   else if (S.view === 'conversas') listaConversas();
   else if (S.view === 'reunioes') reunioes();
+  else if (DONO[S.view]) DONO[S.view](auto);
 }
 ['focusout', 'dragend', 'pointerup'].forEach(ev => document.addEventListener(ev, () => setTimeout(() => { if (pendente && !ocupado()) desenha(true); }, 80)));
 
@@ -493,12 +587,12 @@ function perfil() {
 setInterval(() => { const s = Math.round((Date.now() - S.carregado) / 1000); $('atual').textContent = !S.carregado ? 'carregando…' : s < 60 ? 'ao vivo' : 'há ' + Math.round(s / 60) + ' min'; }, 5000);
 
 // navegação
-const TITULO = {hoje: 'Hoje', esteira: 'Esteira de leads', conversas: 'Conversas', reunioes: 'Reuniões', ia: 'IA Ronaldo'};
+const TITULO = {hoje: 'Hoje', esteira: 'Esteira de leads', conversas: 'Conversas', reunioes: 'Reuniões', ia: 'IA Ronaldo', vendas: 'Vendas', anuncios: 'Anúncios', cotas: 'Cotas de patrocínio', emails: 'E-mails'};
 function vai(v) {
   if (!TITULO[v]) v = 'hoje';
   S.view = v;
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  document.querySelectorAll('#nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
+  document.querySelectorAll('.nav a[data-v]').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
   $('titulo').textContent = TITULO[v];
   $('conteudo').scrollTop = 0;
   desenha();
@@ -797,6 +891,154 @@ document.addEventListener('click', ev => {
 });
 window.addEventListener('hashchange', () => { if (location.hash === '#ia') iaCarrega(); });
 if (location.hash === '#ia') iaCarrega();
+
+// Telas do dono (vendas, anúncios, cotas, e-mails): abrem aqui mesmo, sem ir ao painel antigo
+const brl = (x, d = 0) => (x || 0).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL', minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (v, t) => t ? Math.round(v / t * 100) : 0;
+const JOR = {anuncio: '#22c58b', site_zap: '#3b82f6', direto: '#22c55e', site: '#7fa6ff'};
+const soDono = (el, msg) => { $(el).innerHTML = `<tbody><tr><td class="vazio">${msg || 'Só o dono vê esta tela.'}</td></tr></tbody>`; };
+const degraus = (passos, topo) => passos.map(([t, v], i) => `<div class="dg"><span>${esc(t)}</span><div class="tr"><i style="width:${Math.max(v ? 2 : 0, v / Math.max(1, topo) * 100)}%"></i></div><b>${num(v)}<small>${i ? pct(v, topo) + '%' : ''}</small></b></div>`).join('');
+const kpi = (rot, v, sub, cls = '') => `<div class="card kpi"><span class="rot">${rot}</span><span class="v din num ${cls}">${v}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+let vdDias = 7, vdTot = null;
+
+async function vendas() {
+  let d;
+  try { d = await api('/api/painel/mb?dias=' + vdDias); } catch (e) { return; }
+  if (d.restrito) { soDono('vd-lista'); return; }
+  const v = d.vendas || {periodo: {}, total: {}, lista: [], valor: 0}, lista = v.lista || [];
+  const aprov = lista.filter(x => x.status === 'aprovada'), valorTudo = aprov.reduce((t, x) => t + (x.valor || 0), 0);
+  vdTot = {valor: valorTudo, n: aprov.length};
+  const T = k => v.total[k] || 0, total = T('Pass') + T('VIP') + T('Ultra'), noPer = ['Pass', 'VIP', 'Ultra'].reduce((t, k) => t + (v.periodo[k] || 0), 0);
+  const nomePer = {1: 'hoje', 7: 'nos últimos 7 dias', 30: 'nos últimos 30 dias', 0: 'desde o início'}[vdDias];
+  $('vd-valor').textContent = brl(valorTudo);
+  $('vd-valor-s').textContent = `${num(aprov.length)} ${aprov.length === 1 ? 'venda aprovada' : 'vendas aprovadas'}`;
+  $('vd-ing').textContent = num(total);
+  $('vd-ing-s').textContent = `de 200 · Pass ${num(T('Pass'))} · VIP ${num(T('VIP'))} · Ultra ${num(T('Ultra'))}/20`;
+  $('vd-per-v').textContent = brl(v.valor || 0);
+  $('vd-per-s').textContent = `${num(noPer)} ${noPer === 1 ? 'ingresso' : 'ingressos'} ${nomePer}`;
+  $('vd-pes').textContent = num(d.pessoas);
+  $('vd-pes-s').textContent = nomePer;
+  const c = d.cliques || {}, comprar = (c.comprar_pass || 0) + (c.comprar_vip || 0) + (c.comprar_ultra || 0), forms = (c.form_franquia || 0) + (c.form_corretor || 0) + (c.form_imersao || 0);
+  $('vd-fn-sub').textContent = nomePer;
+  $('vd-funil').innerHTML = degraus([['Pessoas no site', d.pessoas], ['Clicaram no WhatsApp', c.whatsapp || 0], ['Foram comprar ingresso', comprar], ['Formulários enviados', forms]], d.pessoas);
+  $('vd-funil-txt').innerHTML = `Pass ${num(c.comprar_pass)} · VIP ${num(c.comprar_vip)} · Ultra ${num(c.comprar_ultra)} cliques em comprar. Portal de imóveis: ${num(c.portal)}.`;
+  const x = d.extra;
+  if (x && x.funil) {
+    $('vd-ac').innerHTML = degraus(x.funil, x.funil[0][1]);
+    const [vis, comp, zap] = x.funil.map(f => f[1]);
+    $('vd-ac-txt').innerHTML = `De cada 100 pessoas que viram a página da Academia, <b>${pct(comp, vis)}</b> clicaram em comprar e <b>${pct(zap, vis)}</b> chamaram no WhatsApp. O gargalo é onde a barra mais encolhe.`;
+  }
+  $('vd-n').textContent = num(lista.length) + (lista.length === 1 ? ' venda' : ' vendas') + ' · todas as datas';
+  $('vd-lista').innerHTML = '<thead><tr><th>Quando</th><th>Comprador</th><th>Ingresso</th><th class="n">Valor</th><th>Veio de</th><th>Status</th></tr></thead><tbody>' +
+    (lista.length ? lista.map(x => `<tr><td class="num" style="white-space:nowrap">${data(x.at)}</td><td>${esc(x.nome)}<small>${esc(x.email)}${x.telefone ? ' · +' + esc(x.telefone) : ''}</small></td><td>${esc(x.ingresso)}</td><td class="n">${brl(x.valor, 2)}</td>` +
+      `<td><span class="jor"><i style="background:${JOR[x.tipo] || '#8a8a8a'}"></i>${esc(x.entrada || '–')}</span>${x.desde ? `<small>1ª mensagem ${data(x.desde)}${x.primeira ? ' · “' + esc(x.primeira) + '”' : ''}</small>` : ''}${x.campanha ? `<small>campanha: ${esc(x.campanha)}</small>` : ''}${x.anuncio && x.anuncio.headline ? `<small>anúncio: ${esc(x.anuncio.headline)}</small>` : ''}` +
+      `<small>${x.conversa ? `<button type="button" class="lk" data-acao="abrir" data-id="${esc(x.conversa)}" data-nome="${esc(x.nome)}">Ver a conversa</button>` : ''}${x.area ? `<a class="lk" href="${esc(x.area)}" target="_blank" rel="noopener">Área do participante</a>` : ''}</small></td>` +
+      `<td><span class="st${x.status === 'aprovada' ? ' ok' : x.status === 'perdida' ? ' bad' : ''}">${esc(x.status)}</span></td></tr>`).join('')
+      : '<tr><td colspan="6" class="vazio">Nenhuma venda ainda.</td></tr>') + '</tbody>';
+}
+$('vd-per').addEventListener('click', e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  vdDias = +b.dataset.d; $('vd-per').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); vendas();
+});
+
+async function anuncios() {
+  if (!vdTot) { try { const d = await api('/api/painel/mb?dias=7'); if (!d.restrito) { const a = (d.vendas.lista || []).filter(x => x.status === 'aprovada'); vdTot = {valor: a.reduce((t, x) => t + (x.valor || 0), 0), n: a.length}; } } catch (e) {} }
+  let j;
+  try { const r = await fetch('/api/painel/anuncios', {credentials: 'same-origin'}); j = r.ok ? await r.json() : {ok: false, status: r.status}; } catch (e) { return; }
+  if (!j.ok) {
+    $('ad-conta').innerHTML = $('ad-resumo').innerHTML = $('ad-tab').innerHTML = '';
+    $('ad-txt').innerHTML = j.status === 403 ? 'Só o dono vê esta tela.' : 'Para ver quanto cada campanha gastou e vendeu, o painel precisa da permissão de leitura dos anúncios (<b>ads_read</b>).';
+    return;
+  }
+  const ct = j.conta, baixo = ct && ct.dias_restantes !== null && ct.dias_restantes < 3;
+  $('ad-conta').innerHTML = ct ? kpi('Saldo na Meta', ct.saldo === null ? '–' : brl(ct.saldo, 2), baixo ? 'acaba logo: recarregue' : 'pré-pago', baixo ? 'alerta' : '') +
+    kpi('Verba diária', brl(ct.verba_diaria), 'das campanhas ativas') + kpi('Gasto médio', brl(ct.media_7d), 'por dia, últimos 7 dias') +
+    kpi('Saldo dura', ct.dias_restantes === null ? '–' : '~' + String(ct.dias_restantes).replace('.', ',') + ' dias', 'no ritmo atual') : '';
+  const c = j.campanhas.filter(x => x.gasto > 0 || x.ativa), receita = (vdTot || {}).valor || 0, comp = (vdTot || {}).n || 0, gasto = j.gasto;
+  const desde = j.desde.split('-').reverse().slice(0, 2).join('/');
+  $('ad-periodo').textContent = 'desde ' + desde;
+  $('ad-resumo').innerHTML = kpi('Gasto em anúncios', brl(gasto), 'desde ' + desde) + kpi('Vendas da Academia', brl(receita), num(comp) + ' aprovadas') +
+    kpi('Retorno', gasto ? (receita / gasto).toFixed(2).replace('.', ',') + 'x' : '–', 'vendas ÷ gasto', receita < gasto ? 'alerta' : '') + kpi('Custo por venda', comp ? brl(gasto / comp) : '–', '');
+  const maxG = Math.max(1, ...c.map(x => x.gasto));
+  $('ad-tab').innerHTML = '<thead><tr><th>Campanha</th><th>Status</th><th class="n">Verba/dia</th><th class="n">Gasto</th><th class="n">Conversas</th><th class="n">R$/conversa</th><th class="n">Inícios de compra</th><th class="n">Compras (pixel)</th><th class="n">Leads</th></tr></thead><tbody>' +
+    c.map(x => `<tr><td>${esc(x.nome)}<div class="dg" style="padding:6px 0 0;display:block"><div class="tr" style="height:4px"><i style="width:${x.gasto / maxG * 100}%"></i></div></div></td><td><span class="jor"><i style="background:${x.ativa ? 'var(--ok)' : '#ffffff40'}"></i>${esc(x.status || '–')}</span></td>` +
+      `<td class="n">${x.ativa && x.diaria ? brl(x.diaria) : '–'}</td><td class="n">${brl(x.gasto)}</td><td class="n">${num(x.conversas)}</td><td class="n">${x.conversas ? brl(x.gasto / x.conversas, 2) : '–'}</td><td class="n">${num(x.checkout)}</td><td class="n">${num(x.compras)}</td><td class="n">${num(x.leads)}</td></tr>`).join('') + '</tbody>';
+  const melhor = c.filter(x => x.conversas).sort((a, b) => a.gasto / a.conversas - b.gasto / b.conversas)[0];
+  $('ad-txt').innerHTML = `Desde ${desde} foram <b>${brl(gasto)}</b> em anúncios e <b>${brl(receita)}</b> em vendas da Academia.` +
+    (melhor ? ` A conversa mais barata vem de <b>${esc(melhor.nome)}</b> (${brl(melhor.gasto / melhor.conversas, 2)} por conversa).` : '') +
+    (ct && ct.saldo !== null ? ` Quando o saldo pré-pago zerar, os anúncios param; a recarga é em Cobrança e pagamentos → Adicionar saldo.` : '');
+}
+
+let cotasL = [];
+async function cotas(auto) {
+  if (auto) return;   // não redesenha enquanto alguém digita uma marca
+  try { const r = await fetch('/api/cotas', {credentials: 'same-origin', cache: 'no-store'}); if (!r.ok) return; cotasL = (await r.json()).cotas; desenhaCotas(); } catch (e) {}
+}
+function desenhaCotas() {
+  const rest = cotasL.reduce((t, c) => t + c.restam, 0), tot = cotasL.reduce((t, c) => t + Number(c.total), 0);
+  $('ct-tag').textContent = (tot - rest) + ' de ' + tot + ' vendidas';
+  $('ct-g').innerHTML = cotasL.map(c => `<div class="card cota${c.restam ? '' : ' zerou'}" data-id="${esc(c.id)}"><h3><span>${esc(c.nome)}</span><span>${c.restam ? 'restam ' + c.restam + ' de ' + c.total : 'esgotada'}</span></h3>` +
+    `<div class="tr"><i style="width:${Math.round(c.vendidas / c.total * 100)}%"></i></div>` +
+    `<div class="pat">${(c.patrocinadores || []).map((p, i) => `<span>${esc(p)}<button type="button" data-tira="${i}" aria-label="Tirar ${esc(p)}">×</button></span>`).join('') || 'Nenhuma vendida ainda'}</div>` +
+    (c.restam ? `<form data-add><input placeholder="Marca que fechou" maxlength="60" required aria-label="Marca que fechou"><button class="btn sm pri">Vendida</button></form>` : '') +
+    `<div class="aj">Total <input type="number" min="1" max="50" value="${c.total}" data-campo="total"> Valor R$ <input type="number" min="0" step="1000" value="${c.valor}" data-campo="valor" style="width:110px"></div></div>`).join('') || '<div class="card vazio">Nenhuma cota cadastrada.</div>';
+}
+async function salvaCota(id, corpo) {
+  const r = await fetch('/api/painel/cotas', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.assign({id}, corpo))});
+  if (r.ok) { cotasL = (await r.json()).cotas; desenhaCotas(); } else alert('Não consegui salvar. Entre de novo no painel e tente outra vez.');
+}
+$('ct-g').addEventListener('submit', e => {
+  const f = e.target.closest('form[data-add]'); if (!f) return; e.preventDefault();
+  const c = cotasL.find(x => x.id === f.closest('.cota').dataset.id), nome = f.querySelector('input').value.trim();
+  if (nome) salvaCota(c.id, {patrocinadores: (c.patrocinadores || []).concat([nome])});
+});
+$('ct-g').addEventListener('click', e => {
+  const b = e.target.closest('[data-tira]'); if (!b) return;
+  const c = cotasL.find(x => x.id === b.closest('.cota').dataset.id), p = c.patrocinadores[+b.dataset.tira];
+  if (confirm('Tirar ' + p + ' de ' + c.nome + '?')) salvaCota(c.id, {patrocinadores: c.patrocinadores.filter((_, i) => i !== +b.dataset.tira)});
+});
+$('ct-g').addEventListener('change', e => {
+  const i = e.target.closest('[data-campo]'); if (!i) return;
+  salvaCota(i.closest('.cota').dataset.id, {[i.dataset.campo]: Number(i.value)});
+});
+
+const resumo3 = l => l.map(([t, v]) => `<div class="card kpi" style="background:var(--card2)"><span class="rot">${t}</span><span class="v din num">${num(v || 0)}</span></div>`).join('');
+function desenhaNews(n) {
+  $('nw-tag').textContent = n.ativa ? 'ligada' : 'desligada';
+  $('nw-tag').className = 'tag' + (n.ativa ? ' ok' : '');
+  $('nw-resumo').innerHTML = resumo3([['Compradores com e-mail', n.compradores], ['E-mails enviados', n.edicoes.reduce((a, e) => a + e.enviados, 0)], ['Saíram da lista', n.sairam]]);
+  $('nw-liga').textContent = n.ativa ? 'Pausar a Revista' : 'Ligar a Revista';
+  $('nw-liga').className = 'btn' + (n.ativa ? '' : ' pri');
+  $('nw-liga').dataset.ativa = n.ativa ? '1' : '';
+  const prox = n.edicoes.find(e => !e.passou);
+  $('nw-ritmo').innerHTML = n.ativa ? (prox ? `Próxima edição na segunda, ${prox.data.split('-').reverse().slice(0, 2).join('/')}, às 11h.` : 'Todas as edições já saíram.') : 'Desligada: nenhum e-mail semanal sai até alguém ligar.';
+  $('nw-eds').innerHTML = '<thead><tr><th>Edição</th><th>Data</th><th>Assunto</th><th class="n">Enviados</th><th></th></tr></thead><tbody>' + n.edicoes.map(e =>
+    `<tr><td>${e.n}</td><td class="num">${e.data.split('-').reverse().join('/')}</td><td>${esc(e.assunto)}</td><td class="n">${e.passou || e.enviados ? num(e.enviados) + (e.falhas ? ` <small style="color:var(--bad)">${e.falhas} falharam</small>` : '') : '—'}</td><td><a class="lk" href="/api/painel/newsletter?ed=${e.n}" target="_blank" rel="noopener">Ver o e-mail</a></td></tr>`).join('') + '</tbody>';
+}
+function desenhaEmails(n) {
+  const at = n.edicoes.find(e => e.id === n.ativa);
+  $('em-tag').textContent = at ? 'enviando' : 'parado'; $('em-tag').className = 'tag' + (at ? ' ok' : '');
+  $('em-resumo').innerHTML = resumo3([['E-mails na lista', n.total], ['Enviados', n.edicoes.reduce((a, e) => a + e.enviados, 0)], ['Saíram da lista', n.sairam]]);
+  $('em-eds').innerHTML = '<thead><tr><th>Edição</th><th>Assunto</th><th class="n">Enviados</th><th></th><th></th></tr></thead><tbody>' + n.edicoes.map(e =>
+    `<tr><td>${esc(e.titulo)}</td><td>${esc(e.assunto)}</td><td class="n">${num(e.enviados)}</td><td><a class="lk" href="/api/painel/emails?ver=${e.id}" target="_blank" rel="noopener">Ver o e-mail</a></td>` +
+    `<td class="n"><button type="button" class="btn sm${e.id === n.ativa ? '' : ' pri'}" data-em="${e.id}" data-on="${e.id === n.ativa ? '' : '1'}">${e.id === n.ativa ? 'Pausar' : 'Enviar'}</button></td></tr>`).join('') + '</tbody>';
+  $('em-ritmo').innerHTML = at ? `<b style="color:var(--ok)">Enviando “${esc(at.titulo)}”</b>, até ${num(n.por_dia)} por dia.` : `Nada sendo enviado. Limite: ${num(n.por_dia)} e-mails por dia.`;
+  $('em-eds').querySelectorAll('[data-em]').forEach(b => b.onclick = async () => {
+    const on = !!b.dataset.on;
+    if (on && !confirm(`Enviar esta edição para os ${num(n.total)} e-mails da lista, aos poucos?`)) return;
+    try { desenhaEmails(await api('/api/painel/emails', {edicao: b.dataset.em, ativa: on})); } catch (e) { alert('Não consegui mudar agora. Tente de novo.'); }
+  });
+}
+async function emails() {
+  api('/api/painel/newsletter').then(desenhaNews).catch(() => soDono('nw-eds'));
+  api('/api/painel/emails').then(desenhaEmails).catch(() => soDono('em-eds'));
+}
+$('nw-liga').addEventListener('click', async () => {
+  const ligar = !$('nw-liga').dataset.ativa;
+  if (ligar && !confirm('Ligar a Revista? Toda segunda às 11h a edição da semana vai por e-mail para todos os compradores da Academia.')) return;
+  try { desenhaNews(await api('/api/painel/newsletter', {ativa: ligar})); } catch (e) { alert('Não consegui mudar agora. Tente de novo.'); }
+});
+const DONO = {vendas, anuncios, cotas, emails};
 
 // início: a cada minuto, só com a aba aberta na tela
 vai(location.hash.slice(1) || 'hoje');

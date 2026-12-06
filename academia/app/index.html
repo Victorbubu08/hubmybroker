@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#0C0503;--card:rgba(44,16,8,.72);--line:rgba(255,150,100,.18);--fg:#FFFFFF;--muted:rgba(255,230,218,.7);--accent:#FF5A1F;--label:#FFB38A;--bar:#E8380F;--ok:#4ADE80;
+:root{--bg:#0E0C0B;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.1);--fg:#FFFFFF;--muted:rgba(255,255,255,.66);--accent:#FF5A1F;--label:#E9A07E;--bar:#0E0C0B;--ok:#4ADE80;
   --ease:cubic-bezier(.22,1,.36,1);
   --display:"Anton",Impact,sans-serif;--body:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
   --nav:calc(64px + env(safe-area-inset-bottom))}
@@ -26,11 +26,11 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-
 a{color:var(--accent)}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.98;margin:0}
-h2{font-size:clamp(34px,9.5vw,48px);margin-bottom:14px;color:var(--accent)}
+h2{font-size:clamp(32px,9vw,44px);margin-bottom:14px;color:var(--fg)}
 h3{font-size:26px;margin-bottom:10px}
 .eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--label);margin:0 0 10px}
 .muted{color:var(--muted)}
-.top{position:sticky;top:0;z-index:5;background:var(--bar);color:#fff;padding-top:env(safe-area-inset-top)}
+.top{position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:1px solid var(--line);color:#fff;padding-top:env(safe-area-inset-top)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
 .brand{display:flex;align-items:center;gap:10px;line-height:1}
 .brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.5)}
@@ -43,21 +43,34 @@ h3{font-size:26px;margin-bottom:10px}
 #t-inicio{padding-top:0}
 .blk{padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
 .blk:last-child{border-bottom:0}
-.hero{position:relative;isolation:isolate;margin:0 -16px;padding:56px 16px 28px;text-align:center;overflow:hidden}
+.hero{position:relative;isolation:isolate;margin:0 -16px 8px;padding:44px 16px 24px;text-align:center;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url(/academia/fotos/video-poster.jpg) center 60%/cover no-repeat}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,5,3,.35) 0%,rgba(12,5,3,.55) 35%,rgba(12,5,3,.92) 72%,var(--bg) 100%)}
 .hero .chip{display:inline-block;font-family:var(--mono);color:#fff;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px;
   background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)}
 .hero .chip b{color:var(--accent);font-weight:600}
-.hero h1{font-size:clamp(40px,11vw,66px);line-height:1.02}
+.hero h1{font-size:clamp(34px,9.5vw,54px);line-height:1.04}
 .hero h1 span{color:var(--accent)}
 .hero .lead{margin:16px auto 0}
 .hero .meta{text-align:center}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 12px}
-.count div{background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:16px;padding:14px 4px;text-align:center;backdrop-filter:blur(6px)}
+.count div{background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:16px;padding:14px 4px;text-align:center;backdrop-filter:blur(6px)}
 .count b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(34px,10vw,52px);line-height:1;font-variant-numeric:tabular-nums}
 .count small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .meta{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.topicos{border-top:1px solid var(--line);margin-bottom:24px}
+.tp{border-bottom:1px solid var(--line)}
+.tp summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tp summary::-webkit-details-marker{display:none}
+.tp summary>span{flex:1;min-width:0}
+.tp .ti{display:block;font-family:var(--display);font-size:23px;text-transform:uppercase;line-height:1.05;letter-spacing:.01em}
+.tp summary small{display:block;color:var(--muted);font-size:14px;margin-top:5px}
+.tp summary:after{content:"";flex:none;width:11px;height:11px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg) translateY(-3px);transition:transform .3s var(--ease)}
+.tp[open] summary:after{transform:rotate(-135deg) translateY(-3px)}
+.tp-c{padding:2px 2px 24px}
+.tp-c>p{margin:0 0 12px}
+.tp .dias{margin-bottom:14px}
+.sub-blk{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
 .card p{margin:0 0 10px}
 .card p:last-child{margin-bottom:0}
@@ -65,7 +78,7 @@ h3{font-size:26px;margin-bottom:10px}
 .go:after{content:"→";color:var(--accent);font-size:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.02em;
   text-transform:uppercase;text-decoration:none;border-radius:100px;padding:16px 22px;border:2px solid var(--accent);background:var(--accent);color:#fff;
-  cursor:pointer;min-height:50px;transition:transform .4s var(--ease),background-color .4s var(--ease),color .4s var(--ease);animation:pulse 2.4s ease-in-out infinite}
+  cursor:pointer;min-height:50px;transition:transform .4s var(--ease),background-color .4s var(--ease),color .4s var(--ease)}
 .btn:active{transform:scale(1.03)}
 .btn.ghost{background:transparent;color:var(--accent);border-color:var(--accent);animation:none}
 .btn.ghost:hover{background:var(--accent);color:#fff}
@@ -216,74 +229,75 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
     </div>
   </div>
 
-  <!-- INÍCIO -->
+  <!-- INÍCIO: o essencial em cima; o resto em tópicos que abrem e fecham -->
   <div class="tab" id="t-inicio">
-    <div class="blk hero">
+    <div class="hero">
       <p class="chip"><b>13 e 14 de janeiro</b> · Goiânia</p>
       <h1><span id="nome"></span>, seu lugar está garantido.</h1>
-      <p class="lead">Este é o seu canto da Academia até janeiro: o seu ingresso, tudo sobre os dois dias e uma dica por semana para você chegar no evento já vendendo mais.</p>
+      <p class="lead">Aqui ficam o seu ingresso e tudo o que você precisa saber até o evento.</p>
       <div class="count" aria-live="polite">
         <div><b id="cd">0</b><small>dias</small></div><div><b id="ch">0</b><small>horas</small></div>
         <div><b id="cm">0</b><small>min</small></div><div><b id="cs">0</b><small>seg</small></div>
       </div>
-      <p class="meta">Das 8h às 20h · Flamboyant Hall</p>
     </div>
-    <div class="blk" id="prep-blk">
-      <p class="eyebrow">Sua preparação</p>
-      <h2>Chegue pronto em janeiro</h2>
-      <div class="prep"><div class="ring" id="ring"><b id="ringPct">0%</b></div><div><p class="nivel" id="nivel">Começando</p><p class="muted" id="nivelTx">Cumpra as missões até o evento. Quem chega com meta clara sai da Academia vendendo mais.</p></div></div>
-      <ul class="miss" id="miss"></ul>
-    </div>
-    <div class="blk" id="metas-blk">
-      <p class="eyebrow">Missão do dia</p>
-      <h2>Suas 3 metas para 2027</h2>
-      <p class="muted" style="margin:0">Escreva agora e leve no evento: cada palestra vai ganhar um porquê. Fica salvo só neste celular.</p>
-      <div class="metas" id="metas"></div>
-      <button class="btn ghost sm" id="copiaMetas" type="button">Copiar minhas metas</button>
-    </div>
-    <div class="blk">
-      <p class="eyebrow">Daqui até o evento</p>
-      <h2>O que acontece agora</h2>
-      <ol class="passos" id="passos"></ol>
-    </div>
-    <div class="blk">
-      <a class="card go" data-ir="revista"><span><span class="eyebrow" style="display:block">Revista da Academia</span><b id="revTeaser"></b></span></a>
-      <div class="row" style="margin-top:10px">
-        <a class="btn ghost" data-ir="evento">O dia do evento</a><a class="btn ghost" data-ir="indicar">Chamar um colega</a>
-      </div>
-    </div>
-    <div class="blk">
-      <p class="eyebrow">No palco</p>
-      <h2>Os palestrantes</h2>
-      <div class="speakers" id="speakers"></div>
-      <p class="hint">Arraste para o lado para ver todos</p>
-    </div>
-    <div class="blk">
-      <p class="eyebrow">O local</p>
-      <div class="local">
-        <img src="/academia/fotos/local/shopping-noite.jpg" alt="Flamboyant Shopping à noite" loading="lazy">
-        <div>
-          <h3>Flamboyant Hall</h3>
-          <p>Dentro do Flamboyant Shopping, no Jardim Goiás, em Goiânia. Restaurantes, cafés e praça de alimentação no shopping, hotéis a poucos minutos e o aeroporto perto.</p>
-          <div class="row"><a class="btn ghost" id="mapa" target="_blank" rel="noopener">Abrir no mapa</a><a class="btn ghost" data-ir="evento">Como chegar e onde ficar</a></div>
+
+    <div class="topicos">
+      <details class="tp" id="tp-ingresso">
+        <summary><span><span class="ti">Ingresso, data e local</span><small id="tp-ing-s">13 e 14 de janeiro · Flamboyant Hall</small></span></summary>
+        <div class="tp-c">
+          <div class="dias"><div><strong>13 JAN</strong><span>Quarta<br>8h às 20h</span></div><div><strong>14 JAN</strong><span>Quinta<br>8h às 20h</span></div></div>
+          <p class="muted">Flamboyant Hall, dentro do Flamboyant Shopping, no Jardim Goiás, em Goiânia.</p>
+          <div class="row"><a class="btn" data-ir="ingresso">Ver meu ingresso</a><a class="btn ghost" id="mapa" target="_blank" rel="noopener">Abrir no mapa</a></div>
         </div>
-      </div>
-    </div>
-    <div class="blk">
-      <div class="card">
-        <p class="eyebrow">Ficou com dúvida?</p>
-        <p>Fala com a gente no WhatsApp. Quem responde é a equipe do Ronaldo.</p>
-        <a class="btn full" id="zap" target="_blank" rel="noopener">Falar com a equipe</a>
-      </div>
-    </div>
-    <div class="blk" id="instalar-blk">
-      <div class="card">
-        <p class="eyebrow">Tenha no celular</p>
-        <p><b>iPhone:</b> toque em Compartilhar e depois em "Adicionar à Tela de Início".</p>
-        <p><b>Android:</b> no menu do navegador, toque em "Instalar app" ou "Adicionar à tela inicial".</p>
-        <button class="btn ghost hide" id="instalar" type="button">Instalar agora</button>
-        <button class="btn ghost sm" id="jaInstalei" type="button">Já está na minha tela</button>
-      </div>
+      </details>
+
+      <details class="tp" id="tp-missoes">
+        <summary><span><span class="ti">Missões pré-evento</span><small id="tp-miss-s">6 passos para chegar pronto</small></span></summary>
+        <div class="tp-c">
+          <div class="prep"><div class="ring" id="ring"><b id="ringPct">0%</b></div><div><p class="nivel" id="nivel">Começando</p><p class="muted" id="nivelTx"></p></div></div>
+          <ul class="miss" id="miss"></ul>
+          <div id="metas-blk" class="sub-blk">
+            <p class="eyebrow">Suas 3 metas para 2027</p>
+            <p class="muted" style="margin:0">Escreva agora e leve para o evento. Fica salvo só neste celular.</p>
+            <div class="metas" id="metas"></div>
+            <button class="btn ghost sm" id="copiaMetas" type="button">Copiar minhas metas</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="tp hide" id="tp-grupo">
+        <summary><span><span class="ti">Grupo dos participantes</span><small>os avisos saem lá primeiro</small></span></summary>
+        <div class="tp-c"><p class="muted">O networking já começa antes de janeiro.</p><a class="btn" id="grupo" target="_blank" rel="noopener">Entrar no grupo</a></div>
+      </details>
+
+      <details class="tp">
+        <summary><span><span class="ti">Revista da Academia</span><small id="revTeaser">toda segunda, uma dica nova</small></span></summary>
+        <div class="tp-c"><p class="muted">Toda segunda sai uma edição: uma novidade da Academia e uma dica para aplicar na semana.</p><a class="btn ghost" data-ir="revista">Abrir a revista</a></div>
+      </details>
+
+      <details class="tp">
+        <summary><span><span class="ti">Palestrantes</span><small id="tp-pal-s">quem sobe ao palco</small></span></summary>
+        <div class="tp-c"><div class="speakers" id="speakers"></div><p class="hint">Arraste para o lado para ver todos</p></div>
+      </details>
+
+      <details class="tp">
+        <summary><span><span class="ti">Como chegar e onde ficar</span><small>estacionamento, hotéis e o que levar</small></span></summary>
+        <div class="tp-c"><p class="muted">Restaurantes e cafés no próprio shopping, hotéis a poucos minutos e o aeroporto perto.</p><a class="btn ghost" data-ir="evento">Ver o dia do evento</a></div>
+      </details>
+
+      <details class="tp" id="instalar-blk">
+        <summary><span><span class="ti">Tenha o app no celular</span><small>na tela de início, a um toque</small></span></summary>
+        <div class="tp-c">
+          <p><b>iPhone:</b> toque em Compartilhar e depois em "Adicionar à Tela de Início".</p>
+          <p><b>Android:</b> no menu do navegador, toque em "Instalar app" ou "Adicionar à tela inicial".</p>
+          <div class="row"><button class="btn hide" id="instalar" type="button">Instalar agora</button><button class="btn ghost sm" id="jaInstalei" type="button">Já está na minha tela</button></div>
+        </div>
+      </details>
+
+      <details class="tp">
+        <summary><span><span class="ti">Dúvidas</span><small>quem responde é a equipe do Ronaldo</small></span></summary>
+        <div class="tp-c"><a class="btn" id="zap" target="_blank" rel="noopener">Falar com a equipe no WhatsApp</a></div>
+      </details>
     </div>
   </div>
 
@@ -469,13 +483,14 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
     var n=MISS.filter(function(m){return feitas[m.k]}).length,pct=Math.round(100*n/MISS.length);
     $('ring').style.setProperty('--p',pct);$('ringPct').textContent=pct+'%';
     $('nivel').textContent=pct===100?'Pronto para 2027':pct>=50?'Quase lá':pct>0?'Em preparação':'Começando';
-    $('nivelTx').textContent=pct===100?'Missões cumpridas. Agora é chegar em 13 de janeiro e colocar em prática.':(MISS.length-n)+' '+(MISS.length-n===1?'missão falta':'missões faltam')+' para você chegar pronto. Quem chega com meta clara sai da Academia vendendo mais.';
+    $('nivelTx').textContent=pct===100?'Missões cumpridas. Agora é chegar em 13 de janeiro e colocar em prática.':'Faltam '+(MISS.length-n)+' para você chegar pronto. Quem chega com meta clara sai da Academia vendendo mais.';
+    $('tp-miss-s').textContent=n===MISS.length?'todas feitas':n+' de '+MISS.length+' feitas';
     var ul=$('miss');ul.textContent='';
     MISS.forEach(function(m){
       var li=el('li',feitas[m.k]?'feito':'');li.appendChild(el('span','ic','✓'));
       var tx=el('div','tx');tx.appendChild(el('b',null,m.t));tx.appendChild(el('small',null,m.p));li.appendChild(tx);
       var b=el('button','btn sm ghost',m.b);b.type='button';
-      b.addEventListener('click',function(){if(m.ir)ir(m.ir);else{var alvo=$(m.el);if(alvo)alvo.scrollIntoView({behavior:'smooth',block:'start'})}});
+      b.addEventListener('click',function(){if(m.ir)ir(m.ir);else{var alvo=$(m.el);if(alvo){var dt=alvo.closest('details')||alvo;dt.open=true;alvo.scrollIntoView({behavior:'smooth',block:'start'})}}});
       li.appendChild(b);ul.appendChild(li);
     });
   }
@@ -539,25 +554,10 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
     $('convidar').addEventListener('click',function(){missao('convite')});
     $('convidar').href='https://wa.me/?text='+encodeURIComponent('Vou na Academia de Vendas 27, dias 13 e 14 de janeiro no Flamboyant Hall, em Goiânia. Bora junto? '+d.site);
 
-    // Próximos passos
     var tier=d.ingresso, rapido=(tier==='VIP'||tier==='Ultra');
-    var prox=d.proxima?'Próxima edição: segunda, '+dataBR(d.proxima)+'.':'';
-    var passos=[
-      {ok:true,t:'Ingresso confirmado',p:'Seu ingresso '+tier+' está aqui, com QR Code. É ele que você mostra na entrada.',b:['Ver meu ingresso','#ingresso']},
-      d.grupo?{ok:store('av27_grupo')==='1',t:'Entre no grupo dos participantes',p:'Os avisos do evento saem lá primeiro, e o networking já começa antes de janeiro.',b:['Entrar no grupo',d.grupo,1]}:null,
-      {t:'Toda segunda, uma dica nova',p:'A Revista da Academia traz uma dica para você aplicar na semana. '+prox,b:['Abrir a revista','#revista']},
-      {t:'Deixe tudo pronto',p:'Hospedagem, estacionamento, o que levar e um checklist, tudo na aba Evento.',b:['Ver o dia do evento','#evento']},
-      {t:'13 e 14 de janeiro, 8h',p:'Flamboyant Hall, em Goiânia. '+(rapido?'Seu ingresso tem credenciamento rápido, sem fila.':'Chegue com antecedência para o credenciamento.')}
-    ].filter(Boolean);
-    passos.forEach(function(x,i){
-      var li=el('li',x.ok?'ok':''),n=el('span','n',x.ok?'✓':String(i+1));li.appendChild(n);
-      li.appendChild(el('b',null,x.t));li.appendChild(el('p',null,x.p));
-      if(x.b){var a=el('a','btn sm '+(x.b[2]?'':'ghost'),x.b[0]);a.href=x.b[1];
-        if(x.b[2]){a.target='_blank';a.rel='noopener';a.addEventListener('click',function(){store('av27_grupo','1');li.className='ok';n.textContent='✓'})}
-        else a.addEventListener('click',function(e){e.preventDefault();ir(x.b[1].slice(1))});
-        li.appendChild(a)}
-      $('passos').appendChild(li);
-    });
+    $('tp-ing-s').textContent=tier+' · 13 e 14 de janeiro · Flamboyant Hall';
+    $('tp-pal-s').textContent=d.palestrantes.length+' no palco';
+    if(d.grupo){$('tp-grupo').classList.remove('hide');$('grupo').href=d.grupo}
 
     // O dia do evento
     $('cred').textContent=(d.credenciamento?d.credenciamento+'. ':'O horário de abertura do credenciamento sai aqui e no WhatsApp antes do evento. ')+
@@ -588,7 +588,7 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
     // Revista e dicas
     if(!d.edicoes.length){
       var quando=d.proxima?'na segunda, '+dataBR(d.proxima):'em breve';
-      $('revTeaser').textContent='A primeira edição chega '+quando+'.';
+      $('revTeaser').textContent='a primeira edição chega '+quando;
       $('eds').appendChild(el('div','empty','A primeira edição chega '+quando+'. Toda semana, uma novidade da Academia e uma dica para você aplicar já.'));
     }else{
       var ult=d.edicoes[0];

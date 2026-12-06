@@ -637,7 +637,7 @@ body.restrito .per,body.restrito #foto-zap,body.restrito #foto-msg{display:none}
 
     <section class="tile t-news" id="news-sec">
       <header class="head"><h2>Quem comprou · app e Revista da Academia</h2><span class="tag" id="nw-tag"></span></header>
-      <p class="didatico" style="margin:0 0 14px;border:0;padding:0">Cada comprador recebe no e-mail de boas-vindas o link da <b>área do participante</b> (hubmybroker.com.br/academia/app): um app no celular com o ingresso e o QR Code em PDF, a contagem regressiva, os palestrantes, a revista semanal, as dicas, o checklist e a aba Indicar, com o link de afiliado e peças prontas para compartilhar (inclusive um card “Eu vou” com o nome da pessoa). Toda <b>quinta às 11h</b> sai uma edição da <b>Revista da Academia</b> por e-mail, com uma novidade da Academia e uma dica para aplicar na semana; a mesma edição aparece no app. Só vai a edição da semana (quem compra depois não recebe as antigas) e quem clica em "não quero receber" sai da lista.</p>
+      <p class="didatico" style="margin:0 0 14px;border:0;padding:0">Cada comprador recebe no e-mail de boas-vindas o link da <b>área do participante</b> (hubmybroker.com.br/academia/app): um app no celular com o ingresso e o QR Code em PDF, a contagem regressiva, os palestrantes, a revista semanal, as dicas, o checklist e a aba Indicar, com o link de afiliado e peças prontas para compartilhar (inclusive um card “Eu vou” com o nome da pessoa). Toda <b>segunda às 11h</b> sai uma edição da <b>Revista da Academia</b> por e-mail, com uma novidade da Academia e uma dica para aplicar na semana; a mesma edição aparece no app. Só vai a edição da semana (quem compra depois não recebe as antigas) e quem clica em "não quero receber" sai da lista.</p>
       <div class="mini" id="nw-resumo"></div>
       <div class="base-ctl"><button type="button" class="btn pri" id="nw-liga">Ligar a newsletter</button><p class="sm" id="nw-ritmo"></p></div>
       <div class="scroll"><table id="nw-eds"></table></div>
@@ -1559,13 +1559,13 @@ function desenhaNews(n) {
   $('nw-liga').textContent = n.ativa ? 'Pausar a newsletter' : 'Ligar a newsletter';
   $('nw-liga').dataset.ativa = n.ativa ? '1' : '';
   const prox = n.edicoes.find(e => !e.passou);
-  $('nw-ritmo').innerHTML = n.ativa ? `<b style="color:#3ccf6a">Ligada</b>. ` + (prox ? `Próxima edição na quinta, ${prox.data.split('-').reverse().slice(0, 2).join('/')}, às 11h.` : 'Todas as edições já saíram.') : 'Desligada: nenhum e-mail semanal sai até alguém ligar aqui.';
+  $('nw-ritmo').innerHTML = n.ativa ? `<b style="color:#3ccf6a">Ligada</b>. ` + (prox ? `Próxima edição na segunda, ${prox.data.split('-').reverse().slice(0, 2).join('/')}, às 11h.` : 'Todas as edições já saíram.') : 'Desligada: nenhum e-mail semanal sai até alguém ligar aqui.';
   $('nw-eds').innerHTML = '<thead><tr><th>Edição</th><th>Data</th><th>Assunto</th><th class="n">Enviados</th><th></th></tr></thead><tbody>' + n.edicoes.map(e =>
     `<tr><td>${e.n}</td><td>${e.data.split('-').reverse().join('/')}</td><td>${esc(e.assunto)}</td><td class="n">${e.passou || e.enviados ? num(e.enviados) + (e.falhas ? ` <small style="color:var(--bad)">(${e.falhas} falharam)</small>` : '') : '—'}</td><td><a class="ver-conv" href="/api/painel/newsletter?ed=${e.n}" target="_blank" rel="noopener">Ver o e-mail</a></td></tr>`).join('') + '</tbody>';
 }
 $('nw-liga').addEventListener('click', async () => {
   const ligar = !$('nw-liga').dataset.ativa;
-  if (ligar && !confirm('Ligar a newsletter semanal? Toda quinta às 11h a edição da semana vai por e-mail para todos os compradores da Academia.')) return;
+  if (ligar && !confirm('Ligar a newsletter semanal? Toda segunda às 11h a edição da semana vai por e-mail para todos os compradores da Academia.')) return;
   const r = await fetch('/api/painel/newsletter', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ativa: ligar})});
   if (r.ok) desenhaNews(await r.json());
 });

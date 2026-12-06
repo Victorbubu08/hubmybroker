@@ -296,9 +296,9 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
   <!-- REVISTA -->
   <div class="tab" id="t-revista">
     <div class="blk" style="border:0">
-      <p class="eyebrow">Toda quinta</p>
+      <p class="eyebrow">Toda segunda</p>
       <h2>Revista da Academia</h2>
-      <p class="muted" style="margin:0 0 16px">Uma edição nova toda quinta, até o evento: o que vem por aí na Academia e uma dica para você aplicar na semana.</p>
+      <p class="muted" style="margin:0 0 16px">Uma edição nova toda segunda, até o evento: o que vem por aí na Academia e uma dica para você aplicar na semana.</p>
       <div id="eds"></div>
     </div>
   </div>
@@ -480,11 +480,11 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
 
     // Próximos passos
     var tier=d.ingresso, rapido=(tier==='VIP'||tier==='Ultra');
-    var prox=d.proxima?'Próxima edição: quinta, '+dataBR(d.proxima)+'.':'';
+    var prox=d.proxima?'Próxima edição: segunda, '+dataBR(d.proxima)+'.':'';
     var passos=[
       {ok:true,t:'Ingresso confirmado',p:'Seu ingresso '+tier+' está aqui, com QR Code. É ele que você mostra na entrada.',b:['Ver meu ingresso','#ingresso']},
       d.grupo?{ok:store('av27_grupo')==='1',t:'Entre no grupo dos participantes',p:'Os avisos do evento saem lá primeiro, e o networking já começa antes de janeiro.',b:['Entrar no grupo',d.grupo,1]}:null,
-      {t:'Toda quinta, uma dica nova',p:'A Revista da Academia traz uma dica para você aplicar na semana. '+prox,b:['Abrir a revista','#revista']},
+      {t:'Toda segunda, uma dica nova',p:'A Revista da Academia traz uma dica para você aplicar na semana. '+prox,b:['Abrir a revista','#revista']},
       {t:'Deixe tudo pronto',p:'Hospedagem, estacionamento, o que levar e um checklist, tudo na aba Evento.',b:['Ver o dia do evento','#evento']},
       {t:'13 e 14 de janeiro, 8h',p:'Flamboyant Hall, em Goiânia. '+(rapido?'Seu ingresso tem credenciamento rápido, sem fila.':'Chegue com antecedência para o credenciamento.')}
     ].filter(Boolean);
@@ -526,14 +526,14 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
 
     // Revista e dicas
     if(!d.edicoes.length){
-      var quando=d.proxima?'na quinta, '+dataBR(d.proxima):'em breve';
+      var quando=d.proxima?'na segunda, '+dataBR(d.proxima):'em breve';
       $('revTeaser').textContent='A primeira edição chega '+quando+'.';
       $('eds').appendChild(el('div','empty','A primeira edição chega '+quando+'. Toda semana, uma novidade da Academia e uma dica para você aplicar já.'));
     }else{
       var ult=d.edicoes[0];
       $('revTeaser').textContent='Edição '+ult.n+': '+ult.titulo;
       if(store('av27_lida')!==String(ult.n))$('novo').classList.remove('hide');
-      if(d.proxima)$('eds').appendChild(el('p','hint','Próxima edição: quinta, '+dataBR(d.proxima)));
+      if(d.proxima)$('eds').appendChild(el('p','hint','Próxima edição: segunda, '+dataBR(d.proxima)));
       d.edicoes.forEach(function(e,i){
         var k=el('article','ed');k.appendChild(el('p','dt','Edição '+e.n+' · '+dataBR(e.data)+(i===0?' · nova':'')));
         k.appendChild(el('h3',null,e.titulo));k.appendChild(el('p',null,e.abertura));

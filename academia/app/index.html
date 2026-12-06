@@ -78,6 +78,10 @@ h3{font-size:26px;margin-bottom:10px}
 .tp-c>p{margin:0 0 12px}
 .tp .dias{margin-bottom:14px}
 .local-v{display:block;width:100%;max-width:360px;aspect-ratio:9/16;object-fit:cover;border-radius:16px;margin:0 auto 16px;background:#000}
+.hosp-l{margin:0 0 8px;font-size:16px}.hosp-l b{color:var(--accent)}
+.cupom{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:12px 14px;border:1px dashed var(--accent);border-radius:14px;background:var(--card)}
+.cupom span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cupom b{font-family:var(--mono);font-size:16px;letter-spacing:.06em;flex:1;min-width:0}
 .sub-blk{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
 .card p{margin:0 0 10px}
@@ -290,6 +294,17 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
         <div class="tp-c"><div class="speakers" id="speakers"></div><p class="hint">Arraste para o lado para ver todos</p></div>
       </details>
 
+      <details class="tp" id="tp-hosp">
+        <summary><span><span class="ti">Hospedagem com desconto</span><small>Rede Atlantica · até 25% OFF com o cupom</small></span></summary>
+        <div class="tp-c">
+          <p class="hosp-l"><b>25% OFF</b> no Comfort Suítes Flamboyant, ao lado do evento</p>
+          <p class="hosp-l"><b>20% OFF</b> nos demais hotéis da Rede Atlantica</p>
+          <p class="muted">Para hospedagens de 09 a 16/01/2027. Escolha o hotel, a data e a quantidade de pessoas: o cupom já entra sozinho pelo link.</p>
+          <div class="cupom"><span>Cupom</span><b>ACADEMIADEVENDAS</b><button type="button" class="btn ghost sm" data-copia="ACADEMIADEVENDAS">Copiar</button></div>
+          <a class="btn full" href="https://bio.site/ACADEMIADEVENDAS" target="_blank" rel="noopener">Reservar com desconto</a>
+        </div>
+      </details>
+
       <details class="tp">
         <summary><span><span class="ti">Como chegar e onde ficar</span><small>estacionamento, hotéis e o que levar</small></span></summary>
         <div class="tp-c"><p class="muted">Restaurantes e cafés no próprio shopping, hotéis a poucos minutos e o aeroporto perto.</p><a class="btn ghost" data-ir="evento">Ver o dia do evento</a></div>
@@ -361,7 +376,13 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
         <div class="card"><b>Endereço</b><p>Dentro do Flamboyant Shopping, no Jardim Goiás, em Goiânia. O aeroporto fica perto.</p><a class="btn ghost sm" id="mapa2" target="_blank" rel="noopener">Abrir no mapa</a></div>
         <div class="card"><b>Estacionamento</b><p id="estac"></p></div>
         <div class="card"><b>Comer</b><p id="comer"></p></div>
-        <div class="card"><b>Vem de fora?</b><p>Há hotéis a poucos minutos do shopping. Reserve cedo: janeiro é alta temporada.</p><a class="btn ghost sm" id="hoteis" target="_blank" rel="noopener">Ver hotéis perto</a></div>
+        <div class="card"><b>Vem de fora? Hospedagem com desconto</b>
+          <p class="hosp-l"><b>25% OFF</b> no Comfort Suítes Flamboyant, ao lado do evento</p>
+          <p class="hosp-l"><b>20% OFF</b> nos demais hotéis da Rede Atlantica</p>
+          <p class="muted">Para hospedagens de 09 a 16/01/2027. Escolha o hotel, a data e a quantidade de pessoas: o cupom já entra sozinho pelo link.</p>
+          <div class="cupom"><span>Cupom</span><b>ACADEMIADEVENDAS</b><button type="button" class="btn ghost sm" data-copia="ACADEMIADEVENDAS">Copiar</button></div>
+          <a class="btn full" href="https://bio.site/ACADEMIADEVENDAS" target="_blank" rel="noopener">Reservar com desconto</a>
+          <a class="btn ghost sm" id="hoteis" target="_blank" rel="noopener" style="margin-top:10px">Ver hotéis perto do evento</a></div>
       </div>
     </div>
     <div class="blk">
@@ -486,6 +507,9 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
   }
   tema(store('av27_tema')==='escuro'?'escuro':'claro');
   $('tema').addEventListener('click',function(){tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro')});
+
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-copia]');if(!b)return;
+    var t=b.dataset.copia;try{navigator.clipboard.writeText(t).then(function(){toast('Cupom copiado')},function(){toast('Cupom: '+t)})}catch(err){toast('Cupom: '+t)}});
 
   var MISS=[
     {k:'ingresso',t:'Abra seu ingresso',p:'O QR Code que você mostra na entrada.',b:'Ver',ir:'ingresso'},

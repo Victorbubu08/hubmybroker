@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200..700;1,200..400&family=Playfair+Display:ital,wght@1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: palco preto, texto creme, pêssego só em títulos e ações; cards de foto que passam e abrem */
 :root{
@@ -767,35 +767,7 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
 .btn-xl{padding:22px 42px;font-size:16px}
 </style>
 <style>
-/* João Pessoa Summit: a mesma página da Academia no tom do Digital */
-:root{
-  --bg:#0E1322; --card:rgba(24,31,58,.78); --card-2:rgba(16,22,42,.86); --fg:#F3EEE6; --muted:rgba(243,238,230,.72); --line:rgba(255,122,82,.22);
-  --accent:#E8582C; --accent-deep:#B5361A; --bar:#D9461F; --label:#FFC7AE; --on-accent:#FFF3EA;
-  --tier-1:linear-gradient(160deg,#26305a 0%,#161d35 55%,#0b0f1d 100%);
-  --tier-2:linear-gradient(160deg,#D9461F 0%,#B5361A 55%,#6a1d0c 100%);
-  --tier-3:linear-gradient(160deg,#F3EEE6 0%,#E4DED4 45%,#bdb3a4 100%);
-  --display:"Montserrat",system-ui,Arial,sans-serif;
-  --body:"Montserrat",system-ui,Arial,sans-serif;
-  --mono:"Montserrat",system-ui,Arial,sans-serif;
-  --serif:"Playfair Display",Georgia,serif;
-}
-h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:1.02}
-.title{color:var(--fg)}
-.title .muted,.t44 b,.closing h2 em,.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:600;letter-spacing:-.01em;color:var(--accent);opacity:1}
-.eyebrow{font-weight:500;letter-spacing:.3em}
-.btn{font-weight:600;letter-spacing:.16em;font-size:12.5px}
-.hero::after{background:linear-gradient(180deg,rgba(14,19,34,.35) 0%,rgba(14,19,34,.2) 25%,rgba(14,19,34,.6) 52%,rgba(14,19,34,.92) 78%,#0E1322 100%)}
-.hero > img{object-position:center 45%}
-.hero h1{font-weight:200!important;letter-spacing:-.035em!important}
-.hero h1 .w:nth-last-child(-n+2) span{font-family:var(--serif);font-style:italic;font-weight:600;color:#FFC7AE}
-.logo b{font-family:var(--body);font-weight:300;letter-spacing:.04em}
-.logo b span{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--accent)}
-.t44 span{font-weight:200}
-.pilar b,.dor h3,.fit-c h3,.tier h3,.vs-txt .title{font-weight:300}
-.tier h3{letter-spacing:.04em}
-.pa-logo{font-family:var(--serif);font-style:italic;font-weight:600}
-.pa-ev b{font-family:var(--serif);font-style:italic;font-weight:600}
-.prova-n strong{font-weight:200}
+/* João Pessoa Summit: a página da Academia com o destino João Pessoa */
 .jp-galeria{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:10px;margin-top:clamp(32px,4vw,48px)}
 .jp-galeria figure{margin:0;position:relative;overflow:hidden;border-radius:22px}
 .jp-galeria figure:first-child{grid-row:1/3}
@@ -803,34 +775,13 @@ h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:
 .jp-galeria figure:hover img{transform:scale(1.05)}
 .jp-galeria figcaption{position:absolute;left:16px;bottom:14px;right:16px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 @media (max-width:860px){.jp-galeria{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}.jp-galeria figure:first-child{grid-column:1/-1;grid-row:auto}}
-.mono3d{display:none!important}
 
-/* ---- seções claras no tom do Digital (papel) ---- */
-#dores,#autoridade,#duvidas{background:#ECE7E0}
-#para-quem,#local{background:#E4DED4}
-#dores,#autoridade,#duvidas,#para-quem,#local{--fg:#1D2547;--muted:#555B74;--card:#F7F3EE;--card-2:#FFFFFF;--line:rgba(29,37,71,.12);--label:#C23A17;--accent:#C23A17;color:#1D2547}
-#dores .sub,#autoridade .sub,#para-quem .sub,#local .sub{color:#555B74;opacity:1}
-#dores .dor,#para-quem .fit-c,#autoridade .prova-n > div,#duvidas details{background:#F7F3EE!important;box-shadow:0 1px 0 rgba(29,37,71,.06),0 24px 50px -30px rgba(29,37,71,.35)!important;border-color:rgba(29,37,71,.1)!important;color:#1D2547}
-#dores .dor p,#dores .dor .quem small,#duvidas details p,#para-quem li,#autoridade .prova-n span{color:#555B74!important;opacity:1!important}
-#dores .dor .n,#autoridade .prova-n strong{color:#C23A17!important}
-#dores .dor .quem{color:#1D2547;border-color:rgba(29,37,71,.12)!important}
-#para-quem .fit-c.yes{background:linear-gradient(150deg,#D9461F,#B5361A)!important;color:#FFF3EA}
-#para-quem .fit-c.yes li{color:#FFE4D6!important}
-#para-quem .fit-c.yes h3{color:#FFF3EA}
-#para-quem .fit-q a,#local .vs-addr{color:#C23A17}
-#local .venue-perks b{color:#1D2547}#local .venue-perks span{color:#555B74}
-#local .btn-line,#duvidas .btn-line{color:#1D2547;border-color:#1D2547}
-#duvidas summary{color:#1D2547}
-.tilt .glare{mix-blend-mode:soft-light}
-/* ---- palestrantes e ingressos: noite com brilho terra ---- */
-#palestrantes,#ingressos{background:radial-gradient(60% 50% at 50% 0%,rgba(217,70,31,.28),transparent 70%),#0E1322}
 /* ---- ingressos em 3D ---- */
 #ingressos .pgrid{perspective:1600px;gap:30px;margin-top:60px;padding:20px 0 40px}
 #ingressos .tier{overflow:visible;transform-style:preserve-3d;will-change:transform;animation:jp-flutua 7s ease-in-out infinite;
   box-shadow:0 50px 70px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08) inset;--ry:14deg}
 #ingressos .tier::before{border-radius:inherit}
-#ingressos .tier.t2{--ry:0deg;animation-delay:-2.3s;box-shadow:0 60px 90px -40px rgba(217,70,31,.75),0 0 0 1px rgba(255,199,174,.25) inset}
-#ingressos .tier.t3{--ry:-14deg;animation-delay:-4.6s;color:#1D2547}
+#ingressos .tier.t2{--ry:0deg;animation-delay:-2.3s;box-shadow:0 60px 90px -40px rgba(255,90,31,.7),0 0 0 1px rgba(255,179,138,.25) inset}
 #ingressos .tier h3{transform:translateZ(70px)}
 #ingressos .tier .kicker,#ingressos .tier .take{transform:translateZ(45px)}
 #ingressos .tier .hl{transform:translateZ(30px)}
@@ -842,10 +793,6 @@ h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:
 @media (max-width:900px){#ingressos .tier{--ry:0deg!important;animation-name:jp-flutua-m}
   @keyframes jp-flutua-m{0%,100%{transform:rotateX(8deg) translateY(0)}50%{transform:rotateX(3deg) translateY(-10px)}}}
 @media (prefers-reduced-motion:reduce){#ingressos .tier{animation:none;transform:none}}
-.t44 span{font-style:normal!important;text-transform:none!important;font-weight:200!important;letter-spacing:-.03em!important}
-.t44 b{text-transform:none!important;font-family:var(--serif)!important;font-style:italic!important;font-weight:600!important;letter-spacing:-.01em!important}
-.pilar b{text-transform:none!important;font-weight:400!important;font-size:clamp(18px,1.6vw,22px)!important;line-height:1.2!important;letter-spacing:-.01em!important}
-.pilar span{font-weight:200}
 
 .jp-agenda{margin-top:clamp(48px,6vw,80px)}
 .jp-agenda ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -853,8 +800,9 @@ h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:
 .jp-agenda time{font-weight:200;font-size:34px;letter-spacing:-.02em;color:var(--accent);line-height:1}
 .jp-agenda b{font-weight:500;font-size:18px}
 .jp-agenda span{color:var(--muted);font-size:14.5px;line-height:1.45}
-.jp-agenda li.sol{background:linear-gradient(150deg,#D9461F,#B5361A);box-shadow:none}
-.jp-agenda li.sol time,.jp-agenda li.sol span{color:#FFE4D6}
+.jp-agenda li.sol{background:linear-gradient(150deg,var(--accent),var(--accent-deep));box-shadow:none}
+.jp-agenda li.sol time,.jp-agenda li.sol span{color:#fff}
+.jp-agenda time{font-family:var(--display);font-weight:400}
 @media (max-width:860px){.jp-agenda ol{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.jp-agenda ol{grid-template-columns:1fr}}
 .jp-prova-foto{width:100%;max-width:520px;aspect-ratio:4/5;object-fit:cover;border-radius:22px;justify-self:end}
@@ -929,7 +877,7 @@ h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:
       <div class="dores dores5">
         <article class="dor tilt"><span class="n">01</span><h3>Lançamento que não gira</h3><p>Produto, preço e posicionamento para o comprador que chega ao Nordeste agora.</p><div class="quem">Victor Albuquerque<small>O novo luxo é viver bem</small></div></article>
         <article class="dor tilt"><span class="n">02</span><h3>Cliente que pede desconto</h3><p>Construir valor antes do pedido de desconto e conduzir a conversa até a assinatura.</p><div class="quem">Leandro Batista<small>Negociação</small></div></article>
-        <article class="dor tilt"><span class="n">03</span><h3>Venda que trava no crédito</h3><p>Usar o Minha Casa, Minha Vida a favor, da oportunidade ao fechamento.</p><div class="quem">Colete Consultoria<small>Minha Casa, Minha Vida</small></div></article>
+        <article class="dor tilt"><span class="n">03</span><h3>Venda que trava no crédito</h3><p>Usar o Minha Casa, Minha Vida a favor, da oportunidade ao fechamento.</p><div class="quem">Palco do Summit<small>Crédito e financiamento</small></div></article>
         <article class="dor tilt"><span class="n">04</span><h3>Mercado que mudou</h3><p>Os indicadores que mostram para onde o mercado vai e como chegar antes.</p><div class="quem">Ronaldo Dantas<small>Evolua ou Morra</small></div></article>
         <article class="dor tilt"><span class="n">05</span><h3>Time que não bate meta</h3><p>A disciplina e os rituais que transformam esforço em resultado todo mês.</p><div class="quem">Raphael Rios<small>Alta performance não é acaso</small></div></article>
       </div>
@@ -983,7 +931,7 @@ h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:
       </div>
       <div class="rail-wrap">
         <button class="nav-btn rail-b rail-prev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <div class="rail" id="rail"><a class="pa po" href="https://www.instagram.com/ronaldodantasjr/" target="_blank" rel="noopener" aria-label="Ronaldo Dantas, no palco do João Pessoa Summit: Evolua ou Morra"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Ronaldo Dantas</b></div><div class="po-r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Siga no<br>Instagram</span><small>@ronaldodantasjr</small></div></div><div class="po-ph"><img src="../academia/fotos/2027/ronaldo.webp" alt="" decoding="async" data-face="0.507,0.230,0.321,0.239"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">Evolua ou Morra:<small>o futuro sob a perspectiva de 5 indicadores</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a><a class="pa po" href="https://www.instagram.com/victor_mbi/" target="_blank" rel="noopener" aria-label="Victor Albuquerque, no palco do João Pessoa Summit: O novo luxo é viver bem"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Victor Albuquerque</b></div><div class="po-r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Siga no<br>Instagram</span><small>@victor_mbi</small></div></div><div class="po-ph"><img src="../academia/fotos/2027/victor.webp" alt="" decoding="async" data-face="0.500,0.325,0.447,0.345"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">O novo luxo é viver bem:<small>a revolução wellness no mercado imobiliário</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a><a class="pa po" href="https://www.instagram.com/oleandro.batista/" target="_blank" rel="noopener" aria-label="Leandro Batista, no palco do João Pessoa Summit: Negociação"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Leandro Batista</b></div><div class="po-r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Siga no<br>Instagram</span><small>@oleandro.batista</small></div></div><div class="po-ph"><img src="../academia/fotos/2027/leandro.webp" alt="" decoding="async" data-face="0.483,0.257,0.331,0.232"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">Negociação:<small>construa valor antes de ouvir o pedido de desconto</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a><a class="pa po" href="https://www.instagram.com/raphasrios/" target="_blank" rel="noopener" aria-label="Raphael Rios, no palco do João Pessoa Summit: Alta performance não é acaso"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Raphael Rios</b></div><div class="po-r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Siga no<br>Instagram</span><small>@raphasrios</small></div></div><div class="po-ph"><img src="../academia/fotos/2027/raphael.webp" alt="" decoding="async" data-face="0.345,0.308,0.406,0.326"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">Alta performance não é acaso:<small>a disciplina por trás dos grandes resultados</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a><a class="pa po" href="https://www.instagram.com/coleteconsultoria/" target="_blank" rel="noopener" aria-label="Colete Consultoria, no palco do João Pessoa Summit: Minha Casa, Minha Vida"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Colete Consultoria</b></div><div class="po-r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Siga no<br>Instagram</span><small>@coleteconsultoria</small></div></div><div class="po-ph"><img src="../academia/fotos/2027/coletes.webp" alt="" decoding="async" data-face="0.490,0.313,0.436,0.135"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">Minha Casa, Minha Vida:<small>da oportunidade ao fechamento</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a></div>
+        <div class="rail" id="rail"><a class="pa po" href="https://www.instagram.com/ronaldodantasjr/" target="_blank" rel="noopener" aria-label="Ronaldo Dantas, no palco do João Pessoa Summit: Evolua ou Morra"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Ronaldo Dantas</b></div><div class="po-r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Siga no<br>Instagram</span><small>@ronaldodantasjr</small></div></div><div class="po-ph"><img src="../academia/fotos/2027/ronaldo.webp" alt="" decoding="async" data-face="0.507,0.230,0.321,0.239"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">Evolua ou Morra:<small>o futuro sob a perspectiva de 5 indicadores</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a><a class="pa po" href="https://www.instagram.com/victor_mbi/" target="_blank" rel="noopener" aria-label="Victor Albuquerque, no palco do João Pessoa Summit: O novo luxo é viver bem"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Victor Albuquerque</b></div><div class="po-r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Siga no<br>Instagram</span><small>@victor_mbi</small></div></div><div class="po-ph"><img src="../academia/fotos/2027/victor.webp" alt="" decoding="async" data-face="0.500,0.325,0.447,0.345"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">O novo luxo é viver bem:<small>a revolução wellness no mercado imobiliário</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a><a class="pa po" href="https://www.instagram.com/oleandro.batista/" target="_blank" rel="noopener" aria-label="Leandro Batista, no palco do João Pessoa Summit: Negociação"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Leandro Batista</b></div><div class="po-r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Siga no<br>Instagram</span><small>@oleandro.batista</small></div></div><div class="po-ph"><img src="../academia/fotos/2027/leandro.webp" alt="" decoding="async" data-face="0.483,0.257,0.331,0.232"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">Negociação:<small>construa valor antes de ouvir o pedido de desconto</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a><a class="pa po" href="https://www.instagram.com/raphasrios/" target="_blank" rel="noopener" aria-label="Raphael Rios, no palco do João Pessoa Summit: Alta performance não é acaso"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Raphael Rios</b></div><div class="po-r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Siga no<br>Instagram</span><small>@raphasrios</small></div></div><div class="po-ph"><img src="../academia/fotos/2027/raphael.webp" alt="" decoding="async" data-face="0.345,0.308,0.406,0.326"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">Alta performance não é acaso:<small>a disciplina por trás dos grandes resultados</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a><a class="pa po" href="#ingressos" aria-label="Ricelly Lacerda, CEO, Bloco Construtora, no palco do João Pessoa Summit"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Ricelly Lacerda</b></div><div class="po-r"><span>CEO</span><small>Bloco Construtora</small></div></div><div class="po-ph"><img src="fotos/ricelly.webp" alt="" decoding="async" data-face="0.490,0.280,0.300,0.300"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">Tema em breve:<small>CEO · Bloco Construtora</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a><a class="pa po" href="#ingressos" aria-label="Leonardo Pires, Sócio, My Broker João Pessoa, no palco do João Pessoa Summit"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Leonardo Pires</b></div><div class="po-r"><span>Sócio</span><small>My Broker João Pessoa</small></div></div><div class="po-ph"><img src="fotos/leonardo.webp" alt="" decoding="async" data-face="0.360,0.310,0.300,0.300"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">Tema em breve:<small>Sócio · My Broker João Pessoa</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a><a class="pa po" href="#ingressos" aria-label="Clovis Reis, Sócio, Grupo My Broker, no palco do João Pessoa Summit"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Clovis Reis</b></div><div class="po-r"><span>Sócio</span><small>Grupo My Broker</small></div></div><div class="po-ph"><img src="fotos/clovis.webp" alt="" decoding="async" data-face="0.530,0.380,0.300,0.300"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">Tema em breve:<small>Sócio · Grupo My Broker</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a><a class="pa po" href="#ingressos" aria-label="Matheus Percussor, Sócio, Grupo My Broker, no palco do João Pessoa Summit"><div class="pa-glass"><div class="po-panel"><div class="po-l"><span class="pa-ok"><i></i>No palco<br>do Summit</span><b>Matheus Percussor</b></div><div class="po-r"><span>Sócio</span><small>Grupo My Broker</small></div></div><div class="po-ph"><img src="fotos/matheus.webp" alt="" decoding="async" data-face="0.500,0.330,0.300,0.300"></div><span class="pa-k">Tema da <b>palestra</b></span><p class="pa-t">Tema em breve:<small>Sócio · Grupo My Broker</small></p></div><div class="pa-foot"><span class="pa-logo">JP<small>João Pessoa<br>Summit<br><i>1ª edição</i></small></span><span class="pa-d">27<small>ABR</small></span><span class="pa-ev">ONDE O SOL<b>nasce</b></span></div></a></div>
         <button class="nav-btn rail-b rail-next" type="button" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
       </div>
       <p class="sp-more">Novos nomes do Nordeste e do Brasil serão anunciados até o evento.</p>
@@ -991,7 +939,7 @@ h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:
     <div class="wrap">
       <div class="temas8">
         <p class="eyebrow">O que vai ser falado no palco</p>
-        <ol><li><span class="n">01</span><b>Evolua ou Morra: os indicadores que mostram para onde o mercado vai</b><small>Ronaldo Dantas</small></li><li><span class="n">02</span><b>Negociação: construa valor antes de ouvir o pedido de desconto</b><small>Leandro Batista</small></li><li><span class="n">03</span><b>O novo luxo é viver bem: como vender o estilo de vida do litoral</b><small>Victor Albuquerque</small></li><li><span class="n">04</span><b>Alta performance não é acaso: a disciplina por trás dos grandes resultados</b><small>Raphael Rios</small></li><li><span class="n">05</span><b>Minha Casa, Minha Vida: da oportunidade ao fechamento</b><small>Colete Consultoria</small></li><li><span class="n">06</span><b>Vender para quem vem de fora: o comprador de outros estados e o investidor</b></li><li><span class="n">07</span><b>Lançamento que gira: do pré-lançamento à última unidade</b></li><li><span class="n">08</span><b>Time que bate meta: rituais, metas e remuneração do comercial</b></li></ol>
+        <ol><li><span class="n">01</span><b>Evolua ou Morra: os indicadores que mostram para onde o mercado vai</b><small>Ronaldo Dantas</small></li><li><span class="n">02</span><b>Negociação: construa valor antes de ouvir o pedido de desconto</b><small>Leandro Batista</small></li><li><span class="n">03</span><b>O novo luxo é viver bem: como vender o estilo de vida do litoral</b><small>Victor Albuquerque</small></li><li><span class="n">04</span><b>Alta performance não é acaso: a disciplina por trás dos grandes resultados</b><small>Raphael Rios</small></li><li><span class="n">05</span><b>Minha Casa, Minha Vida: da oportunidade ao fechamento</b></li><li><span class="n">06</span><b>Vender para quem vem de fora: o comprador de outros estados e o investidor</b></li><li><span class="n">07</span><b>Lançamento que gira: do pré-lançamento à última unidade</b></li><li><span class="n">08</span><b>Time que bate meta: rituais, metas e remuneração do comercial</b></li></ol>
       </div>
       <div class="jp-agenda">
         <p class="eyebrow">27 de abril · como é o dia</p>
@@ -1192,7 +1140,6 @@ h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:
   function dm(d){return d.slice(8,10)+"/"+d.slice(5,7)}
   var people=[
     {name:"Ronaldo Dantas",role:"CEO · My Broker",img:"../academia/fotos/2027/ronaldo.webp"},
-    {name:"Colete Consultoria",ig:"coleteconsultoria",role:"Minha Casa, Minha Vida",img:"../academia/fotos/2027/coletes.webp",full:true},
     {name:"Raphael Rios",role:"Confirmado 2027",img:"../academia/fotos/2027/raphael.webp"},
     {name:"Leandro Batista",role:"Confirmado 2027",img:"../academia/fotos/2027/leandro.webp"},
     {name:"Victor Albuquerque",ig:"victor_mbi",role:"Confirmado 2027",img:"../academia/fotos/2027/victor.webp"}
@@ -1268,7 +1215,7 @@ h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:
 
   /* 3D do "27": 10 camadas; o mouse só inclina (CSS faz o balanço) */
   var m3=document.getElementById("m3"),m3t=document.getElementById("m3t"),L=10,h3="";
-  for(var i=0;i<L;i++){h3+='<span style="--z:'+(-i*6)+';--k:'+((L-i)/L).toFixed(2)+'"'+(i===0?' class="face"':'')+'>JP</span>'}
+  for(var i=0;i<L;i++){h3+='<span style="--z:'+(-i*6)+';--k:'+((L-i)/L).toFixed(2)+'"'+(i===0?' class="face"':'')+'>27</span>'}
   m3.innerHTML=h3;
   var hero=document.querySelector(".hero");
   if(reduce){m3.style.animation="none"}
@@ -1316,6 +1263,6 @@ h1,h2,h3{font-weight:200;text-transform:none;letter-spacing:-.025em;line-height:
 })();
 </script>
 
-<script src="../assets/rastreio.js?v=4" defer></script>
+<script src="../assets/rastreio.js?v=3" defer></script>
 </body>
 </html>

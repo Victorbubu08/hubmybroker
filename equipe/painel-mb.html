@@ -1536,7 +1536,10 @@ function desenhaBase(b) {
     (b.ativo ? `<b style="color:#3ccf6a">Enviando</b>: até ${b.por_hora} por hora e ${b.por_dia} por dia, das 9h às 20h. ` : 'Parado. ') + (s.pendente ? `A fila atual termina em cerca de ${dias} ${dias === 1 ? 'dia' : 'dias'}.` : '');
   $('bs-listas').innerHTML = b.listas.length ? '<thead><tr><th>Lista</th><th class="n">Contatos</th><th class="n">Convidados</th><th class="n">Responderam</th></tr></thead><tbody>' + b.listas.map(l => `<tr><td>${esc(l.lista)}</td><td class="n">${num(l.total)}</td><td class="n">${num(l.enviado)}</td><td class="n">${num(l.respondeu)}</td></tr>`).join('') + '</tbody>' : '';
   $('bs-resp').innerHTML = b.respostas.length ? '<thead><tr><th>Pessoa</th><th>Origem</th><th>Respondeu</th><th></th></tr></thead><tbody>' + b.respostas.map(x => `<tr><td>${esc(x.nome || x.numero)}<br><small>+${esc(x.numero)}</small></td><td>${esc(x.origem || x.lista)}</td><td class="motivos">“${esc(x.resposta)}”<br>${data(x.at)}</td><td><button type="button" class="ver-conv abre-b" data-id="${esc(x.numero)}" data-nome="${esc(x.nome)}">Ver a conversa</button></td></tr>`).join('') + '</tbody>' : '<tbody><tr><td class="empty">Ninguém respondeu ainda.</td></tr></tbody>';
-  document.querySelectorAll('.abre-b').forEach(x => x.onclick = () => { abrir(x.dataset.id, x.dataset.nome); document.querySelector('.t-conv')?.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  // the sheet keeps the number with the 9 (5561 9 9451...), WhatsApp keeps the conversation without it (556194...): try both
+  const convDe = n => { n = String(n || '').replace(/\D/g, ''); const alt = n.length === 13 ? n.slice(0, 4) + n.slice(5) : n.length === 12 ? n.slice(0, 4) + '9' + n.slice(4) : n;
+    return (convTodas.find(c => c.id === n) || convTodas.find(c => c.id === alt) || {}).id || (n.length === 13 ? alt : n); };
+  document.querySelectorAll('.abre-b').forEach(x => x.onclick = () => { abrir(convDe(x.dataset.id), x.dataset.nome); document.querySelector('.t-conv')?.scrollIntoView({behavior: 'smooth', block: 'start'}); });
 }
 $('bs-liga').addEventListener('click', async () => {
   const ligar = !$('bs-liga').dataset.ativo;

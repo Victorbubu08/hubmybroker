@@ -281,8 +281,8 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
       </details>
 
       <details class="tp">
-        <summary><span><span class="ti">Revista da Academia</span><small id="revTeaser">toda segunda, uma dica nova</small></span></summary>
-        <div class="tp-c"><p class="muted">Toda segunda sai uma edição: uma novidade da Academia e uma dica para aplicar na semana.</p><a class="btn ghost" data-ir="revista">Abrir a revista</a></div>
+        <summary><span><span class="ti">Revista da Academia</span><small id="revTeaser">toda terça e sexta, uma dica nova</small></span></summary>
+        <div class="tp-c"><p class="muted">Toda terça e sexta sai uma edição: uma novidade da Academia e uma dica para aplicar na semana.</p><a class="btn ghost" data-ir="revista">Abrir a revista</a></div>
       </details>
 
       <details class="tp">
@@ -336,9 +336,9 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
   <!-- REVISTA -->
   <div class="tab" id="t-revista">
     <div class="blk" style="border:0">
-      <p class="eyebrow">Toda segunda</p>
+      <p class="eyebrow">Toda terça e sexta</p>
       <h2>Revista da Academia</h2>
-      <p class="muted" style="margin:0 0 16px">Uma edição nova toda segunda, até o evento: o que vem por aí na Academia e uma dica para você aplicar na semana.</p>
+      <p class="muted" style="margin:0 0 16px">Uma edição nova toda terça e sexta, até o evento: o que vem por aí na Academia e uma dica para você aplicar na semana.</p>
       <div id="eds"></div>
     </div>
   </div>
@@ -455,6 +455,7 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
   document.querySelectorAll('.nav button').forEach(function(b){b.addEventListener('click',function(){ir(b.dataset.tab)})});
   document.querySelectorAll('[data-ir]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();ir(a.dataset.ir)})});
 
+  function diaBR(iso){var p=iso.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]).getDay();return ['no domingo','na segunda','na terça','na quarta','na quinta','na sexta','no sábado'][d]}
   function dataBR(iso){var p=iso.split('-');return p[2]+'/'+p[1]}
 
   async function compartilhar(url,nome){
@@ -608,14 +609,14 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
 
     // Revista e dicas
     if(!d.edicoes.length){
-      var quando=d.proxima?'na segunda, '+dataBR(d.proxima):'em breve';
+      var quando=d.proxima?diaBR(d.proxima)+', '+dataBR(d.proxima):'em breve';
       $('revTeaser').textContent='a primeira edição chega '+quando;
       $('eds').appendChild(el('div','empty','A primeira edição chega '+quando+'. Toda semana, uma novidade da Academia e uma dica para você aplicar já.'));
     }else{
       var ult=d.edicoes[0];
       $('revTeaser').textContent='Edição '+ult.n+': '+ult.titulo;
       if(store('av27_lida')!==String(ult.n))$('novo').classList.remove('hide');
-      if(d.proxima)$('eds').appendChild(el('p','hint','Próxima edição: segunda, '+dataBR(d.proxima)));
+      if(d.proxima)$('eds').appendChild(el('p','hint','Próxima edição: '+diaBR(d.proxima).replace(/^n[ao] /,'')+', '+dataBR(d.proxima)));
       d.edicoes.forEach(function(e,i){
         var k=el('article','ed');k.appendChild(el('p','dt','Edição '+e.n+' · '+dataBR(e.data)+(i===0?' · nova':'')));
         k.appendChild(el('h3',null,e.titulo));k.appendChild(el('p',null,e.abertura));

@@ -34,6 +34,19 @@ a{color:inherit;text-decoration:none}
 :focus{outline:none}:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 .hide{display:none!important}
+/* IA Ronaldo: treinamento, base e vendedoras */
+.ia-card{padding:18px 20px}
+.ia-sub{font-size:12.5px;color:var(--mfg);line-height:1.5;margin-bottom:12px}
+.ia-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ia-tabs button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#06130e;font-weight:600}
+#ia-texto{width:100%;min-height:52vh;background:var(--card2);color:var(--fg);border:1px solid var(--line);padding:14px;font:12.5px/1.55 ui-monospace,Menlo,monospace;resize:vertical}
+#ia-nums{width:100%;background:var(--card2);border:1px solid var(--line);padding:10px 12px;font-size:13px}
+.ia-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ia-msg{font-size:12.5px;color:var(--mfg)}
+.ia-hist{list-style:none;font-size:12.5px;color:var(--mfg)}
+.ia-hist li{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.ia-hist li:last-child{border-bottom:0}.ia-hist li button{margin-left:auto}
+
 
 /* estrutura: menu à esquerda, conteúdo à direita */
 .app{display:grid;grid-template-columns:var(--sidew) 1fr;height:100vh;height:100dvh}
@@ -347,7 +360,22 @@ select.sel{background:var(--card2);border:1px solid var(--line);padding:6px 28px
       </section>
 
       <section class="view" id="v-ia">
-        <div class="card ponte"><span class="rot">Em breve aqui</span><h2>Treinamento da IA e vendedoras</h2><p>Nesta versão, o treinamento do Ronaldo, a base de conhecimento e quem recebe os leads continuam no painel antigo. Tudo que você salvar lá vale para os dois.</p><a class="btn pri" href="/equipe/painel-mb-antigo.html#ia-sec">Abrir no painel antigo</a></div>
+        <div class="sec-h"><h2>Treinamento da IA e vendedoras</h2><span class="tag" id="ia-tag"></span></div>
+        <div class="card ia-card">
+          <p class="ia-sub">O que você salvar aqui vale para as próximas respostas do Ronaldo no WhatsApp (em até 1 minuto). Cada salvamento guarda a versão anterior no histórico, para desfazer.</p>
+          <div class="chips ia-tabs" role="group" aria-label="O que editar">
+            <button type="button" data-ia="treinamento" aria-pressed="true">Regras de venda</button>
+            <button type="button" data-ia="conhecimento" aria-pressed="false">Base de conhecimento</button>
+            <button type="button" data-ia="vendedoras" aria-pressed="false">Quem recebe os leads</button>
+          </div>
+          <p class="ia-sub" id="ia-ajuda"></p>
+          <textarea id="ia-texto" spellcheck="false" aria-label="Texto"></textarea>
+          <input id="ia-nums" class="hide" type="text" inputmode="tel" placeholder="62 98221-3799, 62 9xxxx-xxxx" aria-label="Números">
+          <div class="ia-acts"><button type="button" class="btn pri" id="ia-salvar">Salvar</button><button type="button" class="btn" id="ia-padrao">Voltar ao padrão</button><span class="ia-msg" id="ia-msg" role="status"></span></div>
+        </div>
+        <div class="sec-h" style="margin-top:22px"><h2>Histórico de mudanças</h2></div>
+        <div class="card"><ul class="ia-hist" id="ia-hist"></ul></div>
+        <div class="card vazio hide" id="ia-sem">Só o dono e os gestores editam o treinamento da IA.</div>
       </section>
     </main>
   </div>
@@ -725,6 +753,50 @@ function abreLeadDoLink() {
   history.replaceState(null, '', location.pathname + '#conversas');
   abreConversa(id, c ? (c.nome || c.numero) : '+' + id);
 }
+
+
+// IA Ronaldo: treinamento, base e vendedoras (/api/painel/ia; 403 para quem não é dono nem gestor)
+let iaD = null, iaAba = 'treinamento', iaPedido = false;
+const IA_AJUDA = {
+  treinamento: 'Como o Ronaldo conversa e vende: tom, roteiro, objeções, quando chamar a equipe. Mantenha {fatos} no texto: ali entram sozinhos o lote, os preços e os links de compra do dia.',
+  conhecimento: 'Os fatos que o Ronaldo pode usar (empresa, produtos, programação, perguntas frequentes). O que não estiver aqui ele não inventa: diz que vai confirmar com a equipe.',
+  vendedoras: 'Os WhatsApp que recebem cada lead novo e as conversas (até 10, separados por vírgula). Cada pessoa precisa mandar um "oi" para o número do Ronaldo para receber as conversas inteiras.'};
+const iaQuando = t => t ? new Date(t * 1000).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) : '';
+function iaDesenha() {
+  if (!iaD) return;
+  document.querySelectorAll('[data-ia]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ia === iaAba)));
+  const it = iaD[iaAba] || {valor: ''}, nums = iaAba === 'vendedoras';
+  $('ia-ajuda').textContent = IA_AJUDA[iaAba];
+  $('ia-texto').classList.toggle('hide', nums); $('ia-nums').classList.toggle('hide', !nums);
+  if (nums) $('ia-nums').value = it.valor || ''; else $('ia-texto').value = it.valor || '';
+  $('ia-tag').textContent = it.editado ? 'editado por ' + it.autor + ' · ' + iaQuando(it.at) : 'padrão';
+  const h = iaD.historico || [];
+  $('ia-hist').innerHTML = h.length ? h.map(x => `<li><span>${esc(iaQuando(x.at))} · ${esc({treinamento: 'Regras', conhecimento: 'Base', vendedoras: 'Vendedoras'}[x.nome] || x.nome)} · ${esc(x.autor || '')}</span><button type="button" class="btn sm" data-desfazer="${esc(x.id)}">Desfazer</button></li>`).join('') : '<li>Nenhuma mudança salva por aqui ainda.</li>';
+}
+async function iaCarrega() {
+  if (iaPedido) return; iaPedido = true;
+  try {
+    const r = await fetch('/api/painel/ia', {credentials: 'same-origin'});
+    if (!r.ok) { $('ia-sem').classList.remove('hide'); document.querySelectorAll('#v-ia > .card:not(#ia-sem), #v-ia > .sec-h').forEach(e => e.classList.add('hide')); return; }
+    iaD = await r.json(); iaDesenha();
+  } catch (e) { iaPedido = false; }
+}
+async function iaEnvia(corpo) {
+  $('ia-msg').textContent = 'Salvando…';
+  const r = await fetch('/api/painel/ia', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(corpo)});
+  if (r.ok) { iaD = await r.json(); iaDesenha(); $('ia-msg').textContent = 'Salvo. Vale para as próximas respostas.'; return; }
+  const e = await r.json().catch(() => ({}));
+  $('ia-msg').textContent = {fatos: 'Faltou {fatos} no texto: coloque de volta (é onde entram lote, preços e links).', vendedoras: 'Coloque de 1 a 10 números com DDD.', valor: 'O texto está vazio ou grande demais.'}[e.campo] || 'Não salvou. Tente de novo.';
+}
+document.addEventListener('click', ev => {
+  if (ev.target.closest('a[data-v=ia]')) iaCarrega();
+  const aba = ev.target.closest('[data-ia]'); if (aba) { iaAba = aba.dataset.ia; $('ia-msg').textContent = ''; iaDesenha(); return; }
+  const dz = ev.target.closest('[data-desfazer]'); if (dz) { if (confirm('Voltar o texto que esta mudança substituiu?')) iaEnvia({desfazer: dz.dataset.desfazer}); return; }
+  if (ev.target.closest('#ia-salvar')) iaEnvia({nome: iaAba, valor: iaAba === 'vendedoras' ? $('ia-nums').value : $('ia-texto').value});
+  if (ev.target.closest('#ia-padrao') && confirm('Voltar este item ao texto padrão? O atual fica no histórico.')) iaEnvia({nome: iaAba, padrao: true});
+});
+window.addEventListener('hashchange', () => { if (location.hash === '#ia') iaCarrega(); });
+if (location.hash === '#ia') iaCarrega();
 
 // início: a cada minuto, só com a aba aberta na tela
 vai(location.hash.slice(1) || 'hoje');

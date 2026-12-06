@@ -73,6 +73,16 @@ h3{font-size:26px;margin-bottom:10px}
 .btn.full{width:100%}
 .btn.sm{min-height:40px;padding:9px 14px;font-size:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.vc-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.vc-h b{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--label)}
+.vc-h span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vc-h span.ok{color:var(--ok)}
+.vc p{margin:6px 0 0}.vc small{color:var(--muted)}
+.vc form{display:grid;gap:8px;margin-top:12px}
+.vc input{width:100%;box-sizing:border-box;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:13px 14px;font:inherit;font-size:16px}
+.vc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.vc .err{color:#ff8a7a;font-size:14px;margin:0}
 .ticket{width:100%;border-radius:14px;display:block;background:var(--card);aspect-ratio:2400/900;object-fit:cover;border:1px solid var(--line)}
 .code{font-family:var(--mono);font-size:14px;color:var(--muted);margin:12px 0 0}
 .code b{color:var(--fg);letter-spacing:.08em}
@@ -279,7 +289,13 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
 
   <!-- INGRESSO -->
   <div class="tab" id="t-ingresso">
-    <div class="blk">
+    <div class="blk hide" id="vch">
+      <p class="eyebrow">Sua compra</p>
+      <h2 id="vch-t">Seus ingressos</h2>
+      <p class="muted" id="vch-sub" style="margin:0 0 16px"></p>
+      <div id="vch-l" style="display:grid;gap:10px"></div>
+    </div>
+    <div class="blk" id="meu-ing">
       <p class="eyebrow">Seu ingresso</p>
       <h2>Apresente na entrada</h2>
       <img class="ticket" id="ticket" alt="Seu ingresso da Academia de Vendas 27 com QR Code">
@@ -464,8 +480,51 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
     });
   }
 
+  /* a compra com vários ingressos: quem comprou passa cada um para quem vai junto, até o dia do evento */
+  function vouchers(d){
+    var l=d.vouchers||[];
+    if(!d.gestor||!l.length){$('vch').classList.add('hide');return}
+    $('vch').classList.remove('hide');
+    var aberto=Date.now()/1000<d.transferir_ate, livres=l.filter(function(v){return !v.transferido}).length;
+    $('vch-t').textContent=l.length>1?'Seus '+l.length+' ingressos':'Seu ingresso';
+    $('vch-sub').textContent=aberto?(l.length>1?'Passe cada ingresso para quem vai com você: nome, e-mail e CPF. A pessoa recebe o ingresso dela por e-mail, com o QR Code no nome dela. Dá para trocar até o evento começar.':'Comprou para outra pessoa? Passe o ingresso para ela: nome, e-mail e CPF. Dá para trocar até o evento começar.'):'A troca de titular fechou quando o evento começou.';
+    var box=$('vch-l');box.innerHTML='';
+    l.forEach(function(v){
+      var c=el('div','vc'),h=el('div','vc-h');
+      h.appendChild(el('b',null,'Ingresso '+v.n+' · '+v.ingresso));
+      h.appendChild(el('span',v.transferido?'ok':null,v.transferido?'transferido':'com você'));
+      c.appendChild(h);
+      c.appendChild(el('p',null,v.nome||'—'));
+      if(v.transferido)c.appendChild(el('small',null,v.email+(v.cpf?' · CPF '+v.cpf:'')));
+      if(aberto){
+        var acts=el('div','acts'),bt=el('button','btn sm ghost',v.transferido?'Trocar a pessoa':'Passar para alguém');bt.type='button';acts.appendChild(bt);
+        if(v.transferido){var dv=el('button','btn sm ghost','Voltar para mim');dv.type='button';acts.appendChild(dv);
+          dv.onclick=function(){if(confirm('Voltar este ingresso para o seu nome? O ingresso de '+v.nome+' deixa de valer.'))envia(v.voucher,{},dv)}}
+        c.appendChild(acts);
+        bt.onclick=function(){
+          if(c.querySelector('form'))return;
+          var f=el('form');
+          f.innerHTML='<input name="nome" placeholder="Nome completo" autocomplete="off" required><input name="email" type="email" placeholder="E-mail" autocomplete="off" required><input name="cpf" inputmode="numeric" placeholder="CPF" autocomplete="off" required><p class="err"></p><button class="btn full">Transferir ingresso</button>';
+          f.onsubmit=function(e){e.preventDefault();envia(v.voucher,{nome:f.nome.value,email:f.email.value,cpf:f.cpf.value},f.querySelector('button'),f.querySelector('.err'))};
+          c.appendChild(f);f.nome.focus();
+        };
+      }
+      box.appendChild(c);
+    });
+  }
+  function envia(voucher,p,botao,erro){
+    botao.disabled=true;
+    fetch('/api/participante/transferir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:code,voucher:voucher,nome:p.nome||'',email:p.email||'',cpf:p.cpf||''})})
+      .then(function(r){return r.json().then(function(j){return [r.ok,j]})})
+      .then(function(x){botao.disabled=false;
+        if(!x[0]){if(erro)erro.textContent=x[1].error||'Não deu certo.';else toast(x[1].error||'Não deu certo.');return}
+        toast(p.email?'Pronto! O ingresso foi para '+p.email:'Pronto, o ingresso voltou para você.');
+        fetch('/api/participante?c='+encodeURIComponent(code)).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){D.vouchers=d.vouchers;vouchers(D);$('meu-ing').classList.toggle('hide',!!d.sem_ingresso)}});
+      }).catch(function(){botao.disabled=false;toast('Sem conexão agora. Tente de novo.')});
+  }
+
   function render(d){
-    D=d;store('av27_code',d.codigo);
+    if(!d.codigo)d.codigo=code;D=d;store('av27_code',code);
     try{feitas=JSON.parse(store('av27_miss_'+d.codigo)||'{}')||{}}catch(e){feitas={}}
     if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)feitas.app=1;
     if(params.get('c'))history.replaceState(null,'',location.pathname+location.hash);
@@ -473,7 +532,9 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
     $('nome').textContent=d.primeiro||'participante';
     $('pill').textContent=d.ingresso;$('pill').classList.remove('hide');$('tier').textContent='· '+d.ingresso;
     var c=encodeURIComponent(d.codigo);
-    $('ticket').src='/api/ingresso/imagem?c='+c;$('pdf').href='/api/ingresso/pdf?c='+c;$('codigo').textContent=d.codigo;
+    vouchers(d);
+    $('meu-ing').classList.toggle('hide',!!d.sem_ingresso);
+    if(!d.sem_ingresso)$('ticket').src='/api/ingresso/imagem?c='+c;$('pdf').href='/api/ingresso/pdf?c='+c;$('codigo').textContent=d.codigo;
     $('mapa').href=d.mapa;$('mapa2').href=d.mapa;$('hoteis').href=d.hoteis;(d.afiliados||[{ingresso:'Pass',link:d.afiliado}]).forEach(function(a,i){var b=el('a','btn full'+(i?' ghost':''),'Afiliar-me no '+a.ingresso);b.href=a.link;b.target='_blank';b.rel='noopener';$('afiliados').appendChild(b)});$('zap').href=d.whatsapp;
     $('convidar').addEventListener('click',function(){missao('convite')});
     $('convidar').href='https://wa.me/?text='+encodeURIComponent('Vou na Academia de Vendas 27, dias 13 e 14 de janeiro no Flamboyant Hall, em Goiânia. Bora junto? '+d.site);

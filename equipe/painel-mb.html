@@ -41,6 +41,11 @@ a{color:inherit;text-decoration:none}
 :focus{outline:none}:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 .hide{display:none!important}
+/* guia e aviso do app no celular */
+.side-pe .guia-lk{color:var(--hot);font-weight:500}.side-pe .guia-lk:hover{color:#2bd89a}
+.app-aviso{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:14px;border-left:3px solid var(--hot)}
+.app-aviso div{flex:1;min-width:0}.app-aviso b{display:block;font-weight:600;font-size:13.5px}.app-aviso span{font-size:12px;color:var(--mfg)}
+
 /* app instalado no celular: o topo desce abaixo da barra de status do iPhone */
 @media (display-mode: standalone){.top{padding-top:calc(18px + env(safe-area-inset-top))}}
 /* IA Ronaldo: treinamento, base e vendedoras */
@@ -348,6 +353,7 @@ select.sel{background:var(--card2);border:1px solid var(--line);padding:6px 28px
     </nav>
     <div class="side-pe">
       <div><b id="quem">Equipe</b><br><span id="papel">Painel da equipe</span></div>
+      <a href="/equipe/app/" class="guia-lk">Guia e app no celular</a>
       <div class="lk"><a href="/equipe/painel-mb-antigo.html">Painel antigo</a><a href="/sair">Sair</a></div>
     </div>
   </aside>
@@ -362,6 +368,7 @@ select.sel{background:var(--card2);border:1px solid var(--line);padding:6px 28px
 
       <section class="view" id="v-hoje">
         <p class="ola"><span id="saud">Olá</span><span id="nome1-w">, <em id="nome1"></em></span>.</p>
+        <div class="card app-aviso hide" id="app-aviso"><div><b>Tenha o painel como app no celular</b><span>1 minuto, com o ícone da My Broker na tela.</span></div><a class="btn pri sm" href="/equipe/app/">Ver como</a><button type="button" class="btn lig sm" id="app-fecha" aria-label="Fechar">✕</button></div>
         <div class="kpis">
           <div class="card kpi destaque" data-ir="hoje-fila"><span class="rot">Precisa da equipe</span><span class="v num" id="k-acao">–</span><small>esperando alguém do time</small></div>
           <div class="card kpi" data-ir="conversas"><span class="rot">Conversaram hoje</span><span class="v num" id="k-24h">–</span><small>nas últimas 24 horas</small></div>
@@ -1048,6 +1055,16 @@ $('nw-liga').addEventListener('click', async () => {
   try { desenhaNews(await api('/api/painel/newsletter', {ativa: ligar})); } catch (e) { alert('Não consegui mudar agora. Tente de novo.'); }
 });
 const DONO = {vendas, anuncios, cotas, emails};
+
+
+// aviso do app: só no celular, fora do app instalado, até a pessoa fechar
+(() => {
+  const instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const celular = matchMedia('(max-width: 820px)').matches || /iphone|android/i.test(navigator.userAgent);
+  let fechou = false; try { fechou = localStorage.getItem('mb_app_aviso') === '1'; } catch (e) {}
+  if (!instalado && celular && !fechou) $('app-aviso').classList.remove('hide');
+  $('app-fecha').addEventListener('click', () => { $('app-aviso').classList.add('hide'); try { localStorage.setItem('mb_app_aviso', '1'); } catch (e) {} });
+})();
 
 // início: a cada minuto, só com a aba aberta na tela
 vai(location.hash.slice(1) || 'hoje');

@@ -1,0 +1,17 @@
+{
+  "id": "/painel/mb",
+  "name": "Painel My Broker",
+  "short_name": "My Broker",
+  "description": "CRM da My Broker: leads, conversas do Ronaldo, esteira e reuniões.",
+  "start_url": "/painel/mb",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "lang": "pt-BR",
+  "icons": [
+    {"src": "/equipe/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/equipe/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

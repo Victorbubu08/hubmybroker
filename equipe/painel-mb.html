@@ -576,7 +576,7 @@ function desenha(auto) {
 
 async function carrega(auto) {
   const tarefas = [
-    api('/api/painel/mb?dias=7').then(d => { S.nome = d.nome || ''; S.restrito = !!d.restrito; }),
+    api('/api/painel/mb?dias=7').then(d => { S.nome = d.nome || ''; S.restrito = !!d.restrito; S.vendas = !!d.vendas; }),
     api('/api/painel/quentes').then(d => { S.quentes = d.quentes || []; }),
     api('/api/painel/conversas?site=mb').then(d => { S.conv = d.conversas || []; }),
     api('/api/painel/funil').then(d => { S.fk = d; S.fkPronto = true; }),
@@ -595,7 +595,10 @@ function perfil() {
   $('quem').textContent = S.nome || 'Equipe';
   $('nome1').textContent = primeiro; $('nome1-w').classList.toggle('hide', !primeiro);
   $('papel').textContent = S.restrito ? 'Acesso da equipe' : 'Acesso do dono';
-  ['dono', 'dono-t'].forEach(id => $(id).classList.toggle('hide', S.restrito));
+  ['dono', 'dono-t'].forEach(id => $(id).classList.toggle('hide', S.restrito && !S.vendas));
+  // a team member with VENDAS_MB sees only Vendas among the owner's screens
+  document.querySelectorAll('#dono a[data-v]').forEach(a => a.classList.toggle('hide', S.restrito && a.dataset.v !== 'vendas'));
+  $('dono-t').textContent = S.restrito ? 'Vendas' : 'Só o dono';
   $('nav-ia').classList.remove('hide');
   const h = +new Date().toLocaleString('pt-BR', {hour: '2-digit', hour12: false, timeZone: 'America/Sao_Paulo'});
   $('saud').textContent = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
@@ -920,7 +923,7 @@ let vdDias = 7, vdTot = null;
 async function vendas() {
   let d;
   try { d = await api('/api/painel/mb?dias=' + vdDias); } catch (e) { return; }
-  if (d.restrito) { soDono('vd-lista'); return; }
+  if (d.restrito && !d.vendas) { soDono('vd-lista'); return; }
   const v = d.vendas || {periodo: {}, total: {}, lista: [], valor: 0}, lista = v.lista || [];
   const aprov = lista.filter(x => x.status === 'aprovada'), valorTudo = aprov.reduce((t, x) => t + (x.valor || 0), 0);
   vdTot = {valor: valorTudo, n: aprov.length};

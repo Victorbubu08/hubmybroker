@@ -1,7 +1,7 @@
 {
   "id": "/painel/mb",
-  "name": "Painel My Broker",
-  "short_name": "My Broker",
+  "name": "Hub My Broker",
+  "short_name": "Hub My Broker",
   "description": "CRM da My Broker: leads, conversas do Ronaldo, esteira e reuniões.",
   "start_url": "/painel/mb",
   "scope": "/",

@@ -307,7 +307,9 @@ select.sel{background:var(--card2);border:1px solid var(--line);padding:6px 28px
   body{overflow:auto}
   .app{grid-template-columns:1fr;height:auto;min-height:100dvh}
   .side{position:fixed;left:0;right:0;bottom:0;z-index:40;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);overflow:visible}
-  .brand,.nav-t,.side-pe,.nav.dono{display:none}
+  .brand,.nav-t,.side-pe{display:none}
+  /* on the phone, the owner's screens keep only Vendas in the bottom bar (for the owner and for whoever has VENDAS_MB) */
+  .nav.dono{flex:0 0 auto}.nav.dono a:not([data-v=vendas]){display:none!important}
   .nav{display:flex;flex:1;justify-content:space-around}
   .nav a{flex-direction:column;gap:3px;font-size:10px;padding:6px 4px;flex:1;text-align:center}
   .nav a[aria-current=page]::before{left:20%;right:20%;top:auto;bottom:-6px;width:auto;height:2px}
@@ -947,7 +949,8 @@ async function vendas() {
     const [vis, comp, zap] = x.funil.map(f => f[1]);
     $('vd-ac-txt').innerHTML = `De cada 100 pessoas que viram a página da Academia, <b>${pct(comp, vis)}</b> clicaram em comprar e <b>${pct(zap, vis)}</b> chamaram no WhatsApp. O gargalo é onde a barra mais encolhe.`;
   }
-  $('vd-n').textContent = num(lista.length) + (lista.length === 1 ? ' venda' : ' vendas') + ' · todas as datas';
+  $('vd-n').textContent = num(lista.length) + (lista.length === 1 ? ' venda' : ' vendas') + ' · todas as datas · atualizado às ' +
+    new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo'});
   $('vd-lista').innerHTML = '<thead><tr><th>Quando</th><th>Comprador</th><th>Ingressos</th><th class="n">Valor</th><th>Veio de</th><th>Status</th></tr></thead><tbody>' +
     (lista.length ? lista.map(x => `<tr><td class="num" style="white-space:nowrap">${data(x.at)}</td><td>${esc(x.nome)}<small>${esc(x.email)}${x.telefone ? ' · +' + esc(x.telefone) : ''}</small></td><td>${(x.qtd || 1) > 1 ? `<b>${x.qtd}×</b> ` : ''}${esc(x.ingresso)}${(x.transferencias || []).map(t => `<small>→ ${esc(t.nome)} · ${esc(t.email)} · ${data(t.at)}</small>`).join('')}${(x.qtd || 1) > 1 && !(x.transferencias || []).length ? '<small>nenhum transferido ainda</small>' : ''}</td><td class="n">${brl(x.valor, 2)}</td>` +
       `<td><span class="jor"><i style="background:${JOR[x.tipo] || '#8a8a8a'}"></i>${esc(x.entrada || '–')}</span>${x.desde ? `<small>1ª mensagem ${data(x.desde)}${x.primeira ? ' · “' + esc(x.primeira) + '”' : ''}</small>` : ''}${x.campanha ? `<small>campanha: ${esc(x.campanha)}</small>` : ''}${x.anuncio && x.anuncio.headline ? `<small>anúncio: ${esc(x.anuncio.headline)}</small>` : ''}` +

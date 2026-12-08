@@ -578,7 +578,7 @@ function desenha(auto) {
 
 async function carrega(auto) {
   const tarefas = [
-    api('/api/painel/mb?dias=7').then(d => { S.nome = d.nome || ''; S.restrito = !!d.restrito; S.vendas = !!d.vendas; }),
+    api('/api/painel/mb?dias=7').then(d => { S.nome = d.nome || ''; S.restrito = !!d.restrito; S.vendas = !!d.pode_vendas; }),
     api('/api/painel/quentes').then(d => { S.quentes = d.quentes || []; }),
     api('/api/painel/conversas?site=mb').then(d => { S.conv = d.conversas || []; }),
     api('/api/painel/funil').then(d => { S.fk = d; S.fkPronto = true; }),
@@ -925,7 +925,7 @@ let vdDias = 7, vdTot = null;
 async function vendas() {
   let d;
   try { d = await api('/api/painel/mb?dias=' + vdDias); } catch (e) { return; }
-  if (d.restrito && !d.vendas) { soDono('vd-lista'); return; }
+  if (d.restrito && !d.pode_vendas) { soDono('vd-lista'); return; }
   const v = d.vendas || {periodo: {}, total: {}, lista: [], valor: 0}, lista = v.lista || [];
   const aprov = lista.filter(x => x.status === 'aprovada'), valorTudo = aprov.reduce((t, x) => t + (x.valor || 0), 0);
   vdTot = {valor: valorTudo, n: aprov.length};

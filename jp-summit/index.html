@@ -776,6 +776,7 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
 .jp-galeria figcaption{position:absolute;left:16px;bottom:14px;right:16px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 @media (max-width:860px){.jp-galeria{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}.jp-galeria figure:first-child{grid-column:1/-1;grid-row:auto}}
 
+.m3-inner span{font-size:min(330px,40vw)!important}
 /* ---- ingressos em 3D ---- */
 #ingressos .pgrid{perspective:1600px;gap:30px;margin-top:60px;padding:20px 0 40px}
 #ingressos .tier{overflow:visible;transform-style:preserve-3d;will-change:transform;animation:jp-flutua 7s ease-in-out infinite;
@@ -1215,7 +1216,7 @@ body{background:radial-gradient(55% 38% at 15% 8%,rgba(232,56,15,.22),transparen
 
   /* 3D do "27": 10 camadas; o mouse só inclina (CSS faz o balanço) */
   var m3=document.getElementById("m3"),m3t=document.getElementById("m3t"),L=10,h3="";
-  for(var i=0;i<L;i++){h3+='<span style="--z:'+(-i*6)+';--k:'+((L-i)/L).toFixed(2)+'"'+(i===0?' class="face"':'')+'>27</span>'}
+  for(var i=0;i<L;i++){h3+='<span style="--z:'+(-i*6)+';--k:'+((L-i)/L).toFixed(2)+'"'+(i===0?' class="face"':'')+'>2027</span>'}
   m3.innerHTML=h3;
   var hero=document.querySelector(".hero");
   if(reduce){m3.style.animation="none"}

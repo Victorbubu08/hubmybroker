@@ -296,6 +296,9 @@ select.sel{background:var(--card2);border:1px solid var(--line);padding:6px 28px
 .ponte h2{font-weight:300;font-size:24px;margin-bottom:8px}
 .ponte p{color:var(--mfg);margin-bottom:18px}
 
+.alertas{display:grid;gap:10px;margin-bottom:22px}
+.alerta{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;background:#ff7a661a;border:1px solid #ff7a6680;border-left:4px solid var(--bad);font-size:13.5px}
+.alerta b{display:block;font-size:14px;margin-bottom:2px}.alerta p{color:var(--mfg)}.alerta .btn{margin-left:auto;flex:none}
 .erro{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--bad);color:#1a0703;padding:10px 16px;font-size:13px;font-weight:500;z-index:50}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--raise);border:1px solid var(--line2);padding:10px 16px;font-size:13px;z-index:50}
 
@@ -367,6 +370,7 @@ select.sel{background:var(--card2);border:1px solid var(--line);padding:6px 28px
       <div class="vivo"><i></i><span id="atual">carregando…</span></div>
     </header>
     <main class="conteudo" id="conteudo">
+      <div class="alertas hide" id="alertas" role="alert"></div>
 
       <section class="view" id="v-hoje">
         <p class="ola"><span id="saud">Olá</span><span id="nome1-w">, <em id="nome1"></em></span>.</p>
@@ -578,7 +582,7 @@ function desenha(auto) {
 
 async function carrega(auto) {
   const tarefas = [
-    api('/api/painel/mb?dias=7').then(d => { S.nome = d.nome || ''; S.restrito = !!d.restrito; S.vendas = !!d.pode_vendas; }),
+    api('/api/painel/mb?dias=7').then(d => { S.nome = d.nome || ''; S.restrito = !!d.restrito; S.vendas = !!d.pode_vendas; alertas(d.alertas || []); }),
     api('/api/painel/quentes').then(d => { S.quentes = d.quentes || []; }),
     api('/api/painel/conversas?site=mb').then(d => { S.conv = d.conversas || []; }),
     api('/api/painel/funil').then(d => { S.fk = d; S.fkPronto = true; }),
@@ -869,6 +873,14 @@ function abreLeadDoLink() {
   abreConversa(id, c ? (c.nome || c.numero) : '+' + id);
 }
 
+
+// paid services that stopped for credit or payment (WhatsApp, Claude, OpenAI...): a red notice on top, for the owner
+function alertas(lista) {
+  const el = $('alertas'); if (!el) return;
+  el.classList.toggle('hide', !lista.length);
+  el.innerHTML = lista.map(a => `<div class="alerta"><div><b>${esc(a.nome)} parou: pagamento ou crédito</b><p>Enquanto isso, ${esc(a.efeito)}. Desde ${data(a.since)}.</p></div>` +
+    `<a class="btn sm" href="${esc(a.link)}" target="_blank" rel="noopener">Resolver</a></div>`).join('');
+}
 
 // IA Ronaldo: treinamento, base e vendedoras (/api/painel/ia; 403 para quem não é dono nem gestor)
 let iaD = null, iaAba = 'treinamento', iaPedido = false;

@@ -225,7 +225,7 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><div class="brand"><img src="/academia/fotos/avatar/av-01.jpg" alt=""><span><b>ACADEMIA DE VENDAS 27</b><small>by My Broker</small></span></div><span class="topo-d"><button type="button" class="tema" id="tema" aria-label="Usar tema escuro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><span class="pill hide" id="pill"></span></span></div></div>
+<div class="top"><div class="wrap"><div class="brand"><img src="/academia/fotos/avatar/av-01.jpg" alt=""><span><b id="ev-marca">ACADEMIA DE VENDAS 27</b><small>by My Broker</small></span></div><span class="topo-d"><button type="button" class="tema" id="tema" aria-label="Usar tema escuro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><span class="pill hide" id="pill"></span></span></div></div>
 
 <main class="wrap">
   <div id="gate" class="gate hide">
@@ -245,7 +245,7 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
   <div class="tab" id="t-inicio">
     <div class="hero">
       <video class="hero-v" autoplay muted loop playsinline preload="auto" poster="/academia/fotos/video-poster.jpg" aria-hidden="true"><source src="/academia/video/destaques.mp4" type="video/mp4"></video>
-      <p class="chip"><b>13 e 14 de janeiro</b> · Goiânia</p>
+      <p class="chip" id="ev-chip"><b>13 e 14 de janeiro</b> · Goiânia</p>
       <h1><span id="nome"></span>, seu lugar está garantido.</h1>
       <p class="lead">Aqui ficam o seu ingresso e tudo o que você precisa saber até o evento.</p>
       <div class="count" aria-live="polite">
@@ -258,9 +258,9 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
       <details class="tp" id="tp-ingresso">
         <summary><span><span class="ti">Ingresso, data e local</span><small id="tp-ing-s">13 e 14 de janeiro · Flamboyant Hall</small></span></summary>
         <div class="tp-c">
-          <div class="dias"><div><strong>13 JAN</strong><span>Quarta<br>8h às 20h</span></div><div><strong>14 JAN</strong><span>Quinta<br>8h às 20h</span></div></div>
-          <p class="muted">Flamboyant Hall, dentro do Flamboyant Shopping, no Jardim Goiás, em Goiânia. O Ronaldo mostra o lugar:</p>
-          <video class="local-v" controls playsinline preload="none" poster="/academia/video/local-poster.jpg"><source src="/academia/video/local.mp4" type="video/mp4"></video>
+          <div class="dias ev-dias"><div><strong>13 JAN</strong><span>Quarta<br>8h às 20h</span></div><div><strong>14 JAN</strong><span>Quinta<br>8h às 20h</span></div></div>
+          <p class="muted" id="ev-local1">Flamboyant Hall, dentro do Flamboyant Shopping, no Jardim Goiás, em Goiânia. O Ronaldo mostra o lugar:</p>
+          <video class="local-v gyn-only" controls playsinline preload="none" poster="/academia/video/local-poster.jpg"><source src="/academia/video/local.mp4" type="video/mp4"></video>
           <div class="row"><a class="btn" data-ir="ingresso">Ver meu ingresso</a><a class="btn ghost" id="mapa" target="_blank" rel="noopener">Abrir no mapa</a></div>
         </div>
       </details>
@@ -294,7 +294,7 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
         <div class="tp-c"><div class="speakers" id="speakers"></div><p class="hint">Arraste para o lado para ver todos</p></div>
       </details>
 
-      <details class="tp" id="tp-hosp">
+      <details class="tp gyn-only" id="tp-hosp">
         <summary><span><span class="ti">Hospedagem com desconto</span><small>Rede Atlantica · até 25% OFF com o cupom</small></span></summary>
         <div class="tp-c">
           <p class="hosp-l"><b>25% OFF</b> no Comfort Suítes Flamboyant, ao lado do evento</p>
@@ -307,7 +307,7 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
 
       <details class="tp">
         <summary><span><span class="ti">Como chegar e onde ficar</span><small>estacionamento, hotéis e o que levar</small></span></summary>
-        <div class="tp-c"><p class="muted">Restaurantes e cafés no próprio shopping, hotéis a poucos minutos e o aeroporto perto.</p><a class="btn ghost" data-ir="evento">Ver o dia do evento</a></div>
+        <div class="tp-c"><p class="muted" id="ev-chegar">Restaurantes e cafés no próprio shopping, hotéis a poucos minutos e o aeroporto perto.</p><a class="btn ghost" data-ir="evento">Ver o dia do evento</a></div>
       </details>
 
       <details class="tp" id="instalar-blk">
@@ -337,7 +337,7 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
     <div class="blk" id="meu-ing">
       <p class="eyebrow">Seu ingresso</p>
       <h2>Apresente na entrada</h2>
-      <img class="ticket" id="ticket" alt="Seu ingresso da Academia de Vendas 27 com QR Code">
+      <img class="ticket" id="ticket" alt="Seu ingresso da Academia de Vendas com QR Code">
       <p class="code">Código <b id="codigo"></b></p>
       <div class="row"><a class="btn full" id="pdf" href="#">Baixar ingresso em PDF</a></div>
       <p class="hint">É o mesmo ingresso que foi no seu e-mail. Salve no celular e mostre o QR Code na entrada.</p>
@@ -362,8 +362,8 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
   <div class="tab" id="t-evento">
     <div class="blk">
       <p class="eyebrow">O dia do evento</p>
-      <h2>Dois dias de Academia</h2>
-      <div class="dias"><div><strong>13 JAN</strong><span>Quarta<br>8h às 20h</span></div><div><strong>14 JAN</strong><span>Quinta<br>8h às 20h</span></div></div>
+      <h2 id="ev-dias-t">Dois dias de Academia</h2>
+      <div class="dias ev-dias"><div><strong>13 JAN</strong><span>Quarta<br>8h às 20h</span></div><div><strong>14 JAN</strong><span>Quinta<br>8h às 20h</span></div></div>
       <div class="info">
         <div class="card"><b>Credenciamento</b><p id="cred"></p></div>
         <div class="card"><b>Programação</b><div id="prog"></div></div>
@@ -371,17 +371,18 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
     </div>
     <div class="blk">
       <p class="eyebrow">Como chegar</p>
-      <h2>Flamboyant Hall</h2>
+      <h2 id="ev-local-t">Flamboyant Hall</h2>
       <div class="info">
-        <div class="card"><b>Endereço</b><p>Dentro do Flamboyant Shopping, no Jardim Goiás, em Goiânia. O aeroporto fica perto.</p><a class="btn ghost sm" id="mapa2" target="_blank" rel="noopener">Abrir no mapa</a></div>
+        <div class="card"><b>Endereço</b><p id="ev-end">Dentro do Flamboyant Shopping, no Jardim Goiás, em Goiânia. O aeroporto fica perto.</p><a class="btn ghost sm" id="mapa2" target="_blank" rel="noopener">Abrir no mapa</a></div>
         <div class="card"><b>Estacionamento</b><p id="estac"></p></div>
         <div class="card"><b>Comer</b><p id="comer"></p></div>
-        <div class="card"><b>Vem de fora? Hospedagem com desconto</b>
-          <p class="hosp-l"><b>25% OFF</b> no Comfort Suítes Flamboyant, ao lado do evento</p>
+        <div class="card"><b id="ev-hosp-t">Vem de fora? Hospedagem com desconto</b>
+          <div class="gyn-only"><p class="hosp-l"><b>25% OFF</b> no Comfort Suítes Flamboyant, ao lado do evento</p>
           <p class="hosp-l"><b>20% OFF</b> nos demais hotéis da Rede Atlantica</p>
           <p class="muted">Para hospedagens de 09 a 16/01/2027. Escolha o hotel, a data e a quantidade de pessoas: o cupom já entra sozinho pelo link.</p>
           <div class="cupom"><span>Cupom</span><b>ACADEMIADEVENDAS</b><button type="button" class="btn ghost sm" data-copia="ACADEMIADEVENDAS">Copiar</button></div>
-          <a class="btn full" href="https://bio.site/ACADEMIADEVENDAS" target="_blank" rel="noopener">Reservar com desconto</a>
+          <a class="btn full" href="https://bio.site/ACADEMIADEVENDAS" target="_blank" rel="noopener">Reservar com desconto</a></div>
+          <p class="muted jp-only" hidden>A orla de João Pessoa tem hotéis para todos os bolsos. Assim que o local do evento for confirmado, indicamos os mais perto.</p>
           <a class="btn ghost sm" id="hoteis" target="_blank" rel="noopener" style="margin-top:10px">Ver hotéis perto do evento</a></div>
       </div>
     </div>
@@ -598,10 +599,25 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
     if(!d.sem_ingresso)$('ticket').src='/api/ingresso/imagem?c='+c;$('pdf').href='/api/ingresso/pdf?c='+c;$('codigo').textContent=d.codigo;
     $('mapa').href=d.mapa;$('mapa2').href=d.mapa;$('hoteis').href=d.hoteis;(d.afiliados||[{ingresso:'Pass',link:d.afiliado}]).forEach(function(a,i){var b=el('a','btn full'+(i?' ghost':''),'Afiliar-me no '+a.ingresso);b.href=a.link;b.target='_blank';b.rel='noopener';$('afiliados').appendChild(b)});$('zap').href=d.whatsapp;
     $('convidar').addEventListener('click',function(){missao('convite')});
-    $('convidar').href='https://wa.me/?text='+encodeURIComponent('Vou na Academia de Vendas 27, dias 13 e 14 de janeiro no Flamboyant Hall, em Goiânia. Bora junto? '+d.site);
+    var JP=d.evento_chave==='joao_pessoa';
+    $('convidar').href='https://wa.me/?text='+encodeURIComponent((JP?'Vou na '+d.evento_nome+', dia '+d.evento_data+', em João Pessoa. Bora junto? ':'Vou na Academia de Vendas 27, dias 13 e 14 de janeiro no Flamboyant Hall, em Goiânia. Bora junto? ')+d.site);
+    if(JP){
+      document.title=d.evento_nome;window.__evNome=d.evento_nome;
+      $('ev-marca').textContent='ACADEMIA DE VENDAS JOÃO PESSOA';
+      $('ev-chip').innerHTML='<b>27 de abril de 2027</b> · João Pessoa';
+      document.querySelectorAll('.ev-dias').forEach(function(x){x.innerHTML='<div><strong>27 ABR</strong><span>Terça<br>8h às 19h</span></div>'});
+      document.querySelectorAll('.gyn-only').forEach(function(x){x.hidden=true;x.style.display='none'});
+      document.querySelectorAll('.jp-only').forEach(function(x){x.hidden=false});
+      $('ev-local1').textContent=d.evento_local+'. '+(d.evento_local_aviso||'');
+      $('ev-chegar').textContent='Hotéis na orla, restaurantes e dicas de como chegar saem aqui assim que o local for confirmado.';
+      $('ev-dias-t').textContent='Um dia de Academia';
+      $('ev-local-t').textContent='João Pessoa (PB)';
+      $('ev-end').textContent='O local exato ainda vai ser confirmado. Ele aparece aqui e chega no seu WhatsApp assim que estiver fechado.';
+      $('ev-hosp-t').textContent='Vem de fora? Onde ficar';
+    }
 
     var tier=d.ingresso, rapido=(tier==='VIP'||tier==='Ultra');
-    $('tp-ing-s').textContent=tier+' · 13 e 14 de janeiro · Flamboyant Hall';
+    $('tp-ing-s').textContent=tier+(JP?' · 27 de abril · João Pessoa':' · 13 e 14 de janeiro · Flamboyant Hall');
     $('tp-pal-s').textContent=d.palestrantes.length+' no palco';
     if(d.grupo){$('tp-grupo').classList.remove('hide');$('grupo').href=d.grupo}
 
@@ -616,8 +632,8 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
       var ul2=el('ul','prog');d.palestrantes.forEach(function(x){var li=el('li');li.appendChild(document.createTextNode(x.nome));li.appendChild(el('span',null,x.tema));ul2.appendChild(li)});
       $('prog').appendChild(ul2);
     }
-    $('estac').textContent=tier==='Ultra'?'Seu ingresso Ultra inclui o valet do Flamboyant Shopping.':'O Flamboyant Shopping tem estacionamento próprio. O valet está incluso só no ingresso Ultra.';
-    $('comer').textContent='O shopping tem restaurantes, cafés e praça de alimentação a poucos passos do Hall.'+(rapido?' No '+tier+' você tem a área VIP com coffee.':'');
+    $('estac').textContent=JP?'Informações de estacionamento saem aqui com a confirmação do local.':tier==='Ultra'?'Seu ingresso Ultra inclui o valet do Flamboyant Shopping.':'O Flamboyant Shopping tem estacionamento próprio. O valet está incluso só no ingresso Ultra.';
+    $('comer').textContent=(JP?'Café, almoço e coffee: os detalhes saem aqui com a programação.':'O shopping tem restaurantes, cafés e praça de alimentação a poucos passos do Hall.')+(rapido?' No '+tier+' você tem a área VIP com coffee.':'');
     d.levar.forEach(function(t){$('levar').appendChild(el('li',null,t))});
     d.beneficios.forEach(function(b){$('benef').appendChild(el('li',null,b))});
 
@@ -690,7 +706,7 @@ a.sp{color:inherit;text-decoration:none;display:block}.sp .ig{margin:8px 0 0;fon
       lb.appendChild(inp);$('metas').appendChild(lb);
     });
     $('copiaMetas').addEventListener('click',function(){
-      var t='Minhas 3 metas para 2027 (Academia de Vendas 27):\n'+[0,1,2].map(function(j){return (j+1)+'. '+(metas[j]||'')}).join('\n');
+      var t='Minhas 3 metas para 2027 ('+(window.__evNome||'Academia de Vendas 27')+'):\n'+[0,1,2].map(function(j){return (j+1)+'. '+(metas[j]||'')}).join('\n');
       (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Metas copiadas')},function(){toast('Segure o texto para copiar')});
     });
     // Calculadora do afiliado

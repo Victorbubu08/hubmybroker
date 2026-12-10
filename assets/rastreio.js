@@ -59,7 +59,7 @@
 
   function envia(tipo) {
     var body = JSON.stringify({site: "mybroker", tipo: tipo, visitante: id, origem: origem, meio: meio, campanha: campanha, anuncio: anuncio,
-      pagina: location.pathname.replace(/^.*?(\/academia\/|\/[^\/]*$)/, "$1") || "/"});
+      pagina: location.pathname.replace(/^.*?(\/academia\/|\/jp-summit\/|\/[^\/]*$)/, "$1") || "/"});
     try { fetch(API, {method: "POST", mode: "no-cors", keepalive: true, body: body}); } catch (e) {}
   }
   envia("visita");
@@ -72,7 +72,7 @@
       /* leva o anúncio (ou a campanha) para a venda no Hotmart, no campo src */
       try { var u = new URL(el.href); u.searchParams.set("sck", "site"); var s = anuncio || campanha || origem || ""; if (s) u.searchParams.set("src", s.slice(0, 60)); el.href = u.toString(); } catch (er) {}
     }
-    if (buy) { px("InitiateCheckout", {content_name: (/^JP-/.test(buy) ? "Academia de Vendas João Pessoa - " + buy.slice(3) : "Academia de Vendas 27 - " + buy), currency: "BRL"}); return envia("comprar_" + buy.toLowerCase()); }
+    if (buy) { px("InitiateCheckout", {content_name: (/^JP-/.test(buy) ? "Academia de Vendas João Pessoa - " + buy.slice(3) : "Academia de Vendas 27 - " + buy), currency: "BRL"}); return envia("comprar_" + buy.toLowerCase().replace("-", "_")); }
     var href = el.getAttribute("href") || "";
     if (/wa\.me|whatsapp\.com/.test(href) && !el.hasAttribute("data-sem-ref")) {
       /* a origem da visita vai no fim da mensagem, "(ref: anuncio · nome_do_anuncio)": o CRM grava e mostra na ficha do lead */

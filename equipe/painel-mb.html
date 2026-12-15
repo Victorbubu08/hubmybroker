@@ -442,7 +442,7 @@ select.sel{background:var(--card2);border:1px solid var(--line);padding:6px 28px
       </section>
       <section class="view" id="v-vendas">
         <div class="barra" style="margin-bottom:18px"><div class="chips" id="vd-per" role="group" aria-label="Período">
-          <button type="button" data-d="1" aria-pressed="false">Hoje</button><button type="button" data-d="7" aria-pressed="true">7 dias</button><button type="button" data-d="30" aria-pressed="false">30 dias</button><button type="button" data-d="0" aria-pressed="false">Tudo</button></div></div>
+          <button type="button" data-d="1" aria-pressed="false">Hoje</button><button type="button" data-d="7" aria-pressed="true">7 dias</button><button type="button" data-d="30" aria-pressed="false">30 dias</button><button type="button" data-d="0" aria-pressed="false">Tudo</button></div><div class="chips" id="vd-ev" role="group" aria-label="Evento"><button type="button" data-ev="" aria-pressed="true">Todas</button><button type="button" data-ev="goiania" aria-pressed="false">Goiânia</button><button type="button" data-ev="joao_pessoa" aria-pressed="false">João Pessoa</button></div></div>
         <div class="kpis est">
           <div class="card kpi destaque"><span class="rot">Vendido na Academia</span><span class="v din num" id="vd-valor">–</span><small id="vd-valor-s">todas as vendas aprovadas</small></div>
           <div class="card kpi"><span class="rot">Ingressos</span><span class="v num" id="vd-ing">–</span><small id="vd-ing-s">meta de 200</small></div>
@@ -932,23 +932,28 @@ const JOR = {anuncio: '#22c58b', site_zap: '#3b82f6', direto: '#22c55e', site: '
 const soDono = (el, msg) => { $(el).innerHTML = `<tbody><tr><td class="vazio">${msg || 'Só o dono vê esta tela.'}</td></tr></tbody>`; };
 const degraus = (passos, topo) => passos.map(([t, v], i) => `<div class="dg"><span>${esc(t)}</span><div class="tr"><i style="width:${Math.max(v ? 2 : 0, v / Math.max(1, topo) * 100)}%"></i></div><b>${num(v)}<small>${i ? pct(v, topo) + '%' : ''}</small></b></div>`).join('');
 const kpi = (rot, v, sub, cls = '') => `<div class="card kpi"><span class="rot">${rot}</span><span class="v din num ${cls}">${v}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
-let vdDias = 7, vdTot = null;
+let vdDias = 7, vdTot = null, vdEv = '';
 
 async function vendas() {
   let d;
   try { d = await api('/api/painel/mb?dias=' + vdDias); } catch (e) { return; }
   if (d.restrito && !d.pode_vendas) { soDono('vd-lista'); return; }
-  const v = d.vendas || {periodo: {}, total: {}, lista: [], valor: 0}, lista = v.lista || [];
+  const v = d.vendas || {periodo: {}, total: {}, lista: [], valor: 0}, todas = v.lista || [];
+  vdTot = {valor: todas.filter(x => x.status === 'aprovada').reduce((t, x) => t + (x.valor || 0), 0), n: todas.filter(x => x.status === 'aprovada').length};
+  // event filter (Todas / Goiânia / João Pessoa): the list, the sold value and the tickets follow it; the goal of 200 is Goiânia's
+  const jp = v.joao_pessoa || {total: {}, valor: 0}, ev = x => x.evento_chave || 'goiania';
+  const lista = vdEv ? todas.filter(x => ev(x) === vdEv) : todas;
   const aprov = lista.filter(x => x.status === 'aprovada'), valorTudo = aprov.reduce((t, x) => t + (x.valor || 0), 0);
-  vdTot = {valor: valorTudo, n: aprov.length};
-  const T = k => v.total[k] || 0, total = T('Pass') + T('VIP') + T('Ultra'), noPer = ['Pass', 'VIP', 'Ultra'].reduce((t, k) => t + (v.periodo[k] || 0), 0);
+  const T = k => vdEv === 'joao_pessoa' ? (jp.total[k] || 0) : (v.total[k] || 0) + (vdEv ? 0 : (jp.total[k] || 0));
+  const total = T('Pass') + T('VIP') + T('Ultra'), noPer = vdEv === 'joao_pessoa' ? null : ['Pass', 'VIP', 'Ultra'].reduce((t, k) => t + (v.periodo[k] || 0), 0);
+  const valorPer = vdEv === 'joao_pessoa' ? (jp.valor || 0) : (v.valor || 0) + (vdEv ? 0 : (jp.valor || 0));
   const nomePer = {1: 'hoje', 7: 'nos últimos 7 dias', 30: 'nos últimos 30 dias', 0: 'desde o início'}[vdDias];
   $('vd-valor').textContent = brl(valorTudo);
   $('vd-valor-s').textContent = `${num(aprov.length)} ${aprov.length === 1 ? 'venda aprovada' : 'vendas aprovadas'}`;
   $('vd-ing').textContent = num(total);
-  $('vd-ing-s').textContent = `de 200 · Pass ${num(T('Pass'))} · VIP ${num(T('VIP'))} · Ultra ${num(T('Ultra'))}/20`;
-  $('vd-per-v').textContent = brl(v.valor || 0);
-  $('vd-per-s').textContent = `${num(noPer)} ${noPer === 1 ? 'ingresso' : 'ingressos'} ${nomePer}`;
+  $('vd-ing-s').textContent = `${vdEv === 'goiania' ? 'de 200 · ' : ''}Pass ${num(T('Pass'))} · VIP ${num(T('VIP'))} · Ultra ${num(T('Ultra'))}${vdEv === 'goiania' ? '/20' : ''}`;
+  $('vd-per-v').textContent = brl(valorPer);
+  $('vd-per-s').textContent = noPer === null ? nomePer : `${noPer === 1 ? '1 ingresso' : num(noPer) + ' ingressos'} de Goiânia ${nomePer}`;
   $('vd-pes').textContent = num(d.pessoas);
   $('vd-pes-s').textContent = nomePer;
   const c = d.cliques || {}, comprar = (c.comprar_pass || 0) + (c.comprar_vip || 0) + (c.comprar_ultra || 0), forms = (c.form_franquia || 0) + (c.form_corretor || 0) + (c.form_imersao || 0);
@@ -964,12 +969,16 @@ async function vendas() {
   $('vd-n').textContent = num(lista.length) + (lista.length === 1 ? ' venda' : ' vendas') + ' · todas as datas · atualizado às ' +
     new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo'});
   $('vd-lista').innerHTML = '<thead><tr><th>Quando</th><th>Comprador</th><th>Ingressos</th><th class="n">Valor</th><th>Veio de</th><th>Status</th></tr></thead><tbody>' +
-    (lista.length ? lista.map(x => `<tr><td class="num" style="white-space:nowrap">${data(x.at)}</td><td>${esc(x.nome)}<small>${esc(x.email)}${x.telefone ? ' · +' + esc(x.telefone) : ''}</small></td><td>${(x.qtd || 1) > 1 ? `<b>${x.qtd}×</b> ` : ''}${esc(x.ingresso)}${(x.transferencias || []).map(t => `<small>→ ${esc(t.nome)} · ${esc(t.email)} · ${data(t.at)}</small>`).join('')}${(x.qtd || 1) > 1 && !(x.transferencias || []).length ? '<small>nenhum transferido ainda</small>' : ''}</td><td class="n">${brl(x.valor, 2)}</td>` +
+    (lista.length ? lista.map(x => `<tr><td class="num" style="white-space:nowrap">${data(x.at)}</td><td>${esc(x.nome)}<small>${esc(x.email)}${x.telefone ? ' · +' + esc(x.telefone) : ''}</small></td><td>${(x.qtd || 1) > 1 ? `<b>${x.qtd}×</b> ` : ''}${esc(x.ingresso)}${x.evento_chave === 'joao_pessoa' ? '<small>João Pessoa</small>' : ''}${(x.transferencias || []).map(t => `<small>→ ${esc(t.nome)} · ${esc(t.email)} · ${data(t.at)}</small>`).join('')}${(x.qtd || 1) > 1 && !(x.transferencias || []).length ? '<small>nenhum transferido ainda</small>' : ''}</td><td class="n">${brl(x.valor, 2)}</td>` +
       `<td><span class="jor"><i style="background:${JOR[x.tipo] || '#8a8a8a'}"></i>${esc(x.entrada || '–')}</span>${x.desde ? `<small>1ª mensagem ${data(x.desde)}${x.primeira ? ' · “' + esc(x.primeira) + '”' : ''}</small>` : ''}${x.campanha ? `<small>campanha: ${esc(x.campanha)}</small>` : ''}${x.anuncio && x.anuncio.headline ? `<small>anúncio: ${esc(x.anuncio.headline)}</small>` : ''}` +
       `<small>${x.conversa ? `<button type="button" class="lk" data-acao="abrir" data-id="${esc(x.conversa)}" data-nome="${esc(x.nome)}">Ver a conversa</button>` : ''}${x.area ? `<a class="lk" href="${esc(x.area)}" target="_blank" rel="noopener">Área do participante</a>` : ''}</small></td>` +
       `<td><span class="st${x.status === 'aprovada' ? ' ok' : x.status === 'perdida' ? ' bad' : ''}">${esc(x.status)}</span></td></tr>`).join('')
-      : '<tr><td colspan="6" class="vazio">Nenhuma venda ainda.</td></tr>') + '</tbody>';
+      : `<tr><td colspan="6" class="vazio">${vdEv ? 'Nenhuma venda deste evento ainda.' : 'Nenhuma venda ainda.'}</td></tr>`) + '</tbody>';
 }
+$('vd-ev').addEventListener('click', e => {
+  const b = e.target.closest('[data-ev]'); if (!b) return;
+  vdEv = b.dataset.ev; $('vd-ev').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); vendas();
+});
 $('vd-per').addEventListener('click', e => {
   const b = e.target.closest('[data-d]'); if (!b) return;
   vdDias = +b.dataset.d; $('vd-per').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); vendas();

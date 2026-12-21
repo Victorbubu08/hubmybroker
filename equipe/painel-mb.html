@@ -939,17 +939,18 @@ async function vendas() {
   try { d = await api('/api/painel/mb?dias=' + vdDias); } catch (e) { return; }
   if (d.restrito && !d.pode_vendas) { soDono('vd-lista'); return; }
   const v = d.vendas || {periodo: {}, total: {}, lista: [], valor: 0}, todas = v.lista || [];
-  vdTot = {valor: todas.filter(x => x.status === 'aprovada').reduce((t, x) => t + (x.valor || 0), 0), n: todas.filter(x => x.status === 'aprovada').length};
+  const paga = x => x.status === 'aprovada' && !x.cortesia;   // a courtesy is in the list, never in the numbers
+  vdTot = {valor: todas.filter(paga).reduce((t, x) => t + (x.valor || 0), 0), n: todas.filter(paga).length};
   // event filter (Todas / Goiânia / João Pessoa): the list, the sold value and the tickets follow it; the goal of 200 is Goiânia's
   const jp = v.joao_pessoa || {total: {}, valor: 0}, ev = x => x.evento_chave || 'goiania';
   const lista = vdEv ? todas.filter(x => ev(x) === vdEv) : todas;
-  const aprov = lista.filter(x => x.status === 'aprovada'), valorTudo = aprov.reduce((t, x) => t + (x.valor || 0), 0);
+  const aprov = lista.filter(paga), cort = lista.filter(x => x.cortesia).length, valorTudo = aprov.reduce((t, x) => t + (x.valor || 0), 0);
   const T = k => vdEv === 'joao_pessoa' ? (jp.total[k] || 0) : (v.total[k] || 0) + (vdEv ? 0 : (jp.total[k] || 0));
   const total = T('Pass') + T('VIP') + T('Ultra'), noPer = vdEv === 'joao_pessoa' ? null : ['Pass', 'VIP', 'Ultra'].reduce((t, k) => t + (v.periodo[k] || 0), 0);
   const valorPer = vdEv === 'joao_pessoa' ? (jp.valor || 0) : (v.valor || 0) + (vdEv ? 0 : (jp.valor || 0));
   const nomePer = {1: 'hoje', 7: 'nos últimos 7 dias', 30: 'nos últimos 30 dias', 0: 'desde o início'}[vdDias];
   $('vd-valor').textContent = brl(valorTudo);
-  $('vd-valor-s').textContent = `${num(aprov.length)} ${aprov.length === 1 ? 'venda aprovada' : 'vendas aprovadas'}`;
+  $('vd-valor-s').textContent = `${num(aprov.length)} ${aprov.length === 1 ? 'venda paga' : 'vendas pagas'}${cort ? ` · mais ${num(cort)} ${cort === 1 ? 'cortesia' : 'cortesias'}` : ''}`;
   $('vd-ing').textContent = num(total);
   $('vd-ing-s').textContent = `${vdEv === 'goiania' ? 'de 200 · ' : ''}Pass ${num(T('Pass'))} · VIP ${num(T('VIP'))} · Ultra ${num(T('Ultra'))}${vdEv === 'goiania' ? '/20' : ''}`;
   $('vd-per-v').textContent = brl(valorPer);
@@ -966,13 +967,13 @@ async function vendas() {
     const [vis, comp, zap] = x.funil.map(f => f[1]);
     $('vd-ac-txt').innerHTML = `De cada 100 pessoas que viram a página da Academia, <b>${pct(comp, vis)}</b> clicaram em comprar e <b>${pct(zap, vis)}</b> chamaram no WhatsApp. O gargalo é onde a barra mais encolhe.`;
   }
-  $('vd-n').textContent = num(lista.length) + (lista.length === 1 ? ' venda' : ' vendas') + ' · todas as datas · atualizado às ' +
+  $('vd-n').textContent = num(aprov.length) + (aprov.length === 1 ? ' venda paga' : ' vendas pagas') + ' · todas as datas · atualizado às ' +
     new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo'});
   $('vd-lista').innerHTML = '<thead><tr><th>Quando</th><th>Comprador</th><th>Ingressos</th><th class="n">Valor</th><th>Veio de</th><th>Status</th></tr></thead><tbody>' +
     (lista.length ? lista.map(x => `<tr><td class="num" style="white-space:nowrap">${data(x.at)}</td><td>${esc(x.nome)}<small>${esc(x.email)}${x.telefone ? ' · +' + esc(x.telefone) : ''}</small></td><td>${(x.qtd || 1) > 1 ? `<b>${x.qtd}×</b> ` : ''}${esc(x.ingresso)}${x.evento_chave === 'joao_pessoa' ? '<small>João Pessoa</small>' : ''}${(x.transferencias || []).map(t => `<small>→ ${esc(t.nome)} · ${esc(t.email)} · ${data(t.at)}</small>`).join('')}${(x.qtd || 1) > 1 && !(x.transferencias || []).length ? '<small>nenhum transferido ainda</small>' : ''}</td><td class="n">${brl(x.valor, 2)}</td>` +
       `<td><span class="jor"><i style="background:${JOR[x.tipo] || '#8a8a8a'}"></i>${esc(x.entrada || '–')}</span>${x.desde ? `<small>1ª mensagem ${data(x.desde)}${x.primeira ? ' · “' + esc(x.primeira) + '”' : ''}</small>` : ''}${x.campanha ? `<small>campanha: ${esc(x.campanha)}</small>` : ''}${x.anuncio && x.anuncio.headline ? `<small>anúncio: ${esc(x.anuncio.headline)}</small>` : ''}` +
       `<small>${x.conversa ? `<button type="button" class="lk" data-acao="abrir" data-id="${esc(x.conversa)}" data-nome="${esc(x.nome)}">Ver a conversa</button>` : ''}${x.area ? `<a class="lk" href="${esc(x.area)}" target="_blank" rel="noopener">Área do participante</a>` : ''}</small></td>` +
-      `<td><span class="st${x.status === 'aprovada' ? ' ok' : x.status === 'perdida' ? ' bad' : ''}">${esc(x.status)}</span></td></tr>`).join('')
+      `<td><span class="st${x.status === 'aprovada' ? ' ok' : x.status === 'perdida' || x.status === 'recusada' ? ' bad' : ''}">${x.cortesia ? 'cortesia' : x.status === 'recusada' ? 'pagamento recusado' : esc(x.status)}</span></td></tr>`).join('')
       : `<tr><td colspan="6" class="vazio">${vdEv ? 'Nenhuma venda deste evento ainda.' : 'Nenhuma venda ainda.'}</td></tr>`) + '</tbody>';
 }
 $('vd-ev').addEventListener('click', e => {
@@ -985,7 +986,7 @@ $('vd-per').addEventListener('click', e => {
 });
 
 async function anuncios() {
-  if (!vdTot) { try { const d = await api('/api/painel/mb?dias=7'); if (!d.restrito) { const a = (d.vendas.lista || []).filter(x => x.status === 'aprovada'); vdTot = {valor: a.reduce((t, x) => t + (x.valor || 0), 0), n: a.length}; } } catch (e) {} }
+  if (!vdTot) { try { const d = await api('/api/painel/mb?dias=7'); if (!d.restrito) { const a = (d.vendas.lista || []).filter(x => x.status === 'aprovada' && !x.cortesia); vdTot = {valor: a.reduce((t, x) => t + (x.valor || 0), 0), n: a.length}; } } catch (e) {} }
   let j;
   try { const r = await fetch('/api/painel/anuncios', {credentials: 'same-origin'}); j = r.ok ? await r.json() : {ok: false, status: r.status}; } catch (e) { return; }
   if (!j.ok) {

@@ -75,10 +75,6 @@
       /* leva o anúncio (ou a campanha) para a venda no Hotmart, no campo src */
       try { var u = new URL(el.href); u.searchParams.set("sck", "site"); var s = anuncio || campanha || origem || ""; if (s) u.searchParams.set("src", s.slice(0, 60)); el.href = u.toString(); } catch (er) {}
     }
-    if (buy && el.href && /baladapp\.com/.test(el.href)) {
-      /* leva o anúncio (ou a campanha) para a venda no BaladApp, nas UTMs */
-      try { var ub = new URL(el.href); ub.searchParams.set("utm_source", origem || "hubmybroker"); ub.searchParams.set("utm_medium", meio || "site"); var sb = anuncio || campanha || ""; if (sb) ub.searchParams.set("utm_content", sb.slice(0, 60)); el.href = ub.toString(); } catch (er) {}
-    }
     if (buy) { px("InitiateCheckout", {content_name: (/^JP-/.test(buy) ? "Academia de Vendas João Pessoa - " + buy.slice(3) : "Academia de Vendas 27 - " + buy), currency: "BRL"}); return envia("comprar_" + buy.toLowerCase().replace("-", "_")); }
     var href = el.getAttribute("href") || "";
     if (/wa\.me|whatsapp\.com/.test(href) && !el.hasAttribute("data-sem-ref")) {
